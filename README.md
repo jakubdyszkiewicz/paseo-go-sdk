@@ -6,6 +6,9 @@ daemon's WebSocket protocol directly, so an operation costs a round trip of a
 millisecond or two instead of starting the Node.js `paseo` CLI (about half a
 second and half a CPU-second per call).
 
+This is an unofficial client: it is not developed or endorsed by the Paseo
+authors. Report problems with it here, not to Paseo.
+
 [Agency](https://github.com/jakubdyszkiewicz/agency) uses it for every Paseo
 operation its server performs, and its integration specs use it to prepare and
 inspect the daemon.
@@ -15,6 +18,13 @@ inspect the daemon.
 ```sh
 go get github.com/jakubdyszkiewicz/paseo-go-sdk
 ```
+
+Each SDK release is generated from one Paseo version, which
+`protocol.PaseoVersion` reports:
+
+| SDK | Paseo |
+| --- | --- |
+| `v0.1.x` | 0.18.1 |
 
 The module needs Go 1.26 or later. Import the client as `paseo`, the generated
 message types from `protocol`, and the fake daemon for tests from `paseotest`:
@@ -70,7 +80,8 @@ pending and later calls return an error; dial again to reconnect.
 | `FetchAgentTimeline` | `fetch_agent_timeline_request` | `paseo logs` |
 | `CreateTerminal`, `SendTerminalInput`, `CaptureTerminal`, `KillTerminal` | terminal messages | `paseo terminal create/send-keys/capture/kill` |
 
-`Call` and `Notify` send any other session message. Errors the daemon reports
+`Call` and `Notify` send any other session message; `protocol` has a type
+for every message the daemon accepts or sends. Errors the daemon reports
 come back as `*RPCError`, a refused hello as `*HelloRejectedError`, and a
 missing agent as `ErrNotFound`. `CreateWorkspace` and `CreateAgent` fill in a
 random idempotency key unless the request has one; pass a stable key to make
@@ -78,24 +89,31 @@ retries safe.
 
 ## Protocol types
 
-The `protocol` package holds Go types for each message, generated from the Zod
-schemas Paseo publishes in `@getpaseo/protocol`:
+The `protocol` package holds Go types for every message of the daemon
+protocol, generated from the Zod schemas Paseo publishes in
+`@getpaseo/protocol`:
 
-1. `protocol/schema/export/export.mjs` exports the messages the SDK uses, and
-   the payloads they share, as OpenAPI components in
-   `protocol/schema/protocol.json`. The export uses each schema's Zod input,
-   which is the JSON on the wire: fields with defaults are optional.
-2. `oapi-codegen` turns that document into `protocol/protocol.gen.go`.
+1. `protocol/schema/export/export.mjs` exports the members of Paseo's
+   WebSocket and session message unions, and the status payloads, as OpenAPI
+   components in `protocol/schema/protocol.json`. Every schema Paseo exports
+   under a name (`AgentSnapshotPayloadSchema`) that they use becomes a
+   component of that name (`AgentSnapshotPayload`), so the Go types carry
+   Paseo's names; unnamed schemas are inlined, and their Go types are named
+   after where they appear. The export uses each schema's Zod input, which is
+   the JSON on the wire: fields with defaults are optional.
+2. `go generate` runs `oapi-codegen`, which turns that document into
+   `protocol/protocol.gen.go`, and `protocol/genversion.go`, which writes the
+   document's Paseo version to `protocol/version.gen.go` as `PaseoVersion`.
 
-Both outputs are committed. The repository's [mise](https://mise.jdx.dev)
+All outputs are committed. The repository's [mise](https://mise.jdx.dev)
 configuration installs Go and Node.js (`mise install`). To change the Paseo
 version, set it in `protocol/schema/export/package.json` and update
-`package-lock.json` (for example with `npm install` in that directory). To use
-another message, add it to the list in `export.mjs`. Then run:
+`package-lock.json` (for example with `npm install` in that directory). Then
+run:
 
 ```sh
 mise run schema      # npm ci the exporter, then export protocol/schema/protocol.json
-mise run generate    # go generate ./...: regenerate protocol/protocol.gen.go
+mise run generate    # go generate ./...: regenerate protocol/*.gen.go
 ```
 
 Running both without changes reproduces the committed files exactly.
@@ -141,3 +159,20 @@ provider enabled and a registered Git project with a `main` branch.
 PASEO_SDK_TEST_ENDPOINT=127.0.0.1:6767 PASEO_SDK_TEST_PROJECT=/path/to/repo \
   go test -race -run TestLiveDaemon -v .
 ```
+
+## Versioning
+
+Releases are Git tags following [Semantic Versioning](https://semver.org),
+independent of Paseo's version numbers. While Paseo is 0.x the SDK stays on
+v0, because the generated `protocol` types change with Paseo's schemas:
+
+- a minor release (`v0.2.0`) updates Paseo or breaks the API;
+- a patch release (`v0.1.1`) fixes bugs or adds API compatibly.
+
+v1 will follow once Paseo's protocol is stable. The table under
+[Installation](#installation) lists the Paseo version of each release.
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE). The generated
+protocol types derive from Paseo's Apache-2.0 schemas; see [NOTICE](NOTICE).

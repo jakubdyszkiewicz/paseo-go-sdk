@@ -1,0 +1,15 @@
+Paseo Go SDK
+Copyright 2026 Jakub Dyszkiewicz
+
+This product includes software developed by Jakub Dyszkiewicz, licensed under
+the Apache License, Version 2.0 (see LICENSE).
+
+The files protocol/schema/protocol.json and protocol/*.gen.go are derived from
+the Zod schemas in the @getpaseo/protocol package of Paseo
+(https://www.npmjs.com/package/@getpaseo/protocol),
+Copyright (c) 2025-present Mohamed Boudra, licensed under the Apache License,
+Version 2.0.
+
+The Go types in protocol/protocol.gen.go are generated with oapi-codegen
+(https://github.com/oapi-codegen/oapi-codegen), licensed under the Apache
+License, Version 2.0.

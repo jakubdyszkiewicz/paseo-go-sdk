@@ -287,7 +287,7 @@ func (c *Client) CreateAgent(ctx context.Context, req protocol.AgentCreateReques
 
 // SendAgentMessage sends text to an agent. behavior says what happens when the
 // agent is in a turn: steer it or interrupt it.
-func (c *Client) SendAgentMessage(ctx context.Context, agentID, text string, behavior protocol.SendAgentMessageRequestActiveTurnBehavior) error {
+func (c *Client) SendAgentMessage(ctx context.Context, agentID, text string, behavior protocol.AgentActiveTurnBehavior) error {
 	req := protocol.SendAgentMessageRequest{
 		Type: protocol.SendAgentMessageRequestTypeSendAgentMessageRequest, RequestId: newRequestID(),
 		AgentId: agentID, Text: text, MessageId: Ptr(rand.Text()),

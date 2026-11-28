@@ -4,7 +4,7 @@ node = "24"
 golangci-lint = "2.15"
 
 [tasks.generate]
-description = "Generate protocol/protocol.gen.go from protocol/schema/protocol.json"
+description = "Generate protocol/protocol.gen.go and protocol/version.gen.go from protocol/schema/protocol.json"
 run = "go generate ./..."
 
 [tasks.'schema:install']
@@ -14,7 +14,7 @@ outputs = ["protocol/schema/export/node_modules"]
 run = "cd protocol/schema/export && npm ci"
 
 [tasks.schema]
-description = "Export the Paseo protocol messages the SDK uses from @getpaseo/protocol (then run generate)"
+description = "Export the Paseo protocol messages from @getpaseo/protocol (then run generate)"
 depends = ["schema:install"]
 run = "cd protocol/schema/export && node export.mjs ../protocol.json"
 

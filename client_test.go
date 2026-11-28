@@ -178,7 +178,7 @@ func TestRequestShapes(t *testing.T) {
 		t.Fatalf("label filter: %v", filter)
 	}
 
-	if err := c.SendAgentMessage(ctx(t), "a1", "hi", protocol.SendAgentMessageRequestActiveTurnBehaviorSteer); err != nil {
+	if err := c.SendAgentMessage(ctx(t), "a1", "hi", protocol.AgentActiveTurnBehaviorSteer); err != nil {
 		t.Fatal(err)
 	}
 	if r := s.Requests("send_agent_message_request")[0]; r.Field("text") != "hi" || r.Field("activeTurnBehavior") != "steer" {

@@ -92,7 +92,7 @@ func TestLiveDaemon(t *testing.T) {
 	if err != nil || len(listed) != 1 || listed[0].Id != agent.Id {
 		t.Fatalf("list agents by label: %+v %v", listed, err)
 	}
-	if err := c.SendAgentMessage(ctx, agent.Id, "A follow-up", protocol.SendAgentMessageRequestActiveTurnBehaviorSteer); err != nil {
+	if err := c.SendAgentMessage(ctx, agent.Id, "A follow-up", protocol.AgentActiveTurnBehaviorSteer); err != nil {
 		t.Fatal(err)
 	}
 	timeline, err := c.FetchAgentTimeline(ctx, protocol.FetchAgentTimelineRequestMessage{
