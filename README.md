@@ -9,10 +9,6 @@ second and half a CPU-second per call).
 This is an unofficial client: it is not developed or endorsed by the Paseo
 authors. Report problems with it here, not to Paseo.
 
-[Agency](https://github.com/jakubdyszkiewicz/agency) uses it for every Paseo
-operation its server performs, and its integration specs use it to prepare and
-inspect the daemon.
-
 ## Installation
 
 ```sh
@@ -137,27 +133,36 @@ c, err := paseo.Dial(ctx, paseo.Options{Endpoint: daemon.Endpoint()})
 ### Running the tests
 
 ```sh
-mise run test     # go test -race ./...
-mise run check    # gofmt, go vet and golangci-lint
+mise run test:integration   # the integration tests against a Paseo daemon in Docker
+mise run test               # go test -race ./...: the unit tests
+mise run check              # gofmt, go vet and golangci-lint
 ```
 
-The unit tests use `paseotest` and need no Paseo installation.
-`TestLiveDaemon` in `live_test.go` drives every operation against a real
-daemon instead. It is skipped unless `PASEO_SDK_TEST_ENDPOINT` is set. Point it
-only at a disposable daemon: the test creates a worktree workspace and a mock
-agent, then archives both. The daemon needs the `mock`
-provider enabled and a registered Git project with a `main` branch.
+The SDK is tested mainly against a real daemon. The integration tests in
+`integration/` use [Testcontainers](https://golang.testcontainers.org) to build
+`integration/Dockerfile`, a daemon of `protocol.PaseoVersion` with the `mock`
+provider and a Git repository at `/test/project`, and run it on a random port,
+so they need Docker. They cover every operation, password handling, errors and
+concurrent calls. `integration` is a separate module, which keeps
+Testcontainers out of the SDK's dependencies. The unit tests use `paseotest`
+only for what a real daemon cannot easily be made to do, such as never
+answering or returning many pages.
+
+To run the integration tests against a daemon of your own instead, set
+`PASEO_SDK_TEST_ENDPOINT`. Use only a disposable daemon: the tests register a
+project, create worktree workspaces, mock agents and terminals, then archive
+them and remove the project. The daemon needs the `mock` provider (it runs
+with `PASEO_NODE_ENV=development`) and a Git repository with a `main` branch.
+`TestPassword` needs a daemon of its own and is skipped.
 
 | Variable | Meaning |
 | --- | --- |
-| `PASEO_SDK_TEST_ENDPOINT` | Daemon endpoint, in any form `Options.Endpoint` accepts. Required; the test is skipped without it. |
+| `PASEO_SDK_TEST_ENDPOINT` | Daemon endpoint, in any form `Options.Endpoint` accepts. Without it, the tests start a daemon in Docker. |
 | `PASEO_SDK_TEST_PASSWORD` | Daemon password, if it has one. |
-| `PASEO_SDK_TEST_PROJECT` | Root path of the registered Git project (default `/test/project`). |
-| `PASEO_SDK_TEST_NEW_PROJECT` | Optional path of a Git repository to add as a project and remove again. |
+| `PASEO_SDK_TEST_PROJECT` | Path of the Git repository on the daemon's host (default `/test/project`). |
 
 ```sh
-PASEO_SDK_TEST_ENDPOINT=127.0.0.1:6767 PASEO_SDK_TEST_PROJECT=/path/to/repo \
-  go test -race -run TestLiveDaemon -v .
+PASEO_SDK_TEST_ENDPOINT=127.0.0.1:6767 PASEO_SDK_TEST_PROJECT=/path/to/repo mise run test:integration
 ```
 
 ## Versioning

@@ -142,12 +142,18 @@ func Dial(ctx context.Context, opts Options) (*Client, error) {
 	if clientID == "" {
 		clientID = "paseo-go-" + rand.Text()
 	}
-	hello := map[string]any{
-		"type": "hello", "clientId": clientID, "clientType": clientType, "protocolVersion": ProtocolVersion,
-		"capabilities": map[string]bool{"helloRejection": true, "all_providers": true},
+	hello := protocol.WSHelloMessage{
+		Type: protocol.WSHelloMessageTypeHello, ClientId: clientID, ClientType: clientType, ProtocolVersion: ProtocolVersion,
+		// hello_rejection: answer a refused hello with hello.rejected even
+		// without credentials, instead of only closing the connection.
+		Capabilities: &protocol.WSHelloMessage_Capabilities{HelloRejection: Ptr(true), AllProviders: Ptr(true)},
 	}
 	if password != "" {
-		hello["auth"] = map[string]string{"kind": "password", "password": password}
+		auth := Alloc(&hello.Auth)
+		if err := auth.FromWSHelloMessageAuth0(protocol.WSHelloMessageAuth0{Kind: protocol.WSHelloMessageAuth0KindPassword, Password: password}); err != nil {
+			_ = conn.Close()
+			return nil, fmt.Errorf("paseo: hello: %w", err)
+		}
 	}
 	if err := websocket.JSON.Send(conn, hello); err != nil {
 		_ = conn.Close()

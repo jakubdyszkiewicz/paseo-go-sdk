@@ -9,6 +9,8 @@ and `mise tasks` for the complete list:
 - `mise run fmt` — format Go source.
 - `mise run check` — check gofmt, run `go vet` and golangci-lint (`.golangci.yml`).
 - `mise run test` — run `go test -race ./...`.
+- `mise run test:integration` — run the integration tests against a Paseo
+  daemon in Docker.
 - `mise run schema` — install the exporter and export
   `protocol/schema/protocol.json` from `@getpaseo/protocol`.
 - `mise run generate` — regenerate `protocol/protocol.gen.go` and
@@ -21,10 +23,16 @@ Run `mise run check` and `mise run test` before committing.
   lock file) or `export.mjs`, then run `mise run schema`
   and `mise run generate`, and commit the regenerated files. A clean
   `git diff` after `mise run generate` means the generated code is current.
-- `TestLiveDaemon` (`live_test.go`) needs a real, disposable Paseo daemon with
-  the mock provider and a registered Git project; it is skipped unless
-  `PASEO_SDK_TEST_ENDPOINT` is set (see `README.md`). Unit tests must use the
-  `paseotest` fake daemon and never reach a real one.
+- Test the SDK mainly with the integration tests in `integration/` (its own
+  module): they run against a real Paseo daemon that Testcontainers starts
+  from `integration/Dockerfile` at `protocol.PaseoVersion`, and need Docker.
+  Cover a new or changed operation there, and run `mise run test:integration`
+  before committing a change to an operation, the client or the Paseo
+  version. Point `PASEO_SDK_TEST_ENDPOINT` only at a disposable daemon (see
+  `README.md`).
+- Unit tests must never reach a real daemon. Use them, with the `paseotest`
+  fake, only for what a real daemon cannot easily be made to do; do not
+  assert request shapes against the fake.
 - Update `README.md` when the public API, the method table or the tasks change.
 - Versioning is SemVer on v0 (see `README.md`): a Paseo update or a breaking
   change is a minor release, a compatible change a patch release. Update the

@@ -141,7 +141,13 @@ func (s *Server) serve(conn *websocket.Conn) {
 			if auth != nil {
 				reason = "incorrect_password"
 			}
-			_ = websocket.JSON.Send(conn, map[string]any{"type": "hello.rejected", "reason": reason, "accepts": []string{"password"}})
+			// Like the daemon, explain the rejection only to clients that sent
+			// credentials or declared the hello_rejection capability; others
+			// only see the connection close.
+			capabilities, _ := hello["capabilities"].(map[string]any)
+			if auth != nil || capabilities["hello_rejection"] == true {
+				_ = websocket.JSON.Send(conn, map[string]any{"type": "hello.rejected", "reason": reason, "accepts": []string{"password"}})
+			}
 			return
 		}
 	}

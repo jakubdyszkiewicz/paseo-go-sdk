@@ -32,8 +32,16 @@ if [ -n "$unformatted" ]; then
 fi
 go vet ./...
 golangci-lint run
+cd integration
+go vet ./...
+golangci-lint run
 '''
 
 [tasks.test]
-description = "Run Go tests with the race detector (the live daemon test skips unless PASEO_SDK_TEST_ENDPOINT is set)"
+description = "Run Go unit tests with the race detector"
 run = "go test -race ./..."
+
+[tasks.'test:integration']
+description = "Run the integration tests against a Paseo daemon in Docker (or PASEO_SDK_TEST_ENDPOINT)"
+dir = "integration"
+run = "go test -race -count=1 ./..."
