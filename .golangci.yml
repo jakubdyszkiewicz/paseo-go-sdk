@@ -1,0 +1,58 @@
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  default: none
+  enable:
+    - dupl
+    - errcheck
+    - forbidigo
+    - gocritic
+    - govet
+    - gosec
+    - importas
+    - makezero
+    - misspell
+    - nolintlint
+    - nonamedreturns
+    - nosprintfhostport
+    - revive
+    - staticcheck
+    - unconvert
+    - unparam
+    - unused
+    - usestdlibvars
+    - whitespace
+  settings:
+    staticcheck:
+      checks:
+        # golangci-lint's defaults.
+        - all
+        - -ST1000
+        - -ST1003
+        - -ST1016
+        - -ST1020
+        - -ST1021
+        - -ST1022
+    gosec:
+      excludes:
+        - G104 # Errors unhandled: errcheck reports these.
+    revive:
+      rules:
+        - name: exported
+          disabled: true
+        - name: package-comments
+          disabled: true
+        - name: var-naming
+          disabled: true
+  exclusions:
+    generated: lax
+    # Unchecked errors from fmt.Fprint*, Close, os.Remove and similar.
+    presets:
+      - std-error-handling
+    rules:
+      - path: _test\.go
+        linters:
+          - gosec

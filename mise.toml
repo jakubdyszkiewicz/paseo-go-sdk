@@ -1,0 +1,39 @@
+[tools]
+go = "1.26.0"
+node = "24"
+golangci-lint = "2.15"
+
+[tasks.generate]
+description = "Generate protocol/protocol.gen.go from protocol/schema/protocol.json"
+run = "go generate ./..."
+
+[tasks.'schema:install']
+description = "Install the Paseo protocol schema exporter"
+sources = ["protocol/schema/export/package.json", "protocol/schema/export/package-lock.json"]
+outputs = ["protocol/schema/export/node_modules"]
+run = "cd protocol/schema/export && npm ci"
+
+[tasks.schema]
+description = "Export the Paseo protocol messages the SDK uses from @getpaseo/protocol (then run generate)"
+depends = ["schema:install"]
+run = "cd protocol/schema/export && node export.mjs ../protocol.json"
+
+[tasks.fmt]
+description = "Format Go source files"
+run = "gofmt -w $(git ls-files '*.go')"
+
+[tasks.check]
+description = "Check Go formatting, run go vet and golangci-lint (.golangci.yml)"
+run = '''
+unformatted=$(gofmt -l $(git ls-files '*.go'))
+if [ -n "$unformatted" ]; then
+  printf 'Unformatted Go files:\n%s\n' "$unformatted"
+  exit 1
+fi
+go vet ./...
+golangci-lint run
+'''
+
+[tasks.test]
+description = "Run Go tests with the race detector (the live daemon test skips unless PASEO_SDK_TEST_ENDPOINT is set)"
+run = "go test -race ./..."

@@ -23,7 +23,7 @@ const shared = [
 ];
 
 // Every message the SDK sends or reads. Add a message here, then run
-// `mise run paseo:schema` and `mise run api:generate`.
+// `mise run schema` and `mise run generate`.
 const messages = [
   // Connection
   "WSHelloMessage",

@@ -4,12 +4,28 @@
 [Paseo](https://www.npmjs.com/package/@getpaseo/cli) daemon. It speaks the
 daemon's WebSocket protocol directly, so an operation costs a round trip of a
 millisecond or two instead of starting the Node.js `paseo` CLI (about half a
-second and half a CPU-second per call). Agency's server uses it for every Paseo
-operation, and the integration specs use it to prepare and inspect the daemon.
+second and half a CPU-second per call).
 
-The module lives in this repository as `paseo-go-sdk/` with its own `go.mod`
-and no dependency on Agency, so it can move to its own repository unchanged. Agency
-depends on it through a `replace` directive in its `go.mod`.
+[Agency](https://github.com/jakubdyszkiewicz/agency) uses it for every Paseo
+operation its server performs, and its integration specs use it to prepare and
+inspect the daemon.
+
+## Installation
+
+```sh
+go get github.com/jakubdyszkiewicz/paseo-go-sdk
+```
+
+The module needs Go 1.26 or later. Import the client as `paseo`, the generated
+message types from `protocol`, and the fake daemon for tests from `paseotest`:
+
+```go
+import (
+	paseo "github.com/jakubdyszkiewicz/paseo-go-sdk"
+	"github.com/jakubdyszkiewicz/paseo-go-sdk/paseotest"
+	"github.com/jakubdyszkiewicz/paseo-go-sdk/protocol"
+)
+```
 
 ## Usage
 
@@ -71,15 +87,18 @@ schemas Paseo publishes in `@getpaseo/protocol`:
    which is the JSON on the wire: fields with defaults are optional.
 2. `oapi-codegen` turns that document into `protocol/protocol.gen.go`.
 
-Both outputs are committed. To change the Paseo version, set it in
-`protocol/schema/export/package.json` and update the lock file. To use another
-message, add it to the list in `export.mjs`. Then run:
+Both outputs are committed. The repository's [mise](https://mise.jdx.dev)
+configuration installs Go and Node.js (`mise install`). To change the Paseo
+version, set it in `protocol/schema/export/package.json` and update
+`package-lock.json` (for example with `npm install` in that directory). To use
+another message, add it to the list in `export.mjs`. Then run:
 
 ```sh
-mise run paseo:schema    # export protocol/schema/protocol.json
-mise run api:generate    # regenerate protocol/protocol.gen.go
+mise run schema      # npm ci the exporter, then export protocol/schema/protocol.json
+mise run generate    # go generate ./...: regenerate protocol/protocol.gen.go
 ```
 
+Running both without changes reproduces the committed files exactly.
 Generation can fail on colliding Go type names; name one of them in the
 `goTypeNames` table in `export.mjs`.
 
@@ -97,11 +116,28 @@ daemon.Handle("fetch_agent_request", paseotest.Reply("fetch_agent_response",
 c, err := paseo.Dial(ctx, paseo.Options{Endpoint: daemon.Endpoint()})
 ```
 
-`go test ./...` in `paseo-go-sdk/` runs the SDK's unit tests; `mise run go:test`
-runs them with Agency's. `TestLiveDaemon` drives every operation against a real,
-disposable daemon with the mock provider and a registered Git project at
-`/test/project`. It runs only when `PASEO_SDK_TEST_ENDPOINT` names the daemon:
+### Running the tests
 
 ```sh
-PASEO_SDK_TEST_ENDPOINT=127.0.0.1:6767 go test -run TestLiveDaemon .
+mise run test     # go test -race ./...
+mise run check    # gofmt, go vet and golangci-lint
+```
+
+The unit tests use `paseotest` and need no Paseo installation.
+`TestLiveDaemon` in `live_test.go` drives every operation against a real
+daemon instead. It is skipped unless `PASEO_SDK_TEST_ENDPOINT` is set. Point it
+only at a disposable daemon: the test creates a worktree workspace and a mock
+agent, then archives both. The daemon needs the `mock`
+provider enabled and a registered Git project with a `main` branch.
+
+| Variable | Meaning |
+| --- | --- |
+| `PASEO_SDK_TEST_ENDPOINT` | Daemon endpoint, in any form `Options.Endpoint` accepts. Required; the test is skipped without it. |
+| `PASEO_SDK_TEST_PASSWORD` | Daemon password, if it has one. |
+| `PASEO_SDK_TEST_PROJECT` | Root path of the registered Git project (default `/test/project`). |
+| `PASEO_SDK_TEST_NEW_PROJECT` | Optional path of a Git repository to add as a project and remove again. |
+
+```sh
+PASEO_SDK_TEST_ENDPOINT=127.0.0.1:6767 PASEO_SDK_TEST_PROJECT=/path/to/repo \
+  go test -race -run TestLiveDaemon -v .
 ```
