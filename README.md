@@ -156,8 +156,9 @@ The SDK is tested mainly against a real daemon. The integration tests in
 `integration/` use [Testcontainers](https://golang.testcontainers.org) to build
 `integration/Dockerfile`, a daemon of `protocol.PaseoVersion` with the `mock`
 provider and a Git repository at `/test/project`, and run it on a random port,
-so they need Docker. They cover every operation, password handling, errors and
-concurrent calls. `integration` is a separate module, which keeps
+so they need Docker. They cover every operation, password handling (also over
+a non-loopback address, as a remote daemon is reached), errors and concurrent
+calls. `integration` is a separate module, which keeps
 Testcontainers out of the SDK's dependencies. The unit tests use `paseotest`
 only for what a real daemon cannot easily be made to do, such as never
 answering or returning many pages.

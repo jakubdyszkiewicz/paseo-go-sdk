@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"net"
 	"os"
 	"path/filepath"
 	"strings"
@@ -191,6 +192,36 @@ func TestPassword(t *testing.T) {
 		}
 		_ = c.Close()
 	}
+
+	// A remote daemon, such as one on a Tailscale address: the Host and
+	// Origin headers name a non-loopback address, which Paseo 0.19 stopped
+	// treating as interchangeable with localhost, and the password is the
+	// only credential Paseo 0.21 accepts from a non-loopback peer.
+	t.Run("non-loopback address", func(t *testing.T) {
+		ip, err := container.ContainerIP(ctx)
+		if err != nil || ip == "" {
+			t.Skipf("no container IP: %v", err)
+		}
+		remote := net.JoinHostPort(ip, "6767")
+		if conn, err := net.DialTimeout("tcp", remote, 2*time.Second); err != nil {
+			t.Skipf("container IP not reachable from the host (Docker Desktop?): %v", err)
+		} else {
+			_ = conn.Close()
+		}
+		_, err = paseo.Dial(ctx, paseo.Options{Endpoint: remote, Password: "wrong"})
+		var rejected *paseo.HelloRejectedError
+		if !errors.As(err, &rejected) || rejected.Reason != paseo.HelloRejectedIncorrectPassword {
+			t.Errorf("wrong password: %v, want %s", err, paseo.HelloRejectedIncorrectPassword)
+		}
+		c, err := paseo.Dial(ctx, paseo.Options{Endpoint: remote, Password: "secret"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer func() { _ = c.Close() }()
+		if _, err := c.ListProjects(ctx); err != nil {
+			t.Errorf("list projects: %v", err)
+		}
+	})
 }
 
 func TestProjects(t *testing.T) {
