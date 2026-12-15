@@ -170,9 +170,9 @@ func TestPassword(t *testing.T) {
 	}
 	t.Cleanup(func() { _ = container.Terminate(context.Background()) })
 
-	for given, reason := range map[string]protocol.WSHelloRejectedMessageReason{
-		"":      protocol.WSHelloRejectedMessageReasonPasswordRequired,
-		"wrong": protocol.WSHelloRejectedMessageReasonIncorrectPassword,
+	for given, reason := range map[string]string{
+		"":      paseo.HelloRejectedPasswordRequired,
+		"wrong": paseo.HelloRejectedIncorrectPassword,
 	} {
 		_, err := paseo.Dial(ctx, paseo.Options{Endpoint: ep, Password: given})
 		var rejected *paseo.HelloRejectedError

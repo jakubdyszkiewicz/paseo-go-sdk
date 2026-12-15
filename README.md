@@ -21,6 +21,7 @@ Each SDK release is generated from one Paseo version, which
 | SDK | Paseo |
 | --- | --- |
 | `v0.1.x` | 0.18.1 |
+| `v0.2.x` | 0.21.5 |
 
 The module needs Go 1.26 or later. Import the client as `paseo`, the generated
 message types from `protocol`, and the fake daemon for tests from `paseotest`:
@@ -57,6 +58,14 @@ come in the user info or `?password=`; `?ssl=true` selects `wss`), or a Unix
 socket as `unix:///path`, `/path` or `~/path`. It does not discover a local
 daemon through `PASEO_HOME`, SSH targets or pairing offers.
 
+To reach a daemon on another host, for example over Tailscale, give its
+address and, if it has one, its password: the SDK authenticates only with the
+password, never with Paseo's local credential, which daemons accept only over
+loopback and local IPC. The client sends the daemon's own address as the
+WebSocket `Origin`, which the daemon accepts as same-origin. It does not
+negotiate the compressed frames of Paseo 0.20 and later, so the daemon sends
+it plain JSON.
+
 A `Client` is one connection. Its methods are safe for concurrent use; the
 client matches responses to requests by request ID. When the connection fails,
 pending and later calls return an error; dial again to reconnect.
@@ -79,9 +88,14 @@ pending and later calls return an error; dial again to reconnect.
 `Call` and `Notify` send any other session message; `protocol` has a type
 for every message the daemon accepts or sends. Errors the daemon reports
 come back as `*RPCError`, a refused hello as `*HelloRejectedError`, and a
-missing agent as `ErrNotFound`. `CreateWorkspace` and `CreateAgent` fill in a
-random idempotency key unless the request has one; pass a stable key to make
-retries safe.
+missing agent as `ErrNotFound`. A `HelloRejectedError`'s `Reason` is one of
+the `HelloRejected*` constants (such as `HelloRejectedIncorrectPassword`) or a
+reason a newer daemon added, with the daemon's explanation in `Message`.
+`CreateWorkspace` and `CreateAgent` fill in a random idempotency key unless
+the request has one; pass a stable key to make retries safe.
+`ArchiveWorkspace` leaves a worktree with uncommitted changes on disk; to
+remove it anyway, send a `protocol.ArchiveWorkspaceRequest` with `Force` set
+through `Call`.
 
 ## Protocol types
 

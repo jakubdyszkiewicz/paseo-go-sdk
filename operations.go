@@ -182,7 +182,10 @@ func (c *Client) CreateWorkspace(ctx context.Context, req protocol.WorkspaceCrea
 	return resp.Payload.Workspace, nil
 }
 
-// ArchiveWorkspace archives a workspace and stops its agents.
+// ArchiveWorkspace archives a workspace and stops its agents. The daemon
+// removes a worktree it created unless the worktree has uncommitted changes;
+// send a protocol.ArchiveWorkspaceRequest with Force through Call to remove it
+// anyway.
 func (c *Client) ArchiveWorkspace(ctx context.Context, workspaceID string) error {
 	req := protocol.ArchiveWorkspaceRequest{Type: protocol.ArchiveWorkspaceRequestTypeArchiveWorkspaceRequest, RequestId: newRequestID(), WorkspaceId: workspaceID}
 	var resp protocol.ArchiveWorkspaceResponseMessage
