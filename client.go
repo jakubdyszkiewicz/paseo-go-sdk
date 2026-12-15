@@ -34,7 +34,7 @@ type Options struct {
 	// ClientID identifies the connection to the daemon; empty picks a random one.
 	ClientID string
 	// ClientType is how the client presents itself; empty means "cli".
-	ClientType protocol.WSHelloMessageClientType
+	ClientType protocol.WSClientType
 }
 
 // Client is a connection to a Paseo daemon. Its methods are safe for
@@ -61,13 +61,28 @@ type message struct {
 // ErrClosed is returned for calls on a closed client.
 var ErrClosed = errors.New("paseo: connection closed")
 
+// Reasons a daemon gives in HelloRejectedError.Reason. Daemons may add
+// others; treat an unknown reason as a refusal that a retry will not fix.
+const (
+	HelloRejectedPasswordRequired     = "password_required"
+	HelloRejectedIncorrectPassword    = "incorrect_password"
+	HelloRejectedIncompatibleProtocol = "incompatible_protocol"
+)
+
 // HelloRejectedError reports that the daemon refused the connection.
 type HelloRejectedError struct {
-	Reason protocol.WSHelloRejectedMessageReason
+	// Reason is why, such as HelloRejectedIncorrectPassword.
+	Reason string
+	// Message is the daemon's explanation, if it sent one.
+	Message string
 }
 
 func (e *HelloRejectedError) Error() string {
-	return "paseo: daemon rejected the connection: " + string(e.Reason)
+	text := "paseo: daemon rejected the connection: " + e.Reason
+	if e.Message != "" {
+		text += ": " + e.Message
+	}
+	return text
 }
 
 // RPCError is an error the daemon returned for a request, either as an
@@ -136,7 +151,7 @@ func Dial(ctx context.Context, opts Options) (*Client, error) {
 	}
 	clientType := opts.ClientType
 	if clientType == "" {
-		clientType = protocol.WSHelloMessageClientTypeCli
+		clientType = protocol.WSClientTypeCli
 	}
 	clientID := opts.ClientID
 	if clientID == "" {
@@ -145,8 +160,11 @@ func Dial(ctx context.Context, opts Options) (*Client, error) {
 	hello := protocol.WSHelloMessage{
 		Type: protocol.WSHelloMessageTypeHello, ClientId: clientID, ClientType: clientType, ProtocolVersion: ProtocolVersion,
 		// hello_rejection: answer a refused hello with hello.rejected even
-		// without credentials, instead of only closing the connection.
-		Capabilities: &protocol.WSHelloMessage_Capabilities{HelloRejection: Ptr(true), AllProviders: Ptr(true)},
+		// without credentials, instead of only closing the connection;
+		// evolvable_hello_rejection: send the daemon's own reason and message.
+		Capabilities: &protocol.WSHelloMessage_Capabilities{
+			HelloRejection: Ptr(true), EvolvableHelloRejection: Ptr(true), AllProviders: Ptr(true),
+		},
 	}
 	if password != "" {
 		auth := Alloc(&hello.Auth)
@@ -162,9 +180,9 @@ func Dial(ctx context.Context, opts Options) (*Client, error) {
 	c := &Client{conn: conn, pending: map[string]chan message{}, done: make(chan struct{})}
 	for {
 		var envelope struct {
-			Type    string                                `json:"type"`
-			Reason  protocol.WSHelloRejectedMessageReason `json:"reason"`
-			Message json.RawMessage                       `json:"message"`
+			Type    string          `json:"type"`
+			Reason  string          `json:"reason"`
+			Message json.RawMessage `json:"message"`
 		}
 		if err := websocket.JSON.Receive(conn, &envelope); err != nil {
 			_ = conn.Close()
@@ -175,7 +193,10 @@ func Dial(ctx context.Context, opts Options) (*Client, error) {
 		}
 		if envelope.Type == "hello.rejected" {
 			_ = conn.Close()
-			return nil, &HelloRejectedError{Reason: envelope.Reason}
+			rejected := &HelloRejectedError{Reason: envelope.Reason}
+			// In hello.rejected, message is the daemon's explanation.
+			_ = json.Unmarshal(envelope.Message, &rejected.Message)
+			return nil, rejected
 		}
 		if envelope.Type != "session" {
 			continue

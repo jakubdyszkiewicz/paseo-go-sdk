@@ -4,4 +4,4 @@ package protocol
 
 // PaseoVersion is the @getpaseo/protocol version the types in this package
 // were generated from.
-const PaseoVersion = "0.18.1"
+const PaseoVersion = "0.21.5"

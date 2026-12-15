@@ -26,6 +26,24 @@ func (e AbortRequestMessageType) Valid() bool {
 	}
 }
 
+// Defines values for ActiveTurnBehavior.
+const (
+	ActiveTurnBehaviorInterrupt ActiveTurnBehavior = "interrupt"
+	ActiveTurnBehaviorSteer     ActiveTurnBehavior = "steer"
+)
+
+// Valid indicates whether the value is a known member of the ActiveTurnBehavior enum.
+func (e ActiveTurnBehavior) Valid() bool {
+	switch e {
+	case ActiveTurnBehaviorInterrupt:
+		return true
+	case ActiveTurnBehaviorSteer:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ActivityLogMessageType.
 const (
 	ActivityLogMessageTypeActivityLog ActivityLogMessageType = "activity_log"
@@ -374,15 +392,48 @@ func (e AgentCreateRequestConfigMcpServers2Type) Valid() bool {
 	}
 }
 
-// Defines values for AgentCreateRequestConfigToolPolicyPreapprovedKind.
+// Defines values for AgentCreateRequestConfigToolPolicyPreapproved0Kind.
 const (
-	AgentCreateRequestConfigToolPolicyPreapprovedKindMcp AgentCreateRequestConfigToolPolicyPreapprovedKind = "mcp"
+	AgentCreateRequestConfigToolPolicyPreapproved0KindMcp AgentCreateRequestConfigToolPolicyPreapproved0Kind = "mcp"
 )
 
-// Valid indicates whether the value is a known member of the AgentCreateRequestConfigToolPolicyPreapprovedKind enum.
-func (e AgentCreateRequestConfigToolPolicyPreapprovedKind) Valid() bool {
+// Valid indicates whether the value is a known member of the AgentCreateRequestConfigToolPolicyPreapproved0Kind enum.
+func (e AgentCreateRequestConfigToolPolicyPreapproved0Kind) Valid() bool {
 	switch e {
-	case AgentCreateRequestConfigToolPolicyPreapprovedKindMcp:
+	case AgentCreateRequestConfigToolPolicyPreapproved0KindMcp:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentCreateRequestConfigToolPolicyPreapproved1Kind.
+const (
+	AgentCreateRequestConfigToolPolicyPreapproved1KindTool AgentCreateRequestConfigToolPolicyPreapproved1Kind = "tool"
+)
+
+// Valid indicates whether the value is a known member of the AgentCreateRequestConfigToolPolicyPreapproved1Kind enum.
+func (e AgentCreateRequestConfigToolPolicyPreapproved1Kind) Valid() bool {
+	switch e {
+	case AgentCreateRequestConfigToolPolicyPreapproved1KindTool:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentCreateRequestConfigToolPolicyUnmatched.
+const (
+	AgentCreateRequestConfigToolPolicyUnmatchedAsk  AgentCreateRequestConfigToolPolicyUnmatched = "ask"
+	AgentCreateRequestConfigToolPolicyUnmatchedDeny AgentCreateRequestConfigToolPolicyUnmatched = "deny"
+)
+
+// Valid indicates whether the value is a known member of the AgentCreateRequestConfigToolPolicyUnmatched enum.
+func (e AgentCreateRequestConfigToolPolicyUnmatched) Valid() bool {
+	switch e {
+	case AgentCreateRequestConfigToolPolicyUnmatchedAsk:
+		return true
+	case AgentCreateRequestConfigToolPolicyUnmatchedDeny:
 		return true
 	default:
 		return false
@@ -1289,6 +1340,189 @@ const (
 func (e AgentPermissionResponseMessageType) Valid() bool {
 	switch e {
 	case AgentPermissionResponseMessageTypeAgentPermissionResponse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentProviderSwitchRequestActiveTurnBehavior.
+const (
+	AgentProviderSwitchRequestActiveTurnBehaviorQueue AgentProviderSwitchRequestActiveTurnBehavior = "queue"
+)
+
+// Valid indicates whether the value is a known member of the AgentProviderSwitchRequestActiveTurnBehavior enum.
+func (e AgentProviderSwitchRequestActiveTurnBehavior) Valid() bool {
+	switch e {
+	case AgentProviderSwitchRequestActiveTurnBehaviorQueue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentProviderSwitchRequestType.
+const (
+	AgentProviderSwitchRequestTypeAgentProviderSwitchRequest AgentProviderSwitchRequestType = "agent.provider.switch.request"
+)
+
+// Valid indicates whether the value is a known member of the AgentProviderSwitchRequestType enum.
+func (e AgentProviderSwitchRequestType) Valid() bool {
+	switch e {
+	case AgentProviderSwitchRequestTypeAgentProviderSwitchRequest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentProviderSwitchResponseMessagePayloadDeliveryStatus.
+const (
+	AgentProviderSwitchResponseMessagePayloadDeliveryStatusQueued AgentProviderSwitchResponseMessagePayloadDeliveryStatus = "queued"
+)
+
+// Valid indicates whether the value is a known member of the AgentProviderSwitchResponseMessagePayloadDeliveryStatus enum.
+func (e AgentProviderSwitchResponseMessagePayloadDeliveryStatus) Valid() bool {
+	switch e {
+	case AgentProviderSwitchResponseMessagePayloadDeliveryStatusQueued:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentProviderSwitchResponseMessageType.
+const (
+	AgentProviderSwitchResponseMessageTypeAgentProviderSwitchResponse AgentProviderSwitchResponseMessageType = "agent.provider.switch.response"
+)
+
+// Valid indicates whether the value is a known member of the AgentProviderSwitchResponseMessageType enum.
+func (e AgentProviderSwitchResponseMessageType) Valid() bool {
+	switch e {
+	case AgentProviderSwitchResponseMessageTypeAgentProviderSwitchResponse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentQueueMissReason.
+const (
+	AgentQueueMissReasonAlreadyDispatching AgentQueueMissReason = "already_dispatching"
+	AgentQueueMissReasonNotFound           AgentQueueMissReason = "not_found"
+)
+
+// Valid indicates whether the value is a known member of the AgentQueueMissReason enum.
+func (e AgentQueueMissReason) Valid() bool {
+	switch e {
+	case AgentQueueMissReasonAlreadyDispatching:
+		return true
+	case AgentQueueMissReasonNotFound:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentQueuePromoteRequestMessageType.
+const (
+	AgentQueuePromoteRequestMessageTypeAgentQueuePromoteRequest AgentQueuePromoteRequestMessageType = "agent.queue.promote.request"
+)
+
+// Valid indicates whether the value is a known member of the AgentQueuePromoteRequestMessageType enum.
+func (e AgentQueuePromoteRequestMessageType) Valid() bool {
+	switch e {
+	case AgentQueuePromoteRequestMessageTypeAgentQueuePromoteRequest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentQueuePromoteResponseMessageType.
+const (
+	AgentQueuePromoteResponseMessageTypeAgentQueuePromoteResponse AgentQueuePromoteResponseMessageType = "agent.queue.promote.response"
+)
+
+// Valid indicates whether the value is a known member of the AgentQueuePromoteResponseMessageType enum.
+func (e AgentQueuePromoteResponseMessageType) Valid() bool {
+	switch e {
+	case AgentQueuePromoteResponseMessageTypeAgentQueuePromoteResponse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentQueueSyncRequestMessageType.
+const (
+	AgentQueueSyncRequestMessageTypeAgentQueueSyncRequest AgentQueueSyncRequestMessageType = "agent.queue.sync.request"
+)
+
+// Valid indicates whether the value is a known member of the AgentQueueSyncRequestMessageType enum.
+func (e AgentQueueSyncRequestMessageType) Valid() bool {
+	switch e {
+	case AgentQueueSyncRequestMessageTypeAgentQueueSyncRequest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentQueueSyncResponseMessageType.
+const (
+	AgentQueueSyncResponseMessageTypeAgentQueueSyncResponse AgentQueueSyncResponseMessageType = "agent.queue.sync.response"
+)
+
+// Valid indicates whether the value is a known member of the AgentQueueSyncResponseMessageType enum.
+func (e AgentQueueSyncResponseMessageType) Valid() bool {
+	switch e {
+	case AgentQueueSyncResponseMessageTypeAgentQueueSyncResponse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentQueueUpdateMessageType.
+const (
+	AgentQueueUpdateMessageTypeAgentQueueUpdate AgentQueueUpdateMessageType = "agent.queue.update"
+)
+
+// Valid indicates whether the value is a known member of the AgentQueueUpdateMessageType enum.
+func (e AgentQueueUpdateMessageType) Valid() bool {
+	switch e {
+	case AgentQueueUpdateMessageTypeAgentQueueUpdate:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentQueueWithdrawRequestMessageType.
+const (
+	AgentQueueWithdrawRequestMessageTypeAgentQueueWithdrawRequest AgentQueueWithdrawRequestMessageType = "agent.queue.withdraw.request"
+)
+
+// Valid indicates whether the value is a known member of the AgentQueueWithdrawRequestMessageType enum.
+func (e AgentQueueWithdrawRequestMessageType) Valid() bool {
+	switch e {
+	case AgentQueueWithdrawRequestMessageTypeAgentQueueWithdrawRequest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentQueueWithdrawResponseMessageType.
+const (
+	AgentQueueWithdrawResponseMessageTypeAgentQueueWithdrawResponse AgentQueueWithdrawResponseMessageType = "agent.queue.withdraw.response"
+)
+
+// Valid indicates whether the value is a known member of the AgentQueueWithdrawResponseMessageType enum.
+func (e AgentQueueWithdrawResponseMessageType) Valid() bool {
+	switch e {
+	case AgentQueueWithdrawResponseMessageTypeAgentQueueWithdrawResponse:
 		return true
 	default:
 		return false
@@ -3596,6 +3830,21 @@ func (e AgentTimelineItemPayload8Type) Valid() bool {
 	}
 }
 
+// Defines values for AgentTimelineItemPayload9Type.
+const (
+	AgentTimelineItemPayload9TypeProviderSwitch AgentTimelineItemPayload9Type = "provider_switch"
+)
+
+// Valid indicates whether the value is a known member of the AgentTimelineItemPayload9Type enum.
+func (e AgentTimelineItemPayload9Type) Valid() bool {
+	switch e {
+	case AgentTimelineItemPayload9TypeProviderSwitch:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AgentTimelineListPromptsRequestMessageType.
 const (
 	AgentTimelineListPromptsRequestMessageTypeAgentTimelineListPromptsRequest AgentTimelineListPromptsRequestMessageType = "agent.timeline.list_prompts.request"
@@ -3635,6 +3884,21 @@ const (
 func (e AgentTimelineReplacementMessageType) Valid() bool {
 	switch e {
 	case AgentTimelineReplacementMessageTypeAgentTimelineReplacement:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentTimelineRewindMessageType.
+const (
+	AgentTimelineRewindMessageTypeAgentTimelineRewind AgentTimelineRewindMessageType = "agent.timeline.rewind"
+)
+
+// Valid indicates whether the value is a known member of the AgentTimelineRewindMessageType enum.
+func (e AgentTimelineRewindMessageType) Valid() bool {
+	switch e {
+	case AgentTimelineRewindMessageTypeAgentTimelineRewind:
 		return true
 	default:
 		return false
@@ -3773,6 +4037,96 @@ const (
 func (e ArchiveWorkspaceResponseMessageType) Valid() bool {
 	switch e {
 	case ArchiveWorkspaceResponseMessageTypeArchiveWorkspaceResponse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ArchivedAgentHeadSyncRequestMessageType.
+const (
+	ArchivedAgentHeadSyncRequestMessageTypeAgentArchiveSyncRequest ArchivedAgentHeadSyncRequestMessageType = "agent.archive.sync.request"
+)
+
+// Valid indicates whether the value is a known member of the ArchivedAgentHeadSyncRequestMessageType enum.
+func (e ArchivedAgentHeadSyncRequestMessageType) Valid() bool {
+	switch e {
+	case ArchivedAgentHeadSyncRequestMessageTypeAgentArchiveSyncRequest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ArchivedAgentHeadSyncResponseMessageType.
+const (
+	ArchivedAgentHeadSyncResponseMessageTypeAgentArchiveSyncResponse ArchivedAgentHeadSyncResponseMessageType = "agent.archive.sync.response"
+)
+
+// Valid indicates whether the value is a known member of the ArchivedAgentHeadSyncResponseMessageType enum.
+func (e ArchivedAgentHeadSyncResponseMessageType) Valid() bool {
+	switch e {
+	case ArchivedAgentHeadSyncResponseMessageTypeAgentArchiveSyncResponse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ArchivedAgentHeadUpdateMessageType.
+const (
+	ArchivedAgentHeadUpdateMessageTypeAgentArchiveUpdate ArchivedAgentHeadUpdateMessageType = "agent.archive.update"
+)
+
+// Valid indicates whether the value is a known member of the ArchivedAgentHeadUpdateMessageType enum.
+func (e ArchivedAgentHeadUpdateMessageType) Valid() bool {
+	switch e {
+	case ArchivedAgentHeadUpdateMessageTypeAgentArchiveUpdate:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ArchivedWorkspaceHeadSyncRequestMessageType.
+const (
+	ArchivedWorkspaceHeadSyncRequestMessageTypeWorkspaceArchiveSyncRequest ArchivedWorkspaceHeadSyncRequestMessageType = "workspace.archive.sync.request"
+)
+
+// Valid indicates whether the value is a known member of the ArchivedWorkspaceHeadSyncRequestMessageType enum.
+func (e ArchivedWorkspaceHeadSyncRequestMessageType) Valid() bool {
+	switch e {
+	case ArchivedWorkspaceHeadSyncRequestMessageTypeWorkspaceArchiveSyncRequest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ArchivedWorkspaceHeadSyncResponseMessageType.
+const (
+	ArchivedWorkspaceHeadSyncResponseMessageTypeWorkspaceArchiveSyncResponse ArchivedWorkspaceHeadSyncResponseMessageType = "workspace.archive.sync.response"
+)
+
+// Valid indicates whether the value is a known member of the ArchivedWorkspaceHeadSyncResponseMessageType enum.
+func (e ArchivedWorkspaceHeadSyncResponseMessageType) Valid() bool {
+	switch e {
+	case ArchivedWorkspaceHeadSyncResponseMessageTypeWorkspaceArchiveSyncResponse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ArchivedWorkspaceHeadUpdateMessageType.
+const (
+	ArchivedWorkspaceHeadUpdateMessageTypeWorkspaceArchiveUpdate ArchivedWorkspaceHeadUpdateMessageType = "workspace.archive.update"
+)
+
+// Valid indicates whether the value is a known member of the ArchivedWorkspaceHeadUpdateMessageType enum.
+func (e ArchivedWorkspaceHeadUpdateMessageType) Valid() bool {
+	switch e {
+	case ArchivedWorkspaceHeadUpdateMessageTypeWorkspaceArchiveUpdate:
 		return true
 	default:
 		return false
@@ -6875,24 +7229,426 @@ func (e CheckoutStatusResponseType) Valid() bool {
 	}
 }
 
-// Defines values for CheckoutStatusUpdatePayloadPrStatusErrorCode.
+// Defines values for CheckoutStatusUpdatePayload0AheadBehind.
 const (
-	CheckoutStatusUpdatePayloadPrStatusErrorCodeMERGECONFLICT CheckoutStatusUpdatePayloadPrStatusErrorCode = "MERGE_CONFLICT"
-	CheckoutStatusUpdatePayloadPrStatusErrorCodeNOTALLOWED    CheckoutStatusUpdatePayloadPrStatusErrorCode = "NOT_ALLOWED"
-	CheckoutStatusUpdatePayloadPrStatusErrorCodeNOTGITREPO    CheckoutStatusUpdatePayloadPrStatusErrorCode = "NOT_GIT_REPO"
-	CheckoutStatusUpdatePayloadPrStatusErrorCodeUNKNOWN       CheckoutStatusUpdatePayloadPrStatusErrorCode = "UNKNOWN"
+	CheckoutStatusUpdatePayload0AheadBehindLessThannil CheckoutStatusUpdatePayload0AheadBehind = "<nil>"
 )
 
-// Valid indicates whether the value is a known member of the CheckoutStatusUpdatePayloadPrStatusErrorCode enum.
-func (e CheckoutStatusUpdatePayloadPrStatusErrorCode) Valid() bool {
+// Valid indicates whether the value is a known member of the CheckoutStatusUpdatePayload0AheadBehind enum.
+func (e CheckoutStatusUpdatePayload0AheadBehind) Valid() bool {
 	switch e {
-	case CheckoutStatusUpdatePayloadPrStatusErrorCodeMERGECONFLICT:
+	case CheckoutStatusUpdatePayload0AheadBehindLessThannil:
 		return true
-	case CheckoutStatusUpdatePayloadPrStatusErrorCodeNOTALLOWED:
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckoutStatusUpdatePayload0AheadOfOrigin.
+const (
+	CheckoutStatusUpdatePayload0AheadOfOriginLessThannil CheckoutStatusUpdatePayload0AheadOfOrigin = "<nil>"
+)
+
+// Valid indicates whether the value is a known member of the CheckoutStatusUpdatePayload0AheadOfOrigin enum.
+func (e CheckoutStatusUpdatePayload0AheadOfOrigin) Valid() bool {
+	switch e {
+	case CheckoutStatusUpdatePayload0AheadOfOriginLessThannil:
 		return true
-	case CheckoutStatusUpdatePayloadPrStatusErrorCodeNOTGITREPO:
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckoutStatusUpdatePayload0BaseRef.
+const (
+	CheckoutStatusUpdatePayload0BaseRefLessThannil CheckoutStatusUpdatePayload0BaseRef = "<nil>"
+)
+
+// Valid indicates whether the value is a known member of the CheckoutStatusUpdatePayload0BaseRef enum.
+func (e CheckoutStatusUpdatePayload0BaseRef) Valid() bool {
+	switch e {
+	case CheckoutStatusUpdatePayload0BaseRefLessThannil:
 		return true
-	case CheckoutStatusUpdatePayloadPrStatusErrorCodeUNKNOWN:
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckoutStatusUpdatePayload0BehindOfOrigin.
+const (
+	CheckoutStatusUpdatePayload0BehindOfOriginLessThannil CheckoutStatusUpdatePayload0BehindOfOrigin = "<nil>"
+)
+
+// Valid indicates whether the value is a known member of the CheckoutStatusUpdatePayload0BehindOfOrigin enum.
+func (e CheckoutStatusUpdatePayload0BehindOfOrigin) Valid() bool {
+	switch e {
+	case CheckoutStatusUpdatePayload0BehindOfOriginLessThannil:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckoutStatusUpdatePayload0CurrentBranch.
+const (
+	CheckoutStatusUpdatePayload0CurrentBranchLessThannil CheckoutStatusUpdatePayload0CurrentBranch = "<nil>"
+)
+
+// Valid indicates whether the value is a known member of the CheckoutStatusUpdatePayload0CurrentBranch enum.
+func (e CheckoutStatusUpdatePayload0CurrentBranch) Valid() bool {
+	switch e {
+	case CheckoutStatusUpdatePayload0CurrentBranchLessThannil:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckoutStatusUpdatePayload0ErrorCode.
+const (
+	CheckoutStatusUpdatePayload0ErrorCodeMERGECONFLICT CheckoutStatusUpdatePayload0ErrorCode = "MERGE_CONFLICT"
+	CheckoutStatusUpdatePayload0ErrorCodeNOTALLOWED    CheckoutStatusUpdatePayload0ErrorCode = "NOT_ALLOWED"
+	CheckoutStatusUpdatePayload0ErrorCodeNOTGITREPO    CheckoutStatusUpdatePayload0ErrorCode = "NOT_GIT_REPO"
+	CheckoutStatusUpdatePayload0ErrorCodeUNKNOWN       CheckoutStatusUpdatePayload0ErrorCode = "UNKNOWN"
+)
+
+// Valid indicates whether the value is a known member of the CheckoutStatusUpdatePayload0ErrorCode enum.
+func (e CheckoutStatusUpdatePayload0ErrorCode) Valid() bool {
+	switch e {
+	case CheckoutStatusUpdatePayload0ErrorCodeMERGECONFLICT:
+		return true
+	case CheckoutStatusUpdatePayload0ErrorCodeNOTALLOWED:
+		return true
+	case CheckoutStatusUpdatePayload0ErrorCodeNOTGITREPO:
+		return true
+	case CheckoutStatusUpdatePayload0ErrorCodeUNKNOWN:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckoutStatusUpdatePayload0IsDirty.
+const (
+	CheckoutStatusUpdatePayload0IsDirtyLessThannil CheckoutStatusUpdatePayload0IsDirty = "<nil>"
+)
+
+// Valid indicates whether the value is a known member of the CheckoutStatusUpdatePayload0IsDirty enum.
+func (e CheckoutStatusUpdatePayload0IsDirty) Valid() bool {
+	switch e {
+	case CheckoutStatusUpdatePayload0IsDirtyLessThannil:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckoutStatusUpdatePayload0IsGit.
+const (
+	CheckoutStatusUpdatePayload0IsGitFalse CheckoutStatusUpdatePayload0IsGit = false
+)
+
+// Valid indicates whether the value is a known member of the CheckoutStatusUpdatePayload0IsGit enum.
+func (e CheckoutStatusUpdatePayload0IsGit) Valid() bool {
+	switch e {
+	case CheckoutStatusUpdatePayload0IsGitFalse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckoutStatusUpdatePayload0IsPaseoOwnedWorktree.
+const (
+	CheckoutStatusUpdatePayload0IsPaseoOwnedWorktreeFalse CheckoutStatusUpdatePayload0IsPaseoOwnedWorktree = false
+)
+
+// Valid indicates whether the value is a known member of the CheckoutStatusUpdatePayload0IsPaseoOwnedWorktree enum.
+func (e CheckoutStatusUpdatePayload0IsPaseoOwnedWorktree) Valid() bool {
+	switch e {
+	case CheckoutStatusUpdatePayload0IsPaseoOwnedWorktreeFalse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckoutStatusUpdatePayload0PrStatusErrorCode.
+const (
+	CheckoutStatusUpdatePayload0PrStatusErrorCodeMERGECONFLICT CheckoutStatusUpdatePayload0PrStatusErrorCode = "MERGE_CONFLICT"
+	CheckoutStatusUpdatePayload0PrStatusErrorCodeNOTALLOWED    CheckoutStatusUpdatePayload0PrStatusErrorCode = "NOT_ALLOWED"
+	CheckoutStatusUpdatePayload0PrStatusErrorCodeNOTGITREPO    CheckoutStatusUpdatePayload0PrStatusErrorCode = "NOT_GIT_REPO"
+	CheckoutStatusUpdatePayload0PrStatusErrorCodeUNKNOWN       CheckoutStatusUpdatePayload0PrStatusErrorCode = "UNKNOWN"
+)
+
+// Valid indicates whether the value is a known member of the CheckoutStatusUpdatePayload0PrStatusErrorCode enum.
+func (e CheckoutStatusUpdatePayload0PrStatusErrorCode) Valid() bool {
+	switch e {
+	case CheckoutStatusUpdatePayload0PrStatusErrorCodeMERGECONFLICT:
+		return true
+	case CheckoutStatusUpdatePayload0PrStatusErrorCodeNOTALLOWED:
+		return true
+	case CheckoutStatusUpdatePayload0PrStatusErrorCodeNOTGITREPO:
+		return true
+	case CheckoutStatusUpdatePayload0PrStatusErrorCodeUNKNOWN:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckoutStatusUpdatePayload0RemoteUrl.
+const (
+	CheckoutStatusUpdatePayload0RemoteUrlLessThannil CheckoutStatusUpdatePayload0RemoteUrl = "<nil>"
+)
+
+// Valid indicates whether the value is a known member of the CheckoutStatusUpdatePayload0RemoteUrl enum.
+func (e CheckoutStatusUpdatePayload0RemoteUrl) Valid() bool {
+	switch e {
+	case CheckoutStatusUpdatePayload0RemoteUrlLessThannil:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckoutStatusUpdatePayload0RepoRoot.
+const (
+	CheckoutStatusUpdatePayload0RepoRootLessThannil CheckoutStatusUpdatePayload0RepoRoot = "<nil>"
+)
+
+// Valid indicates whether the value is a known member of the CheckoutStatusUpdatePayload0RepoRoot enum.
+func (e CheckoutStatusUpdatePayload0RepoRoot) Valid() bool {
+	switch e {
+	case CheckoutStatusUpdatePayload0RepoRootLessThannil:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckoutStatusUpdatePayload0UpstreamState.
+const (
+	CheckoutStatusUpdatePayload0UpstreamStateGone    CheckoutStatusUpdatePayload0UpstreamState = "gone"
+	CheckoutStatusUpdatePayload0UpstreamStateNone    CheckoutStatusUpdatePayload0UpstreamState = "none"
+	CheckoutStatusUpdatePayload0UpstreamStateTracked CheckoutStatusUpdatePayload0UpstreamState = "tracked"
+	CheckoutStatusUpdatePayload0UpstreamStateUnknown CheckoutStatusUpdatePayload0UpstreamState = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the CheckoutStatusUpdatePayload0UpstreamState enum.
+func (e CheckoutStatusUpdatePayload0UpstreamState) Valid() bool {
+	switch e {
+	case CheckoutStatusUpdatePayload0UpstreamStateGone:
+		return true
+	case CheckoutStatusUpdatePayload0UpstreamStateNone:
+		return true
+	case CheckoutStatusUpdatePayload0UpstreamStateTracked:
+		return true
+	case CheckoutStatusUpdatePayload0UpstreamStateUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckoutStatusUpdatePayload1ErrorCode.
+const (
+	CheckoutStatusUpdatePayload1ErrorCodeMERGECONFLICT CheckoutStatusUpdatePayload1ErrorCode = "MERGE_CONFLICT"
+	CheckoutStatusUpdatePayload1ErrorCodeNOTALLOWED    CheckoutStatusUpdatePayload1ErrorCode = "NOT_ALLOWED"
+	CheckoutStatusUpdatePayload1ErrorCodeNOTGITREPO    CheckoutStatusUpdatePayload1ErrorCode = "NOT_GIT_REPO"
+	CheckoutStatusUpdatePayload1ErrorCodeUNKNOWN       CheckoutStatusUpdatePayload1ErrorCode = "UNKNOWN"
+)
+
+// Valid indicates whether the value is a known member of the CheckoutStatusUpdatePayload1ErrorCode enum.
+func (e CheckoutStatusUpdatePayload1ErrorCode) Valid() bool {
+	switch e {
+	case CheckoutStatusUpdatePayload1ErrorCodeMERGECONFLICT:
+		return true
+	case CheckoutStatusUpdatePayload1ErrorCodeNOTALLOWED:
+		return true
+	case CheckoutStatusUpdatePayload1ErrorCodeNOTGITREPO:
+		return true
+	case CheckoutStatusUpdatePayload1ErrorCodeUNKNOWN:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckoutStatusUpdatePayload1IsGit.
+const (
+	CheckoutStatusUpdatePayload1IsGitTrue CheckoutStatusUpdatePayload1IsGit = true
+)
+
+// Valid indicates whether the value is a known member of the CheckoutStatusUpdatePayload1IsGit enum.
+func (e CheckoutStatusUpdatePayload1IsGit) Valid() bool {
+	switch e {
+	case CheckoutStatusUpdatePayload1IsGitTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckoutStatusUpdatePayload1IsPaseoOwnedWorktree.
+const (
+	CheckoutStatusUpdatePayload1IsPaseoOwnedWorktreeFalse CheckoutStatusUpdatePayload1IsPaseoOwnedWorktree = false
+)
+
+// Valid indicates whether the value is a known member of the CheckoutStatusUpdatePayload1IsPaseoOwnedWorktree enum.
+func (e CheckoutStatusUpdatePayload1IsPaseoOwnedWorktree) Valid() bool {
+	switch e {
+	case CheckoutStatusUpdatePayload1IsPaseoOwnedWorktreeFalse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckoutStatusUpdatePayload1PrStatusErrorCode.
+const (
+	CheckoutStatusUpdatePayload1PrStatusErrorCodeMERGECONFLICT CheckoutStatusUpdatePayload1PrStatusErrorCode = "MERGE_CONFLICT"
+	CheckoutStatusUpdatePayload1PrStatusErrorCodeNOTALLOWED    CheckoutStatusUpdatePayload1PrStatusErrorCode = "NOT_ALLOWED"
+	CheckoutStatusUpdatePayload1PrStatusErrorCodeNOTGITREPO    CheckoutStatusUpdatePayload1PrStatusErrorCode = "NOT_GIT_REPO"
+	CheckoutStatusUpdatePayload1PrStatusErrorCodeUNKNOWN       CheckoutStatusUpdatePayload1PrStatusErrorCode = "UNKNOWN"
+)
+
+// Valid indicates whether the value is a known member of the CheckoutStatusUpdatePayload1PrStatusErrorCode enum.
+func (e CheckoutStatusUpdatePayload1PrStatusErrorCode) Valid() bool {
+	switch e {
+	case CheckoutStatusUpdatePayload1PrStatusErrorCodeMERGECONFLICT:
+		return true
+	case CheckoutStatusUpdatePayload1PrStatusErrorCodeNOTALLOWED:
+		return true
+	case CheckoutStatusUpdatePayload1PrStatusErrorCodeNOTGITREPO:
+		return true
+	case CheckoutStatusUpdatePayload1PrStatusErrorCodeUNKNOWN:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckoutStatusUpdatePayload1UpstreamState.
+const (
+	CheckoutStatusUpdatePayload1UpstreamStateGone    CheckoutStatusUpdatePayload1UpstreamState = "gone"
+	CheckoutStatusUpdatePayload1UpstreamStateNone    CheckoutStatusUpdatePayload1UpstreamState = "none"
+	CheckoutStatusUpdatePayload1UpstreamStateTracked CheckoutStatusUpdatePayload1UpstreamState = "tracked"
+	CheckoutStatusUpdatePayload1UpstreamStateUnknown CheckoutStatusUpdatePayload1UpstreamState = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the CheckoutStatusUpdatePayload1UpstreamState enum.
+func (e CheckoutStatusUpdatePayload1UpstreamState) Valid() bool {
+	switch e {
+	case CheckoutStatusUpdatePayload1UpstreamStateGone:
+		return true
+	case CheckoutStatusUpdatePayload1UpstreamStateNone:
+		return true
+	case CheckoutStatusUpdatePayload1UpstreamStateTracked:
+		return true
+	case CheckoutStatusUpdatePayload1UpstreamStateUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckoutStatusUpdatePayload2ErrorCode.
+const (
+	CheckoutStatusUpdatePayload2ErrorCodeMERGECONFLICT CheckoutStatusUpdatePayload2ErrorCode = "MERGE_CONFLICT"
+	CheckoutStatusUpdatePayload2ErrorCodeNOTALLOWED    CheckoutStatusUpdatePayload2ErrorCode = "NOT_ALLOWED"
+	CheckoutStatusUpdatePayload2ErrorCodeNOTGITREPO    CheckoutStatusUpdatePayload2ErrorCode = "NOT_GIT_REPO"
+	CheckoutStatusUpdatePayload2ErrorCodeUNKNOWN       CheckoutStatusUpdatePayload2ErrorCode = "UNKNOWN"
+)
+
+// Valid indicates whether the value is a known member of the CheckoutStatusUpdatePayload2ErrorCode enum.
+func (e CheckoutStatusUpdatePayload2ErrorCode) Valid() bool {
+	switch e {
+	case CheckoutStatusUpdatePayload2ErrorCodeMERGECONFLICT:
+		return true
+	case CheckoutStatusUpdatePayload2ErrorCodeNOTALLOWED:
+		return true
+	case CheckoutStatusUpdatePayload2ErrorCodeNOTGITREPO:
+		return true
+	case CheckoutStatusUpdatePayload2ErrorCodeUNKNOWN:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckoutStatusUpdatePayload2IsGit.
+const (
+	CheckoutStatusUpdatePayload2IsGitTrue CheckoutStatusUpdatePayload2IsGit = true
+)
+
+// Valid indicates whether the value is a known member of the CheckoutStatusUpdatePayload2IsGit enum.
+func (e CheckoutStatusUpdatePayload2IsGit) Valid() bool {
+	switch e {
+	case CheckoutStatusUpdatePayload2IsGitTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckoutStatusUpdatePayload2IsPaseoOwnedWorktree.
+const (
+	CheckoutStatusUpdatePayload2IsPaseoOwnedWorktreeTrue CheckoutStatusUpdatePayload2IsPaseoOwnedWorktree = true
+)
+
+// Valid indicates whether the value is a known member of the CheckoutStatusUpdatePayload2IsPaseoOwnedWorktree enum.
+func (e CheckoutStatusUpdatePayload2IsPaseoOwnedWorktree) Valid() bool {
+	switch e {
+	case CheckoutStatusUpdatePayload2IsPaseoOwnedWorktreeTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckoutStatusUpdatePayload2PrStatusErrorCode.
+const (
+	CheckoutStatusUpdatePayload2PrStatusErrorCodeMERGECONFLICT CheckoutStatusUpdatePayload2PrStatusErrorCode = "MERGE_CONFLICT"
+	CheckoutStatusUpdatePayload2PrStatusErrorCodeNOTALLOWED    CheckoutStatusUpdatePayload2PrStatusErrorCode = "NOT_ALLOWED"
+	CheckoutStatusUpdatePayload2PrStatusErrorCodeNOTGITREPO    CheckoutStatusUpdatePayload2PrStatusErrorCode = "NOT_GIT_REPO"
+	CheckoutStatusUpdatePayload2PrStatusErrorCodeUNKNOWN       CheckoutStatusUpdatePayload2PrStatusErrorCode = "UNKNOWN"
+)
+
+// Valid indicates whether the value is a known member of the CheckoutStatusUpdatePayload2PrStatusErrorCode enum.
+func (e CheckoutStatusUpdatePayload2PrStatusErrorCode) Valid() bool {
+	switch e {
+	case CheckoutStatusUpdatePayload2PrStatusErrorCodeMERGECONFLICT:
+		return true
+	case CheckoutStatusUpdatePayload2PrStatusErrorCodeNOTALLOWED:
+		return true
+	case CheckoutStatusUpdatePayload2PrStatusErrorCodeNOTGITREPO:
+		return true
+	case CheckoutStatusUpdatePayload2PrStatusErrorCodeUNKNOWN:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckoutStatusUpdatePayload2UpstreamState.
+const (
+	CheckoutStatusUpdatePayload2UpstreamStateGone    CheckoutStatusUpdatePayload2UpstreamState = "gone"
+	CheckoutStatusUpdatePayload2UpstreamStateNone    CheckoutStatusUpdatePayload2UpstreamState = "none"
+	CheckoutStatusUpdatePayload2UpstreamStateTracked CheckoutStatusUpdatePayload2UpstreamState = "tracked"
+	CheckoutStatusUpdatePayload2UpstreamStateUnknown CheckoutStatusUpdatePayload2UpstreamState = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the CheckoutStatusUpdatePayload2UpstreamState enum.
+func (e CheckoutStatusUpdatePayload2UpstreamState) Valid() bool {
+	switch e {
+	case CheckoutStatusUpdatePayload2UpstreamStateGone:
+		return true
+	case CheckoutStatusUpdatePayload2UpstreamStateNone:
+		return true
+	case CheckoutStatusUpdatePayload2UpstreamStateTracked:
+		return true
+	case CheckoutStatusUpdatePayload2UpstreamStateUnknown:
 		return true
 	default:
 		return false
@@ -7220,15 +7976,48 @@ func (e CreateAgentRequestMessageConfigMcpServers2Type) Valid() bool {
 	}
 }
 
-// Defines values for CreateAgentRequestMessageConfigToolPolicyPreapprovedKind.
+// Defines values for CreateAgentRequestMessageConfigToolPolicyPreapproved0Kind.
 const (
-	CreateAgentRequestMessageConfigToolPolicyPreapprovedKindMcp CreateAgentRequestMessageConfigToolPolicyPreapprovedKind = "mcp"
+	CreateAgentRequestMessageConfigToolPolicyPreapproved0KindMcp CreateAgentRequestMessageConfigToolPolicyPreapproved0Kind = "mcp"
 )
 
-// Valid indicates whether the value is a known member of the CreateAgentRequestMessageConfigToolPolicyPreapprovedKind enum.
-func (e CreateAgentRequestMessageConfigToolPolicyPreapprovedKind) Valid() bool {
+// Valid indicates whether the value is a known member of the CreateAgentRequestMessageConfigToolPolicyPreapproved0Kind enum.
+func (e CreateAgentRequestMessageConfigToolPolicyPreapproved0Kind) Valid() bool {
 	switch e {
-	case CreateAgentRequestMessageConfigToolPolicyPreapprovedKindMcp:
+	case CreateAgentRequestMessageConfigToolPolicyPreapproved0KindMcp:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateAgentRequestMessageConfigToolPolicyPreapproved1Kind.
+const (
+	CreateAgentRequestMessageConfigToolPolicyPreapproved1KindTool CreateAgentRequestMessageConfigToolPolicyPreapproved1Kind = "tool"
+)
+
+// Valid indicates whether the value is a known member of the CreateAgentRequestMessageConfigToolPolicyPreapproved1Kind enum.
+func (e CreateAgentRequestMessageConfigToolPolicyPreapproved1Kind) Valid() bool {
+	switch e {
+	case CreateAgentRequestMessageConfigToolPolicyPreapproved1KindTool:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateAgentRequestMessageConfigToolPolicyUnmatched.
+const (
+	CreateAgentRequestMessageConfigToolPolicyUnmatchedAsk  CreateAgentRequestMessageConfigToolPolicyUnmatched = "ask"
+	CreateAgentRequestMessageConfigToolPolicyUnmatchedDeny CreateAgentRequestMessageConfigToolPolicyUnmatched = "deny"
+)
+
+// Valid indicates whether the value is a known member of the CreateAgentRequestMessageConfigToolPolicyUnmatched enum.
+func (e CreateAgentRequestMessageConfigToolPolicyUnmatched) Valid() bool {
+	switch e {
+	case CreateAgentRequestMessageConfigToolPolicyUnmatchedAsk:
+		return true
+	case CreateAgentRequestMessageConfigToolPolicyUnmatchedDeny:
 		return true
 	default:
 		return false
@@ -7508,6 +8297,81 @@ func (e CreationSubscribeResponseType) Valid() bool {
 	}
 }
 
+// Defines values for DaemonAuthPasswordSetRequestType.
+const (
+	DaemonAuthPasswordSetRequestTypeDaemonAuthPasswordSetRequest DaemonAuthPasswordSetRequestType = "daemon.auth.password.set.request"
+)
+
+// Valid indicates whether the value is a known member of the DaemonAuthPasswordSetRequestType enum.
+func (e DaemonAuthPasswordSetRequestType) Valid() bool {
+	switch e {
+	case DaemonAuthPasswordSetRequestTypeDaemonAuthPasswordSetRequest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DaemonAuthPasswordSetResponseType.
+const (
+	DaemonAuthPasswordSetResponseTypeDaemonAuthPasswordSetResponse DaemonAuthPasswordSetResponseType = "daemon.auth.password.set.response"
+)
+
+// Valid indicates whether the value is a known member of the DaemonAuthPasswordSetResponseType enum.
+func (e DaemonAuthPasswordSetResponseType) Valid() bool {
+	switch e {
+	case DaemonAuthPasswordSetResponseTypeDaemonAuthPasswordSetResponse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DaemonClientsChangedType.
+const (
+	DaemonClientsChangedTypeDaemonClientsChanged DaemonClientsChangedType = "daemon.clients.changed"
+)
+
+// Valid indicates whether the value is a known member of the DaemonClientsChangedType enum.
+func (e DaemonClientsChangedType) Valid() bool {
+	switch e {
+	case DaemonClientsChangedTypeDaemonClientsChanged:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DaemonClientsListRequestType.
+const (
+	DaemonClientsListRequestTypeDaemonClientsListRequest DaemonClientsListRequestType = "daemon.clients.list.request"
+)
+
+// Valid indicates whether the value is a known member of the DaemonClientsListRequestType enum.
+func (e DaemonClientsListRequestType) Valid() bool {
+	switch e {
+	case DaemonClientsListRequestTypeDaemonClientsListRequest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DaemonClientsListResponseType.
+const (
+	DaemonClientsListResponseTypeDaemonClientsListResponse DaemonClientsListResponseType = "daemon.clients.list.response"
+)
+
+// Valid indicates whether the value is a known member of the DaemonClientsListResponseType enum.
+func (e DaemonClientsListResponseType) Valid() bool {
+	switch e {
+	case DaemonClientsListResponseTypeDaemonClientsListResponse:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DaemonConfigChangedStatusPayloadStatus.
 const (
 	DaemonConfigChangedStatusPayloadStatusDaemonConfigChanged DaemonConfigChangedStatusPayloadStatus = "daemon_config_changed"
@@ -7721,6 +8585,57 @@ func (e DaemonPermission) Valid() bool {
 	case DaemonPermissionWorkspaceRead:
 		return true
 	case DaemonPermissionWorkspaceWrite:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DaemonSessionIpSource.
+const (
+	DaemonSessionIpSourceDirect DaemonSessionIpSource = "direct"
+	DaemonSessionIpSourceRelay  DaemonSessionIpSource = "relay"
+)
+
+// Valid indicates whether the value is a known member of the DaemonSessionIpSource enum.
+func (e DaemonSessionIpSource) Valid() bool {
+	switch e {
+	case DaemonSessionIpSourceDirect:
+		return true
+	case DaemonSessionIpSourceRelay:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DaemonSessionTransport.
+const (
+	DaemonSessionTransportDirect    DaemonSessionTransport = "direct"
+	DaemonSessionTransportHub       DaemonSessionTransport = "hub"
+	DaemonSessionTransportLocal     DaemonSessionTransport = "local"
+	DaemonSessionTransportLocalIpc  DaemonSessionTransport = "local_ipc"
+	DaemonSessionTransportRelay     DaemonSessionTransport = "relay"
+	DaemonSessionTransportTailscale DaemonSessionTransport = "tailscale"
+	DaemonSessionTransportVia       DaemonSessionTransport = "via"
+)
+
+// Valid indicates whether the value is a known member of the DaemonSessionTransport enum.
+func (e DaemonSessionTransport) Valid() bool {
+	switch e {
+	case DaemonSessionTransportDirect:
+		return true
+	case DaemonSessionTransportHub:
+		return true
+	case DaemonSessionTransportLocal:
+		return true
+	case DaemonSessionTransportLocalIpc:
+		return true
+	case DaemonSessionTransportRelay:
+		return true
+	case DaemonSessionTransportTailscale:
+		return true
+	case DaemonSessionTransportVia:
 		return true
 	default:
 		return false
@@ -8314,6 +9229,7 @@ func (e FetchAgentHistoryRequestMessageSortDirection) Valid() bool {
 
 // Defines values for FetchAgentHistoryRequestMessageSortKey.
 const (
+	FetchAgentHistoryRequestMessageSortKeyArchivedAt     FetchAgentHistoryRequestMessageSortKey = "archived_at"
 	FetchAgentHistoryRequestMessageSortKeyCreatedAt      FetchAgentHistoryRequestMessageSortKey = "created_at"
 	FetchAgentHistoryRequestMessageSortKeyStatusPriority FetchAgentHistoryRequestMessageSortKey = "status_priority"
 	FetchAgentHistoryRequestMessageSortKeyTitle          FetchAgentHistoryRequestMessageSortKey = "title"
@@ -8323,6 +9239,8 @@ const (
 // Valid indicates whether the value is a known member of the FetchAgentHistoryRequestMessageSortKey enum.
 func (e FetchAgentHistoryRequestMessageSortKey) Valid() bool {
 	switch e {
+	case FetchAgentHistoryRequestMessageSortKeyArchivedAt:
+		return true
 	case FetchAgentHistoryRequestMessageSortKeyCreatedAt:
 		return true
 	case FetchAgentHistoryRequestMessageSortKeyStatusPriority:
@@ -8504,6 +9422,24 @@ func (e FetchAgentTimelineResponseMessageType) Valid() bool {
 	}
 }
 
+// Defines values for FetchAgentsRequestMessageOrder.
+const (
+	FetchAgentsRequestMessageOrderAttention FetchAgentsRequestMessageOrder = "attention"
+	FetchAgentsRequestMessageOrderUpdatedAt FetchAgentsRequestMessageOrder = "updated_at"
+)
+
+// Valid indicates whether the value is a known member of the FetchAgentsRequestMessageOrder enum.
+func (e FetchAgentsRequestMessageOrder) Valid() bool {
+	switch e {
+	case FetchAgentsRequestMessageOrderAttention:
+		return true
+	case FetchAgentsRequestMessageOrderUpdatedAt:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FetchAgentsRequestMessageScope.
 const (
 	FetchAgentsRequestMessageScopeActive FetchAgentsRequestMessageScope = "active"
@@ -8539,6 +9475,7 @@ func (e FetchAgentsRequestMessageSortDirection) Valid() bool {
 
 // Defines values for FetchAgentsRequestMessageSortKey.
 const (
+	FetchAgentsRequestMessageSortKeyArchivedAt     FetchAgentsRequestMessageSortKey = "archived_at"
 	FetchAgentsRequestMessageSortKeyCreatedAt      FetchAgentsRequestMessageSortKey = "created_at"
 	FetchAgentsRequestMessageSortKeyStatusPriority FetchAgentsRequestMessageSortKey = "status_priority"
 	FetchAgentsRequestMessageSortKeyTitle          FetchAgentsRequestMessageSortKey = "title"
@@ -8548,6 +9485,8 @@ const (
 // Valid indicates whether the value is a known member of the FetchAgentsRequestMessageSortKey enum.
 func (e FetchAgentsRequestMessageSortKey) Valid() bool {
 	switch e {
+	case FetchAgentsRequestMessageSortKeyArchivedAt:
+		return true
 	case FetchAgentsRequestMessageSortKeyCreatedAt:
 		return true
 	case FetchAgentsRequestMessageSortKeyStatusPriority:
@@ -8657,6 +9596,36 @@ const (
 func (e FetchRecentProviderSessionsResponseMessageType) Valid() bool {
 	switch e {
 	case FetchRecentProviderSessionsResponseMessageTypeFetchRecentProviderSessionsResponse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FetchWorkspaceRequestMessageType.
+const (
+	FetchWorkspaceRequestMessageTypeFetchWorkspaceRequest FetchWorkspaceRequestMessageType = "fetch_workspace_request"
+)
+
+// Valid indicates whether the value is a known member of the FetchWorkspaceRequestMessageType enum.
+func (e FetchWorkspaceRequestMessageType) Valid() bool {
+	switch e {
+	case FetchWorkspaceRequestMessageTypeFetchWorkspaceRequest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FetchWorkspaceResponseMessageType.
+const (
+	FetchWorkspaceResponseMessageTypeFetchWorkspaceResponse FetchWorkspaceResponseMessageType = "fetch_workspace_response"
+)
+
+// Valid indicates whether the value is a known member of the FetchWorkspaceResponseMessageType enum.
+func (e FetchWorkspaceResponseMessageType) Valid() bool {
+	switch e {
+	case FetchWorkspaceResponseMessageTypeFetchWorkspaceResponse:
 		return true
 	default:
 		return false
@@ -9032,6 +10001,27 @@ func (e FileExplorerResponsePayloadFileKind) Valid() bool {
 	case FileExplorerResponsePayloadFileKindImage:
 		return true
 	case FileExplorerResponsePayloadFileKindText:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FileExplorerResponsePayloadKind.
+const (
+	FileExplorerResponsePayloadKindBinary FileExplorerResponsePayloadKind = "binary"
+	FileExplorerResponsePayloadKindImage  FileExplorerResponsePayloadKind = "image"
+	FileExplorerResponsePayloadKindText   FileExplorerResponsePayloadKind = "text"
+)
+
+// Valid indicates whether the value is a known member of the FileExplorerResponsePayloadKind enum.
+func (e FileExplorerResponsePayloadKind) Valid() bool {
+	switch e {
+	case FileExplorerResponsePayloadKindBinary:
+		return true
+	case FileExplorerResponsePayloadKindImage:
+		return true
+	case FileExplorerResponsePayloadKindText:
 		return true
 	default:
 		return false
@@ -9623,6 +10613,39 @@ func (e GithubRepositoryVisibility) Valid() bool {
 	}
 }
 
+// Defines values for HelloClientPlatform.
+const (
+	HelloClientPlatformAndroid HelloClientPlatform = "android"
+	HelloClientPlatformIos     HelloClientPlatform = "ios"
+	HelloClientPlatformLinux   HelloClientPlatform = "linux"
+	HelloClientPlatformMacos   HelloClientPlatform = "macos"
+	HelloClientPlatformUnknown HelloClientPlatform = "unknown"
+	HelloClientPlatformWeb     HelloClientPlatform = "web"
+	HelloClientPlatformWindows HelloClientPlatform = "windows"
+)
+
+// Valid indicates whether the value is a known member of the HelloClientPlatform enum.
+func (e HelloClientPlatform) Valid() bool {
+	switch e {
+	case HelloClientPlatformAndroid:
+		return true
+	case HelloClientPlatformIos:
+		return true
+	case HelloClientPlatformLinux:
+		return true
+	case HelloClientPlatformMacos:
+		return true
+	case HelloClientPlatformUnknown:
+		return true
+	case HelloClientPlatformWeb:
+		return true
+	case HelloClientPlatformWindows:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for HostSummaryStatus.
 const (
 	HostSummaryStatusConnecting HostSummaryStatus = "connecting"
@@ -9995,15 +11018,48 @@ func (e HubExecutionAgentCreateRequestMcpServers2Type) Valid() bool {
 	}
 }
 
-// Defines values for HubExecutionAgentCreateRequestToolPolicyPreapprovedKind.
+// Defines values for HubExecutionAgentCreateRequestToolPolicyPreapproved0Kind.
 const (
-	HubExecutionAgentCreateRequestToolPolicyPreapprovedKindMcp HubExecutionAgentCreateRequestToolPolicyPreapprovedKind = "mcp"
+	HubExecutionAgentCreateRequestToolPolicyPreapproved0KindMcp HubExecutionAgentCreateRequestToolPolicyPreapproved0Kind = "mcp"
 )
 
-// Valid indicates whether the value is a known member of the HubExecutionAgentCreateRequestToolPolicyPreapprovedKind enum.
-func (e HubExecutionAgentCreateRequestToolPolicyPreapprovedKind) Valid() bool {
+// Valid indicates whether the value is a known member of the HubExecutionAgentCreateRequestToolPolicyPreapproved0Kind enum.
+func (e HubExecutionAgentCreateRequestToolPolicyPreapproved0Kind) Valid() bool {
 	switch e {
-	case HubExecutionAgentCreateRequestToolPolicyPreapprovedKindMcp:
+	case HubExecutionAgentCreateRequestToolPolicyPreapproved0KindMcp:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HubExecutionAgentCreateRequestToolPolicyPreapproved1Kind.
+const (
+	HubExecutionAgentCreateRequestToolPolicyPreapproved1KindTool HubExecutionAgentCreateRequestToolPolicyPreapproved1Kind = "tool"
+)
+
+// Valid indicates whether the value is a known member of the HubExecutionAgentCreateRequestToolPolicyPreapproved1Kind enum.
+func (e HubExecutionAgentCreateRequestToolPolicyPreapproved1Kind) Valid() bool {
+	switch e {
+	case HubExecutionAgentCreateRequestToolPolicyPreapproved1KindTool:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HubExecutionAgentCreateRequestToolPolicyUnmatched.
+const (
+	HubExecutionAgentCreateRequestToolPolicyUnmatchedAsk  HubExecutionAgentCreateRequestToolPolicyUnmatched = "ask"
+	HubExecutionAgentCreateRequestToolPolicyUnmatchedDeny HubExecutionAgentCreateRequestToolPolicyUnmatched = "deny"
+)
+
+// Valid indicates whether the value is a known member of the HubExecutionAgentCreateRequestToolPolicyUnmatched enum.
+func (e HubExecutionAgentCreateRequestToolPolicyUnmatched) Valid() bool {
+	switch e {
+	case HubExecutionAgentCreateRequestToolPolicyUnmatchedAsk:
+		return true
+	case HubExecutionAgentCreateRequestToolPolicyUnmatchedDeny:
 		return true
 	default:
 		return false
@@ -11486,45 +12542,45 @@ func (e PluginNotificationMessageType) Valid() bool {
 	}
 }
 
-// Defines values for PluginNotificationOpenTarget0Type.
+// Defines values for PluginNotificationOpenTarget00Type.
 const (
-	PluginNotificationOpenTarget0TypeAgent PluginNotificationOpenTarget0Type = "agent"
+	PluginNotificationOpenTarget00TypeAgent PluginNotificationOpenTarget00Type = "agent"
 )
 
-// Valid indicates whether the value is a known member of the PluginNotificationOpenTarget0Type enum.
-func (e PluginNotificationOpenTarget0Type) Valid() bool {
+// Valid indicates whether the value is a known member of the PluginNotificationOpenTarget00Type enum.
+func (e PluginNotificationOpenTarget00Type) Valid() bool {
 	switch e {
-	case PluginNotificationOpenTarget0TypeAgent:
+	case PluginNotificationOpenTarget00TypeAgent:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for PluginNotificationOpenTarget1Type.
+// Defines values for PluginNotificationOpenTarget01Type.
 const (
-	PluginNotificationOpenTarget1TypeWorkspace PluginNotificationOpenTarget1Type = "workspace"
+	PluginNotificationOpenTarget01TypeWorkspace PluginNotificationOpenTarget01Type = "workspace"
 )
 
-// Valid indicates whether the value is a known member of the PluginNotificationOpenTarget1Type enum.
-func (e PluginNotificationOpenTarget1Type) Valid() bool {
+// Valid indicates whether the value is a known member of the PluginNotificationOpenTarget01Type enum.
+func (e PluginNotificationOpenTarget01Type) Valid() bool {
 	switch e {
-	case PluginNotificationOpenTarget1TypeWorkspace:
+	case PluginNotificationOpenTarget01TypeWorkspace:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for PluginNotificationOpenTarget2Type.
+// Defines values for PluginNotificationOpenTarget02Type.
 const (
-	PluginNotificationOpenTarget2TypeScreen PluginNotificationOpenTarget2Type = "screen"
+	PluginNotificationOpenTarget02TypeScreen PluginNotificationOpenTarget02Type = "screen"
 )
 
-// Valid indicates whether the value is a known member of the PluginNotificationOpenTarget2Type enum.
-func (e PluginNotificationOpenTarget2Type) Valid() bool {
+// Valid indicates whether the value is a known member of the PluginNotificationOpenTarget02Type enum.
+func (e PluginNotificationOpenTarget02Type) Valid() bool {
 	switch e {
-	case PluginNotificationOpenTarget2TypeScreen:
+	case PluginNotificationOpenTarget02TypeScreen:
 		return true
 	default:
 		return false
@@ -11735,6 +12791,36 @@ const (
 func (e PluginRpcSubscribeResponseType) Valid() bool {
 	switch e {
 	case PluginRpcSubscribeResponseTypePluginRpcSubscribeResponse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PluginSetRequiredRequestType.
+const (
+	PluginSetRequiredRequestTypePluginSetRequiredRequest PluginSetRequiredRequestType = "plugin.set_required.request"
+)
+
+// Valid indicates whether the value is a known member of the PluginSetRequiredRequestType enum.
+func (e PluginSetRequiredRequestType) Valid() bool {
+	switch e {
+	case PluginSetRequiredRequestTypePluginSetRequiredRequest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PluginSetRequiredResponseType.
+const (
+	PluginSetRequiredResponseTypePluginSetRequiredResponse PluginSetRequiredResponseType = "plugin.set_required.response"
+)
+
+// Valid indicates whether the value is a known member of the PluginSetRequiredResponseType enum.
+func (e PluginSetRequiredResponseType) Valid() bool {
+	switch e {
+	case PluginSetRequiredResponseTypePluginSetRequiredResponse:
 		return true
 	default:
 		return false
@@ -13664,6 +14750,108 @@ func (e PushUnregisterResponseType) Valid() bool {
 	}
 }
 
+// Defines values for QueuedAgentMessagePayloadState.
+const (
+	QueuedAgentMessagePayloadStateDispatching QueuedAgentMessagePayloadState = "dispatching"
+	QueuedAgentMessagePayloadStateQueued      QueuedAgentMessagePayloadState = "queued"
+)
+
+// Valid indicates whether the value is a known member of the QueuedAgentMessagePayloadState enum.
+func (e QueuedAgentMessagePayloadState) Valid() bool {
+	switch e {
+	case QueuedAgentMessagePayloadStateDispatching:
+		return true
+	case QueuedAgentMessagePayloadStateQueued:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QueuedMessageSender0Kind.
+const (
+	QueuedMessageSender0KindUser QueuedMessageSender0Kind = "user"
+)
+
+// Valid indicates whether the value is a known member of the QueuedMessageSender0Kind enum.
+func (e QueuedMessageSender0Kind) Valid() bool {
+	switch e {
+	case QueuedMessageSender0KindUser:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QueuedMessageSender1Kind.
+const (
+	QueuedMessageSender1KindAgentMessage QueuedMessageSender1Kind = "agent_message"
+)
+
+// Valid indicates whether the value is a known member of the QueuedMessageSender1Kind enum.
+func (e QueuedMessageSender1Kind) Valid() bool {
+	switch e {
+	case QueuedMessageSender1KindAgentMessage:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QueuedMessageSender2Event.
+const (
+	QueuedMessageSender2EventClosed             QueuedMessageSender2Event = "closed"
+	QueuedMessageSender2EventErrored            QueuedMessageSender2Event = "errored"
+	QueuedMessageSender2EventFinished           QueuedMessageSender2Event = "finished"
+	QueuedMessageSender2EventPermissionRequired QueuedMessageSender2Event = "permission-required"
+)
+
+// Valid indicates whether the value is a known member of the QueuedMessageSender2Event enum.
+func (e QueuedMessageSender2Event) Valid() bool {
+	switch e {
+	case QueuedMessageSender2EventClosed:
+		return true
+	case QueuedMessageSender2EventErrored:
+		return true
+	case QueuedMessageSender2EventFinished:
+		return true
+	case QueuedMessageSender2EventPermissionRequired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QueuedMessageSender2Kind.
+const (
+	QueuedMessageSender2KindAgentNotification QueuedMessageSender2Kind = "agent_notification"
+)
+
+// Valid indicates whether the value is a known member of the QueuedMessageSender2Kind enum.
+func (e QueuedMessageSender2Kind) Valid() bool {
+	switch e {
+	case QueuedMessageSender2KindAgentNotification:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QueuedMessageSender3Kind.
+const (
+	QueuedMessageSender3KindChangeRequestUpdate QueuedMessageSender3Kind = "change_request_update"
+)
+
+// Valid indicates whether the value is a known member of the QueuedMessageSender3Kind enum.
+func (e QueuedMessageSender3Kind) Valid() bool {
+	switch e {
+	case QueuedMessageSender3KindChangeRequestUpdate:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ReadProjectConfigRequestMessageType.
 const (
 	ReadProjectConfigRequestMessageTypeReadProjectConfigRequest ReadProjectConfigRequestMessageType = "read_project_config_request"
@@ -13889,15 +15077,48 @@ func (e ResumeAgentRequestMessageOverridesMcpServers2Type) Valid() bool {
 	}
 }
 
-// Defines values for ResumeAgentRequestMessageOverridesToolPolicyPreapprovedKind.
+// Defines values for ResumeAgentRequestMessageOverridesToolPolicyPreapproved0Kind.
 const (
-	ResumeAgentRequestMessageOverridesToolPolicyPreapprovedKindMcp ResumeAgentRequestMessageOverridesToolPolicyPreapprovedKind = "mcp"
+	ResumeAgentRequestMessageOverridesToolPolicyPreapproved0KindMcp ResumeAgentRequestMessageOverridesToolPolicyPreapproved0Kind = "mcp"
 )
 
-// Valid indicates whether the value is a known member of the ResumeAgentRequestMessageOverridesToolPolicyPreapprovedKind enum.
-func (e ResumeAgentRequestMessageOverridesToolPolicyPreapprovedKind) Valid() bool {
+// Valid indicates whether the value is a known member of the ResumeAgentRequestMessageOverridesToolPolicyPreapproved0Kind enum.
+func (e ResumeAgentRequestMessageOverridesToolPolicyPreapproved0Kind) Valid() bool {
 	switch e {
-	case ResumeAgentRequestMessageOverridesToolPolicyPreapprovedKindMcp:
+	case ResumeAgentRequestMessageOverridesToolPolicyPreapproved0KindMcp:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResumeAgentRequestMessageOverridesToolPolicyPreapproved1Kind.
+const (
+	ResumeAgentRequestMessageOverridesToolPolicyPreapproved1KindTool ResumeAgentRequestMessageOverridesToolPolicyPreapproved1Kind = "tool"
+)
+
+// Valid indicates whether the value is a known member of the ResumeAgentRequestMessageOverridesToolPolicyPreapproved1Kind enum.
+func (e ResumeAgentRequestMessageOverridesToolPolicyPreapproved1Kind) Valid() bool {
+	switch e {
+	case ResumeAgentRequestMessageOverridesToolPolicyPreapproved1KindTool:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResumeAgentRequestMessageOverridesToolPolicyUnmatched.
+const (
+	ResumeAgentRequestMessageOverridesToolPolicyUnmatchedAsk  ResumeAgentRequestMessageOverridesToolPolicyUnmatched = "ask"
+	ResumeAgentRequestMessageOverridesToolPolicyUnmatchedDeny ResumeAgentRequestMessageOverridesToolPolicyUnmatched = "deny"
+)
+
+// Valid indicates whether the value is a known member of the ResumeAgentRequestMessageOverridesToolPolicyUnmatched enum.
+func (e ResumeAgentRequestMessageOverridesToolPolicyUnmatched) Valid() bool {
+	switch e {
+	case ResumeAgentRequestMessageOverridesToolPolicyUnmatchedAsk:
+		return true
+	case ResumeAgentRequestMessageOverridesToolPolicyUnmatchedDeny:
 		return true
 	default:
 		return false
@@ -14589,6 +15810,7 @@ const (
 	SessionEventSubscriptionStatusPluginCatalogChanged   SessionEventSubscription = "status.plugin_catalog_changed"
 	SessionEventSubscriptionStatusPluginSettingsChanged  SessionEventSubscription = "status.plugin_settings_changed"
 	SessionEventSubscriptionStatusServerInfo             SessionEventSubscription = "status.server_info"
+	SessionEventSubscriptionStatusUsageReportChanged     SessionEventSubscription = "status.usage_report_changed"
 	SessionEventSubscriptionTerminalAttentionRequired    SessionEventSubscription = "terminal_attention_required"
 	SessionEventSubscriptionWorkspaceSetupProgress       SessionEventSubscription = "workspace_setup_progress"
 )
@@ -14629,6 +15851,8 @@ func (e SessionEventSubscription) Valid() bool {
 	case SessionEventSubscriptionStatusPluginSettingsChanged:
 		return true
 	case SessionEventSubscriptionStatusServerInfo:
+		return true
+	case SessionEventSubscriptionStatusUsageReportChanged:
 		return true
 	case SessionEventSubscriptionTerminalAttentionRequired:
 		return true
@@ -15767,6 +16991,69 @@ func (e SubscriptionReleaseResponseType) Valid() bool {
 	}
 }
 
+// Defines values for SyncPageRequestDirection.
+const (
+	SyncPageRequestDirectionAfter  SyncPageRequestDirection = "after"
+	SyncPageRequestDirectionBefore SyncPageRequestDirection = "before"
+	SyncPageRequestDirectionTail   SyncPageRequestDirection = "tail"
+)
+
+// Valid indicates whether the value is a known member of the SyncPageRequestDirection enum.
+func (e SyncPageRequestDirection) Valid() bool {
+	switch e {
+	case SyncPageRequestDirectionAfter:
+		return true
+	case SyncPageRequestDirectionBefore:
+		return true
+	case SyncPageRequestDirectionTail:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SyncResponseMetaMode.
+const (
+	SyncResponseMetaModeChanges  SyncResponseMetaMode = "changes"
+	SyncResponseMetaModeSnapshot SyncResponseMetaMode = "snapshot"
+)
+
+// Valid indicates whether the value is a known member of the SyncResponseMetaMode enum.
+func (e SyncResponseMetaMode) Valid() bool {
+	switch e {
+	case SyncResponseMetaModeChanges:
+		return true
+	case SyncResponseMetaModeSnapshot:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SyncResponseMetaReason.
+const (
+	SyncResponseMetaReasonChangesTooLarge SyncResponseMetaReason = "changes_too_large"
+	SyncResponseMetaReasonCursorExpired   SyncResponseMetaReason = "cursor_expired"
+	SyncResponseMetaReasonEpochChanged    SyncResponseMetaReason = "epoch_changed"
+	SyncResponseMetaReasonNoCursor        SyncResponseMetaReason = "no_cursor"
+)
+
+// Valid indicates whether the value is a known member of the SyncResponseMetaReason enum.
+func (e SyncResponseMetaReason) Valid() bool {
+	switch e {
+	case SyncResponseMetaReasonChangesTooLarge:
+		return true
+	case SyncResponseMetaReasonCursorExpired:
+		return true
+	case SyncResponseMetaReasonEpochChanged:
+		return true
+	case SyncResponseMetaReasonNoCursor:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for TerminalActivityAttentionReason.
 const (
 	TerminalActivityAttentionReasonFinished   TerminalActivityAttentionReason = "finished"
@@ -15923,6 +17210,39 @@ func (e TerminalInputMessage2Type) Valid() bool {
 	}
 }
 
+// Defines values for TerminalInputMessage3Intent.
+const (
+	TerminalInputMessage3IntentClaim  TerminalInputMessage3Intent = "claim"
+	TerminalInputMessage3IntentUpdate TerminalInputMessage3Intent = "update"
+)
+
+// Valid indicates whether the value is a known member of the TerminalInputMessage3Intent enum.
+func (e TerminalInputMessage3Intent) Valid() bool {
+	switch e {
+	case TerminalInputMessage3IntentClaim:
+		return true
+	case TerminalInputMessage3IntentUpdate:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TerminalInputMessage3Type.
+const (
+	TerminalInputMessage3TypePalette TerminalInputMessage3Type = "palette"
+)
+
+// Valid indicates whether the value is a known member of the TerminalInputMessage3Type enum.
+func (e TerminalInputMessage3Type) Valid() bool {
+	switch e {
+	case TerminalInputMessage3TypePalette:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for TerminalInputType.
 const (
 	TerminalInputTypeTerminalInput TerminalInputType = "terminal_input"
@@ -16025,6 +17345,216 @@ const (
 func (e TranscriptionResultMessageType) Valid() bool {
 	switch e {
 	case TranscriptionResultMessageTypeTranscriptionResult:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TunnelExposureChangedType.
+const (
+	TunnelExposureChangedTypeTunnelExposureChanged TunnelExposureChangedType = "tunnel.exposure.changed"
+)
+
+// Valid indicates whether the value is a known member of the TunnelExposureChangedType enum.
+func (e TunnelExposureChangedType) Valid() bool {
+	switch e {
+	case TunnelExposureChangedTypeTunnelExposureChanged:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TunnelExposureCloseRequestType.
+const (
+	TunnelExposureCloseRequestTypeTunnelExposureCloseRequest TunnelExposureCloseRequestType = "tunnel.exposure.close.request"
+)
+
+// Valid indicates whether the value is a known member of the TunnelExposureCloseRequestType enum.
+func (e TunnelExposureCloseRequestType) Valid() bool {
+	switch e {
+	case TunnelExposureCloseRequestTypeTunnelExposureCloseRequest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TunnelExposureCloseResponseType.
+const (
+	TunnelExposureCloseResponseTypeTunnelExposureCloseResponse TunnelExposureCloseResponseType = "tunnel.exposure.close.response"
+)
+
+// Valid indicates whether the value is a known member of the TunnelExposureCloseResponseType enum.
+func (e TunnelExposureCloseResponseType) Valid() bool {
+	switch e {
+	case TunnelExposureCloseResponseTypeTunnelExposureCloseResponse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TunnelExposureOpenRequestType.
+const (
+	TunnelExposureOpenRequestTypeTunnelExposureOpenRequest TunnelExposureOpenRequestType = "tunnel.exposure.open.request"
+)
+
+// Valid indicates whether the value is a known member of the TunnelExposureOpenRequestType enum.
+func (e TunnelExposureOpenRequestType) Valid() bool {
+	switch e {
+	case TunnelExposureOpenRequestTypeTunnelExposureOpenRequest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TunnelExposureOpenResponseType.
+const (
+	TunnelExposureOpenResponseTypeTunnelExposureOpenResponse TunnelExposureOpenResponseType = "tunnel.exposure.open.response"
+)
+
+// Valid indicates whether the value is a known member of the TunnelExposureOpenResponseType enum.
+func (e TunnelExposureOpenResponseType) Valid() bool {
+	switch e {
+	case TunnelExposureOpenResponseTypeTunnelExposureOpenResponse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TunnelExposureState.
+const (
+	TunnelExposureStateClosed       TunnelExposureState = "closed"
+	TunnelExposureStateConnecting   TunnelExposureState = "connecting"
+	TunnelExposureStateError        TunnelExposureState = "error"
+	TunnelExposureStateReady        TunnelExposureState = "ready"
+	TunnelExposureStateReconnecting TunnelExposureState = "reconnecting"
+)
+
+// Valid indicates whether the value is a known member of the TunnelExposureState enum.
+func (e TunnelExposureState) Valid() bool {
+	switch e {
+	case TunnelExposureStateClosed:
+		return true
+	case TunnelExposureStateConnecting:
+		return true
+	case TunnelExposureStateError:
+		return true
+	case TunnelExposureStateReady:
+		return true
+	case TunnelExposureStateReconnecting:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TunnelExposuresListRequestType.
+const (
+	TunnelExposuresListRequestTypeTunnelExposuresListRequest TunnelExposuresListRequestType = "tunnel.exposures.list.request"
+)
+
+// Valid indicates whether the value is a known member of the TunnelExposuresListRequestType enum.
+func (e TunnelExposuresListRequestType) Valid() bool {
+	switch e {
+	case TunnelExposuresListRequestTypeTunnelExposuresListRequest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TunnelExposuresListResponseType.
+const (
+	TunnelExposuresListResponseTypeTunnelExposuresListResponse TunnelExposuresListResponseType = "tunnel.exposures.list.response"
+)
+
+// Valid indicates whether the value is a known member of the TunnelExposuresListResponseType enum.
+func (e TunnelExposuresListResponseType) Valid() bool {
+	switch e {
+	case TunnelExposuresListResponseTypeTunnelExposuresListResponse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TunnelProviderAvailability0Status.
+const (
+	TunnelProviderAvailability0StatusAvailable TunnelProviderAvailability0Status = "available"
+)
+
+// Valid indicates whether the value is a known member of the TunnelProviderAvailability0Status enum.
+func (e TunnelProviderAvailability0Status) Valid() bool {
+	switch e {
+	case TunnelProviderAvailability0StatusAvailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TunnelProviderAvailability1Status.
+const (
+	TunnelProviderAvailability1StatusUnavailable TunnelProviderAvailability1Status = "unavailable"
+)
+
+// Valid indicates whether the value is a known member of the TunnelProviderAvailability1Status enum.
+func (e TunnelProviderAvailability1Status) Valid() bool {
+	switch e {
+	case TunnelProviderAvailability1StatusUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TunnelProvidersListRequestType.
+const (
+	TunnelProvidersListRequestTypeTunnelProvidersListRequest TunnelProvidersListRequestType = "tunnel.providers.list.request"
+)
+
+// Valid indicates whether the value is a known member of the TunnelProvidersListRequestType enum.
+func (e TunnelProvidersListRequestType) Valid() bool {
+	switch e {
+	case TunnelProvidersListRequestTypeTunnelProvidersListRequest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TunnelProvidersListResponseType.
+const (
+	TunnelProvidersListResponseTypeTunnelProvidersListResponse TunnelProvidersListResponseType = "tunnel.providers.list.response"
+)
+
+// Valid indicates whether the value is a known member of the TunnelProvidersListResponseType enum.
+func (e TunnelProvidersListResponseType) Valid() bool {
+	switch e {
+	case TunnelProvidersListResponseTypeTunnelProvidersListResponse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TunnelStability.
+const (
+	TunnelStabilityEphemeral TunnelStability = "ephemeral"
+	TunnelStabilityStable    TunnelStability = "stable"
+)
+
+// Valid indicates whether the value is a known member of the TunnelStability enum.
+func (e TunnelStability) Valid() bool {
+	switch e {
+	case TunnelStabilityEphemeral:
+		return true
+	case TunnelStabilityStable:
 		return true
 	default:
 		return false
@@ -16151,6 +17681,21 @@ func (e UpdateAgentResponseMessageType) Valid() bool {
 	}
 }
 
+// Defines values for UploadedFileAttachmentRole.
+const (
+	UploadedFileAttachmentRoleImage UploadedFileAttachmentRole = "image"
+)
+
+// Valid indicates whether the value is a known member of the UploadedFileAttachmentRole enum.
+func (e UploadedFileAttachmentRole) Valid() bool {
+	switch e {
+	case UploadedFileAttachmentRoleImage:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UploadedFileAttachmentType.
 const (
 	UploadedFileAttachmentTypeUploadedFile UploadedFileAttachmentType = "uploaded_file"
@@ -16256,45 +17801,33 @@ func (e UsageProblem2Kind) Valid() bool {
 	}
 }
 
-// Defines values for UsageReport0Status.
+// Defines values for UsageRefresh.
 const (
-	UsageReport0StatusAvailable UsageReport0Status = "available"
+	UsageRefreshAutomatic UsageRefresh = "automatic"
+	UsageRefreshManual    UsageRefresh = "manual"
 )
 
-// Valid indicates whether the value is a known member of the UsageReport0Status enum.
-func (e UsageReport0Status) Valid() bool {
+// Valid indicates whether the value is a known member of the UsageRefresh enum.
+func (e UsageRefresh) Valid() bool {
 	switch e {
-	case UsageReport0StatusAvailable:
+	case UsageRefreshAutomatic:
+		return true
+	case UsageRefreshManual:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UsageReport1Status.
+// Defines values for UsageReportChangedStatusPayloadStatus.
 const (
-	UsageReport1StatusUnavailable UsageReport1Status = "unavailable"
+	UsageReportChangedStatusPayloadStatusUsageReportChanged UsageReportChangedStatusPayloadStatus = "usage_report_changed"
 )
 
-// Valid indicates whether the value is a known member of the UsageReport1Status enum.
-func (e UsageReport1Status) Valid() bool {
+// Valid indicates whether the value is a known member of the UsageReportChangedStatusPayloadStatus enum.
+func (e UsageReportChangedStatusPayloadStatus) Valid() bool {
 	switch e {
-	case UsageReport1StatusUnavailable:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UsageReport2Status.
-const (
-	UsageReport2StatusError UsageReport2Status = "error"
-)
-
-// Valid indicates whether the value is a known member of the UsageReport2Status enum.
-func (e UsageReport2Status) Valid() bool {
-	switch e {
-	case UsageReport2StatusError:
+	case UsageReportChangedStatusPayloadStatusUsageReportChanged:
 		return true
 	default:
 		return false
@@ -16340,6 +17873,66 @@ const (
 func (e UsageReportEntryLoginErrorsReport1Status) Valid() bool {
 	switch e {
 	case UsageReportEntryLoginErrorsReport1StatusError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UsageReportEntryReport0Status.
+const (
+	UsageReportEntryReport0StatusAvailable UsageReportEntryReport0Status = "available"
+)
+
+// Valid indicates whether the value is a known member of the UsageReportEntryReport0Status enum.
+func (e UsageReportEntryReport0Status) Valid() bool {
+	switch e {
+	case UsageReportEntryReport0StatusAvailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UsageReportEntryReport1Status.
+const (
+	UsageReportEntryReport1StatusUnavailable UsageReportEntryReport1Status = "unavailable"
+)
+
+// Valid indicates whether the value is a known member of the UsageReportEntryReport1Status enum.
+func (e UsageReportEntryReport1Status) Valid() bool {
+	switch e {
+	case UsageReportEntryReport1StatusUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UsageReportEntryReport2Status.
+const (
+	UsageReportEntryReport2StatusError UsageReportEntryReport2Status = "error"
+)
+
+// Valid indicates whether the value is a known member of the UsageReportEntryReport2Status enum.
+func (e UsageReportEntryReport2Status) Valid() bool {
+	switch e {
+	case UsageReportEntryReport2StatusError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UsageReportEntryReport3Status.
+const (
+	UsageReportEntryReport3StatusNotFetched UsageReportEntryReport3Status = "not_fetched"
+)
+
+// Valid indicates whether the value is a known member of the UsageReportEntryReport3Status enum.
+func (e UsageReportEntryReport3Status) Valid() bool {
+	switch e {
+	case UsageReportEntryReport3StatusNotFetched:
 		return true
 	default:
 		return false
@@ -16406,6 +17999,33 @@ func (e VoiceInputStateMessageType) Valid() bool {
 	}
 }
 
+// Defines values for WSClientType.
+const (
+	WSClientTypeBrowser WSClientType = "browser"
+	WSClientTypeCli     WSClientType = "cli"
+	WSClientTypeHub     WSClientType = "hub"
+	WSClientTypeMcp     WSClientType = "mcp"
+	WSClientTypeMobile  WSClientType = "mobile"
+)
+
+// Valid indicates whether the value is a known member of the WSClientType enum.
+func (e WSClientType) Valid() bool {
+	switch e {
+	case WSClientTypeBrowser:
+		return true
+	case WSClientTypeCli:
+		return true
+	case WSClientTypeHub:
+		return true
+	case WSClientTypeMcp:
+		return true
+	case WSClientTypeMobile:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for WSHelloMessageAuth0Kind.
 const (
 	WSHelloMessageAuth0KindPassword WSHelloMessageAuth0Kind = "password"
@@ -16436,33 +18056,6 @@ func (e WSHelloMessageAuth1Kind) Valid() bool {
 	}
 }
 
-// Defines values for WSHelloMessageClientType.
-const (
-	WSHelloMessageClientTypeBrowser WSHelloMessageClientType = "browser"
-	WSHelloMessageClientTypeCli     WSHelloMessageClientType = "cli"
-	WSHelloMessageClientTypeHub     WSHelloMessageClientType = "hub"
-	WSHelloMessageClientTypeMcp     WSHelloMessageClientType = "mcp"
-	WSHelloMessageClientTypeMobile  WSHelloMessageClientType = "mobile"
-)
-
-// Valid indicates whether the value is a known member of the WSHelloMessageClientType enum.
-func (e WSHelloMessageClientType) Valid() bool {
-	switch e {
-	case WSHelloMessageClientTypeBrowser:
-		return true
-	case WSHelloMessageClientTypeCli:
-		return true
-	case WSHelloMessageClientTypeHub:
-		return true
-	case WSHelloMessageClientTypeMcp:
-		return true
-	case WSHelloMessageClientTypeMobile:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for WSHelloMessageType.
 const (
 	WSHelloMessageTypeHello WSHelloMessageType = "hello"
@@ -16472,42 +18065,6 @@ const (
 func (e WSHelloMessageType) Valid() bool {
 	switch e {
 	case WSHelloMessageTypeHello:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for WSHelloRejectedMessageAccepts.
-const (
-	WSHelloRejectedMessageAcceptsPassword WSHelloRejectedMessageAccepts = "password"
-)
-
-// Valid indicates whether the value is a known member of the WSHelloRejectedMessageAccepts enum.
-func (e WSHelloRejectedMessageAccepts) Valid() bool {
-	switch e {
-	case WSHelloRejectedMessageAcceptsPassword:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for WSHelloRejectedMessageReason.
-const (
-	WSHelloRejectedMessageReasonIncompatibleProtocol WSHelloRejectedMessageReason = "incompatible_protocol"
-	WSHelloRejectedMessageReasonIncorrectPassword    WSHelloRejectedMessageReason = "incorrect_password"
-	WSHelloRejectedMessageReasonPasswordRequired     WSHelloRejectedMessageReason = "password_required"
-)
-
-// Valid indicates whether the value is a known member of the WSHelloRejectedMessageReason enum.
-func (e WSHelloRejectedMessageReason) Valid() bool {
-	switch e {
-	case WSHelloRejectedMessageReasonIncompatibleProtocol:
-		return true
-	case WSHelloRejectedMessageReasonIncorrectPassword:
-		return true
-	case WSHelloRejectedMessageReasonPasswordRequired:
 		return true
 	default:
 		return false
@@ -16637,6 +18194,36 @@ const (
 func (e WaitForFinishResponseMessageType) Valid() bool {
 	switch e {
 	case WaitForFinishResponseMessageTypeWaitForFinishResponse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WorkspaceArchiveListRequestType.
+const (
+	WorkspaceArchiveListRequestTypeWorkspaceArchiveListRequest WorkspaceArchiveListRequestType = "workspace.archive.list.request"
+)
+
+// Valid indicates whether the value is a known member of the WorkspaceArchiveListRequestType enum.
+func (e WorkspaceArchiveListRequestType) Valid() bool {
+	switch e {
+	case WorkspaceArchiveListRequestTypeWorkspaceArchiveListRequest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WorkspaceArchiveListResponseType.
+const (
+	WorkspaceArchiveListResponseTypeWorkspaceArchiveListResponse WorkspaceArchiveListResponseType = "workspace.archive.list.response"
+)
+
+// Valid indicates whether the value is a known member of the WorkspaceArchiveListResponseType enum.
+func (e WorkspaceArchiveListResponseType) Valid() bool {
+	switch e {
+	case WorkspaceArchiveListResponseTypeWorkspaceArchiveListResponse:
 		return true
 	default:
 		return false
@@ -16947,6 +18534,7 @@ const (
 	WorkspaceDescriptorPayloadStatusFailed     WorkspaceDescriptorPayloadStatus = "failed"
 	WorkspaceDescriptorPayloadStatusNeedsInput WorkspaceDescriptorPayloadStatus = "needs_input"
 	WorkspaceDescriptorPayloadStatusRunning    WorkspaceDescriptorPayloadStatus = "running"
+	WorkspaceDescriptorPayloadStatusWaiting    WorkspaceDescriptorPayloadStatus = "waiting"
 )
 
 // Valid indicates whether the value is a known member of the WorkspaceDescriptorPayloadStatus enum.
@@ -16961,6 +18549,8 @@ func (e WorkspaceDescriptorPayloadStatus) Valid() bool {
 	case WorkspaceDescriptorPayloadStatusNeedsInput:
 		return true
 	case WorkspaceDescriptorPayloadStatusRunning:
+		return true
+	case WorkspaceDescriptorPayloadStatusWaiting:
 		return true
 	default:
 		return false
@@ -17309,15 +18899,48 @@ func (e WorkspaceInitialAgentConfigMcpServers2Type) Valid() bool {
 	}
 }
 
-// Defines values for WorkspaceInitialAgentConfigToolPolicyPreapprovedKind.
+// Defines values for WorkspaceInitialAgentConfigToolPolicyPreapproved0Kind.
 const (
-	WorkspaceInitialAgentConfigToolPolicyPreapprovedKindMcp WorkspaceInitialAgentConfigToolPolicyPreapprovedKind = "mcp"
+	WorkspaceInitialAgentConfigToolPolicyPreapproved0KindMcp WorkspaceInitialAgentConfigToolPolicyPreapproved0Kind = "mcp"
 )
 
-// Valid indicates whether the value is a known member of the WorkspaceInitialAgentConfigToolPolicyPreapprovedKind enum.
-func (e WorkspaceInitialAgentConfigToolPolicyPreapprovedKind) Valid() bool {
+// Valid indicates whether the value is a known member of the WorkspaceInitialAgentConfigToolPolicyPreapproved0Kind enum.
+func (e WorkspaceInitialAgentConfigToolPolicyPreapproved0Kind) Valid() bool {
 	switch e {
-	case WorkspaceInitialAgentConfigToolPolicyPreapprovedKindMcp:
+	case WorkspaceInitialAgentConfigToolPolicyPreapproved0KindMcp:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WorkspaceInitialAgentConfigToolPolicyPreapproved1Kind.
+const (
+	WorkspaceInitialAgentConfigToolPolicyPreapproved1KindTool WorkspaceInitialAgentConfigToolPolicyPreapproved1Kind = "tool"
+)
+
+// Valid indicates whether the value is a known member of the WorkspaceInitialAgentConfigToolPolicyPreapproved1Kind enum.
+func (e WorkspaceInitialAgentConfigToolPolicyPreapproved1Kind) Valid() bool {
+	switch e {
+	case WorkspaceInitialAgentConfigToolPolicyPreapproved1KindTool:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WorkspaceInitialAgentConfigToolPolicyUnmatched.
+const (
+	WorkspaceInitialAgentConfigToolPolicyUnmatchedAsk  WorkspaceInitialAgentConfigToolPolicyUnmatched = "ask"
+	WorkspaceInitialAgentConfigToolPolicyUnmatchedDeny WorkspaceInitialAgentConfigToolPolicyUnmatched = "deny"
+)
+
+// Valid indicates whether the value is a known member of the WorkspaceInitialAgentConfigToolPolicyUnmatched enum.
+func (e WorkspaceInitialAgentConfigToolPolicyUnmatched) Valid() bool {
+	switch e {
+	case WorkspaceInitialAgentConfigToolPolicyUnmatchedAsk:
+		return true
+	case WorkspaceInitialAgentConfigToolPolicyUnmatchedDeny:
 		return true
 	default:
 		return false
@@ -17924,6 +19547,66 @@ func (e WorkspaceScriptStopResponseMessageType) Valid() bool {
 	}
 }
 
+// Defines values for WorkspaceScriptTunnelCloseRequestType.
+const (
+	WorkspaceScriptTunnelCloseRequestTypeWorkspaceScriptTunnelCloseRequest WorkspaceScriptTunnelCloseRequestType = "workspace.script.tunnel.close.request"
+)
+
+// Valid indicates whether the value is a known member of the WorkspaceScriptTunnelCloseRequestType enum.
+func (e WorkspaceScriptTunnelCloseRequestType) Valid() bool {
+	switch e {
+	case WorkspaceScriptTunnelCloseRequestTypeWorkspaceScriptTunnelCloseRequest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WorkspaceScriptTunnelCloseResponseMessageType.
+const (
+	WorkspaceScriptTunnelCloseResponseMessageTypeWorkspaceScriptTunnelCloseResponse WorkspaceScriptTunnelCloseResponseMessageType = "workspace.script.tunnel.close.response"
+)
+
+// Valid indicates whether the value is a known member of the WorkspaceScriptTunnelCloseResponseMessageType enum.
+func (e WorkspaceScriptTunnelCloseResponseMessageType) Valid() bool {
+	switch e {
+	case WorkspaceScriptTunnelCloseResponseMessageTypeWorkspaceScriptTunnelCloseResponse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WorkspaceScriptTunnelOpenRequestType.
+const (
+	WorkspaceScriptTunnelOpenRequestTypeWorkspaceScriptTunnelOpenRequest WorkspaceScriptTunnelOpenRequestType = "workspace.script.tunnel.open.request"
+)
+
+// Valid indicates whether the value is a known member of the WorkspaceScriptTunnelOpenRequestType enum.
+func (e WorkspaceScriptTunnelOpenRequestType) Valid() bool {
+	switch e {
+	case WorkspaceScriptTunnelOpenRequestTypeWorkspaceScriptTunnelOpenRequest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WorkspaceScriptTunnelOpenResponseMessageType.
+const (
+	WorkspaceScriptTunnelOpenResponseMessageTypeWorkspaceScriptTunnelOpenResponse WorkspaceScriptTunnelOpenResponseMessageType = "workspace.script.tunnel.open.response"
+)
+
+// Valid indicates whether the value is a known member of the WorkspaceScriptTunnelOpenResponseMessageType enum.
+func (e WorkspaceScriptTunnelOpenResponseMessageType) Valid() bool {
+	switch e {
+	case WorkspaceScriptTunnelOpenResponseMessageTypeWorkspaceScriptTunnelOpenResponse:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for WorkspaceSetupProgressMessagePayloadBlockedSourceKind.
 const (
 	WorkspaceSetupProgressMessagePayloadBlockedSourceKindChangeRequest WorkspaceSetupProgressMessagePayloadBlockedSourceKind = "change_request"
@@ -18322,6 +20005,9 @@ type AbortRequestMessage struct {
 // AbortRequestMessageType defines model for AbortRequestMessage.Type.
 type AbortRequestMessageType string
 
+// ActiveTurnBehavior defines model for ActiveTurnBehavior.
+type ActiveTurnBehavior string
+
 // ActivityLogMessage defines model for ActivityLogMessage.
 type ActivityLogMessage struct {
 	Payload ActivityLogPayload     `json:"payload"`
@@ -18459,8 +20145,9 @@ type AgentBackgroundWorkStopResponseMessageType string
 
 // AgentBackgroundWorkSummary defines model for AgentBackgroundWorkSummary.
 type AgentBackgroundWorkSummary struct {
-	Count        int  `json:"count"`
-	RunningCount *int `json:"runningCount,omitempty"`
+	Count          int  `json:"count"`
+	HeartbeatCount *int `json:"heartbeatCount,omitempty"`
+	RunningCount   *int `json:"runningCount,omitempty"`
 }
 
 // AgentBackgroundWorkUpdateMessage defines model for AgentBackgroundWorkUpdateMessage.
@@ -18487,10 +20174,11 @@ type AgentConfigApply struct {
 
 // AgentConfigApplyRequestMessage defines model for AgentConfigApplyRequestMessage.
 type AgentConfigApplyRequestMessage struct {
-	AgentId   string                             `json:"agentId"`
-	Config    AgentConfigApply                   `json:"config"`
-	RequestId string                             `json:"requestId"`
-	Type      AgentConfigApplyRequestMessageType `json:"type"`
+	AgentId          string                             `json:"agentId"`
+	Config           AgentConfigApply                   `json:"config"`
+	ExpectedProvider *AgentProvider                     `json:"expectedProvider,omitempty"`
+	RequestId        string                             `json:"requestId"`
+	Type             AgentConfigApplyRequestMessageType `json:"type"`
 }
 
 // AgentConfigApplyRequestMessageType defines model for AgentConfigApplyRequestMessage.Type.
@@ -18574,11 +20262,9 @@ type AgentCreateRequest struct {
 		ThinkingOptionId *string                                                               `json:"thinkingOptionId,omitempty"`
 		Title            *string                                                               `json:"title,omitempty"`
 		ToolPolicy       *struct {
-			Preapproved []struct {
-				Kind   AgentCreateRequestConfigToolPolicyPreapprovedKind `json:"kind"`
-				Server string                                            `json:"server"`
-				Tool   string                                            `json:"tool"`
-			} `json:"preapproved"`
+			DenyMessage *string                                                 `json:"denyMessage,omitempty"`
+			Preapproved []AgentCreateRequest_Config_ToolPolicy_Preapproved_Item `json:"preapproved"`
+			Unmatched   *AgentCreateRequestConfigToolPolicyUnmatched            `json:"unmatched,omitempty"`
 		} `json:"toolPolicy,omitempty"`
 	} `json:"config"`
 	Env *map[string]string `json:"env,omitempty"`
@@ -18650,8 +20336,32 @@ type AgentCreateRequest_Config_McpServers_AdditionalProperties struct {
 	union json.RawMessage
 }
 
-// AgentCreateRequestConfigToolPolicyPreapprovedKind defines model for AgentCreateRequest.Config.ToolPolicy.Preapproved.Kind.
-type AgentCreateRequestConfigToolPolicyPreapprovedKind string
+// AgentCreateRequestConfigToolPolicyPreapproved0 defines model for .
+type AgentCreateRequestConfigToolPolicyPreapproved0 struct {
+	Kind   AgentCreateRequestConfigToolPolicyPreapproved0Kind `json:"kind"`
+	Server string                                             `json:"server"`
+	Tool   string                                             `json:"tool"`
+}
+
+// AgentCreateRequestConfigToolPolicyPreapproved0Kind defines model for AgentCreateRequest.Config.ToolPolicy.Preapproved.0.Kind.
+type AgentCreateRequestConfigToolPolicyPreapproved0Kind string
+
+// AgentCreateRequestConfigToolPolicyPreapproved1 defines model for .
+type AgentCreateRequestConfigToolPolicyPreapproved1 struct {
+	Kind AgentCreateRequestConfigToolPolicyPreapproved1Kind `json:"kind"`
+	Name string                                             `json:"name"`
+}
+
+// AgentCreateRequestConfigToolPolicyPreapproved1Kind defines model for AgentCreateRequest.Config.ToolPolicy.Preapproved.1.Kind.
+type AgentCreateRequestConfigToolPolicyPreapproved1Kind string
+
+// AgentCreateRequest_Config_ToolPolicy_Preapproved_Item defines model for AgentCreateRequest.config.toolPolicy.preapproved.Item.
+type AgentCreateRequest_Config_ToolPolicy_Preapproved_Item struct {
+	union json.RawMessage
+}
+
+// AgentCreateRequestConfigToolPolicyUnmatched defines model for AgentCreateRequest.Config.ToolPolicy.Unmatched.
+type AgentCreateRequestConfigToolPolicyUnmatched string
 
 // AgentCreateRequestGitAction defines model for AgentCreateRequest.Git.Action.
 type AgentCreateRequestGitAction string
@@ -18981,11 +20691,15 @@ type AgentPermissionRequestPayload struct {
 	Id          string                                `json:"id"`
 	Input       *map[string]interface{}               `json:"input,omitempty"`
 	Kind        AgentPermissionRequestPayloadKind     `json:"kind"`
-	Metadata    *map[string]interface{}               `json:"metadata,omitempty"`
-	Name        string                                `json:"name"`
-	Provider    AgentProvider                         `json:"provider"`
-	Suggestions *[]map[string]interface{}             `json:"suggestions,omitempty"`
-	Title       *string                               `json:"title,omitempty"`
+	Mcp         *struct {
+		Server string `json:"server"`
+		Tool   string `json:"tool"`
+	} `json:"mcp,omitempty"`
+	Metadata    *map[string]interface{}   `json:"metadata,omitempty"`
+	Name        string                    `json:"name"`
+	Provider    AgentProvider             `json:"provider"`
+	Suggestions *[]map[string]interface{} `json:"suggestions,omitempty"`
+	Title       *string                   `json:"title,omitempty"`
 }
 
 // AgentPermissionRequestPayloadActionsBehavior defines model for AgentPermissionRequestPayload.Actions.Behavior.
@@ -19287,12 +21001,191 @@ type AgentProfile struct {
 // AgentProvider defines model for AgentProvider.
 type AgentProvider = string
 
+// AgentProviderSwitchRequest defines model for AgentProviderSwitchRequest.
+type AgentProviderSwitchRequest struct {
+	ActiveTurnBehavior *AgentProviderSwitchRequestActiveTurnBehavior `json:"activeTurnBehavior,omitempty"`
+	AgentId            string                                        `json:"agentId"`
+	Attachments        interface{}                                   `json:"attachments,omitempty"`
+	Images             *[]struct {
+		Data     string `json:"data"`
+		MimeType string `json:"mimeType"`
+	} `json:"images,omitempty"`
+	MessageId        string                         `json:"messageId"`
+	ModeId           *string                        `json:"modeId,omitempty"`
+	Model            *string                        `json:"model,omitempty"`
+	Provider         AgentProvider                  `json:"provider"`
+	ProviderOptions  *map[string]interface{}        `json:"providerOptions,omitempty"`
+	RequestId        string                         `json:"requestId"`
+	Text             string                         `json:"text"`
+	ThinkingOptionId *string                        `json:"thinkingOptionId,omitempty"`
+	Type             AgentProviderSwitchRequestType `json:"type"`
+}
+
+// AgentProviderSwitchRequestActiveTurnBehavior defines model for AgentProviderSwitchRequest.ActiveTurnBehavior.
+type AgentProviderSwitchRequestActiveTurnBehavior string
+
+// AgentProviderSwitchRequestType defines model for AgentProviderSwitchRequest.Type.
+type AgentProviderSwitchRequestType string
+
+// AgentProviderSwitchResponseMessage defines model for AgentProviderSwitchResponseMessage.
+type AgentProviderSwitchResponseMessage struct {
+	Payload struct {
+		Accepted       bool                                                     `json:"accepted"`
+		Agent          *AgentSnapshotPayload                                    `json:"agent,omitempty"`
+		AgentId        string                                                   `json:"agentId"`
+		DeliveryStatus *AgentProviderSwitchResponseMessagePayloadDeliveryStatus `json:"deliveryStatus,omitempty"`
+		Error          *string                                                  `json:"error"`
+		MessageId      *string                                                  `json:"messageId,omitempty"`
+		RequestId      string                                                   `json:"requestId"`
+	} `json:"payload"`
+	Type AgentProviderSwitchResponseMessageType `json:"type"`
+}
+
+// AgentProviderSwitchResponseMessagePayloadDeliveryStatus defines model for AgentProviderSwitchResponseMessage.Payload.DeliveryStatus.
+type AgentProviderSwitchResponseMessagePayloadDeliveryStatus string
+
+// AgentProviderSwitchResponseMessageType defines model for AgentProviderSwitchResponseMessage.Type.
+type AgentProviderSwitchResponseMessageType string
+
+// AgentQueueMissReason defines model for AgentQueueMissReason.
+type AgentQueueMissReason string
+
+// AgentQueuePromoteRequestMessage defines model for AgentQueuePromoteRequestMessage.
+type AgentQueuePromoteRequestMessage struct {
+	ActiveTurnBehavior ActiveTurnBehavior                  `json:"activeTurnBehavior"`
+	AgentId            string                              `json:"agentId"`
+	MessageId          string                              `json:"messageId"`
+	RequestId          string                              `json:"requestId"`
+	Type               AgentQueuePromoteRequestMessageType `json:"type"`
+}
+
+// AgentQueuePromoteRequestMessageType defines model for AgentQueuePromoteRequestMessage.Type.
+type AgentQueuePromoteRequestMessageType string
+
+// AgentQueuePromoteResponseMessage defines model for AgentQueuePromoteResponseMessage.
+type AgentQueuePromoteResponseMessage struct {
+	Payload struct {
+		AgentId       string                `json:"agentId"`
+		DispatchedIds *[]string             `json:"dispatchedIds,omitempty"`
+		Error         *string               `json:"error"`
+		MessageId     string                `json:"messageId"`
+		Promoted      bool                  `json:"promoted"`
+		Reason        *AgentQueueMissReason `json:"reason,omitempty"`
+		RequestId     string                `json:"requestId"`
+	} `json:"payload"`
+	Type AgentQueuePromoteResponseMessageType `json:"type"`
+}
+
+// AgentQueuePromoteResponseMessageType defines model for AgentQueuePromoteResponseMessage.Type.
+type AgentQueuePromoteResponseMessageType string
+
+// AgentQueueSyncRequestMessage defines model for AgentQueueSyncRequestMessage.
+type AgentQueueSyncRequestMessage struct {
+	Args struct {
+		AgentId string `json:"agentId"`
+	} `json:"args"`
+	Page      *SyncPageRequest                 `json:"page,omitempty"`
+	RequestId string                           `json:"requestId"`
+	Subscribe *SyncSubscribe                   `json:"subscribe,omitempty"`
+	Sync      *SyncCursor                      `json:"sync,omitempty"`
+	Type      AgentQueueSyncRequestMessageType `json:"type"`
+}
+
+// AgentQueueSyncRequestMessageType defines model for AgentQueueSyncRequestMessage.Type.
+type AgentQueueSyncRequestMessageType string
+
+// AgentQueueSyncResponseMessage defines model for AgentQueueSyncResponseMessage.
+type AgentQueueSyncResponseMessage struct {
+	Payload struct {
+		Delta *struct {
+			Meta *struct {
+				Held bool `json:"held"`
+			} `json:"meta,omitempty"`
+			Removals []VersionedRemoval `json:"removals"`
+			Upserts  []struct {
+				Seq   int                       `json:"seq"`
+				Value QueuedAgentMessagePayload `json:"value"`
+			} `json:"upserts"`
+		} `json:"delta,omitempty"`
+		Error     *string `json:"error"`
+		RequestId string  `json:"requestId"`
+		Snapshot  *struct {
+			Items []struct {
+				Seq   int                       `json:"seq"`
+				Value QueuedAgentMessagePayload `json:"value"`
+			} `json:"items"`
+			Meta struct {
+				Held bool `json:"held"`
+			} `json:"meta"`
+		} `json:"snapshot,omitempty"`
+		SubscriptionId *string           `json:"subscriptionId,omitempty"`
+		Sync           *SyncResponseMeta `json:"sync,omitempty"`
+	} `json:"payload"`
+	Type AgentQueueSyncResponseMessageType `json:"type"`
+}
+
+// AgentQueueSyncResponseMessageType defines model for AgentQueueSyncResponseMessage.Type.
+type AgentQueueSyncResponseMessageType string
+
+// AgentQueueUpdateMessage defines model for AgentQueueUpdateMessage.
+type AgentQueueUpdateMessage struct {
+	Payload struct {
+		Epoch string `json:"epoch"`
+		Event struct {
+			Meta *struct {
+				Held bool `json:"held"`
+			} `json:"meta,omitempty"`
+			Removals []VersionedRemoval `json:"removals"`
+			Upserts  []struct {
+				Seq   int                       `json:"seq"`
+				Value QueuedAgentMessagePayload `json:"value"`
+			} `json:"upserts"`
+		} `json:"event"`
+		PrevSeq        int     `json:"prevSeq"`
+		Seq            int     `json:"seq"`
+		SubscriptionId *string `json:"subscriptionId,omitempty"`
+	} `json:"payload"`
+	Type AgentQueueUpdateMessageType `json:"type"`
+}
+
+// AgentQueueUpdateMessageType defines model for AgentQueueUpdateMessage.Type.
+type AgentQueueUpdateMessageType string
+
+// AgentQueueWithdrawRequestMessage defines model for AgentQueueWithdrawRequestMessage.
+type AgentQueueWithdrawRequestMessage struct {
+	AgentId   string                               `json:"agentId"`
+	MessageId string                               `json:"messageId"`
+	RequestId string                               `json:"requestId"`
+	Type      AgentQueueWithdrawRequestMessageType `json:"type"`
+}
+
+// AgentQueueWithdrawRequestMessageType defines model for AgentQueueWithdrawRequestMessage.Type.
+type AgentQueueWithdrawRequestMessageType string
+
+// AgentQueueWithdrawResponseMessage defines model for AgentQueueWithdrawResponseMessage.
+type AgentQueueWithdrawResponseMessage struct {
+	Payload struct {
+		AgentId   string                     `json:"agentId"`
+		Error     *string                    `json:"error"`
+		Item      *QueuedAgentMessagePayload `json:"item,omitempty"`
+		MessageId string                     `json:"messageId"`
+		Reason    *AgentQueueMissReason      `json:"reason,omitempty"`
+		RequestId string                     `json:"requestId"`
+		Withdrawn bool                       `json:"withdrawn"`
+	} `json:"payload"`
+	Type AgentQueueWithdrawResponseMessageType `json:"type"`
+}
+
+// AgentQueueWithdrawResponseMessageType defines model for AgentQueueWithdrawResponseMessage.Type.
+type AgentQueueWithdrawResponseMessageType string
+
 // AgentRefreshedStatusPayload defines model for AgentRefreshedStatusPayload.
 type AgentRefreshedStatusPayload struct {
-	AgentId      string                            `json:"agentId"`
-	RequestId    string                            `json:"requestId"`
-	Status       AgentRefreshedStatusPayloadStatus `json:"status"`
-	TimelineSize *float32                          `json:"timelineSize,omitempty"`
+	AgentId         string                            `json:"agentId"`
+	HistoryDiverged *bool                             `json:"historyDiverged,omitempty"`
+	RequestId       string                            `json:"requestId"`
+	Status          AgentRefreshedStatusPayloadStatus `json:"status"`
+	TimelineSize    *float32                          `json:"timelineSize,omitempty"`
 }
 
 // AgentRefreshedStatusPayloadStatus defines model for AgentRefreshedStatusPayload.Status.
@@ -19558,11 +21451,12 @@ type AgentSnapshotPayload struct {
 	AttentionReason    *AgentSnapshotPayloadAttentionReason `json:"attentionReason,omitempty"`
 	AttentionTimestamp *string                              `json:"attentionTimestamp,omitempty"`
 	AvailableModes     []struct {
-		ColorTier   *string `json:"colorTier,omitempty"`
-		Description *string `json:"description,omitempty"`
-		Icon        *string `json:"icon,omitempty"`
-		Id          string  `json:"id"`
-		Label       string  `json:"label"`
+		ColorTier    *string `json:"colorTier,omitempty"`
+		Description  *string `json:"description,omitempty"`
+		Icon         *string `json:"icon,omitempty"`
+		Id           string  `json:"id"`
+		IsUnattended *bool   `json:"isUnattended,omitempty"`
+		Label        string  `json:"label"`
 	} `json:"availableModes"`
 	Background                *bool                             `json:"background,omitempty"`
 	BackgroundWork            *AgentBackgroundWorkSummary       `json:"backgroundWork,omitempty"`
@@ -19588,6 +21482,7 @@ type AgentSnapshotPayload struct {
 	LastUserMessageAt  *string                         `json:"lastUserMessageAt"`
 	Metadata           *map[string]interface{}         `json:"metadata,omitempty"`
 	Model              *string                         `json:"model"`
+	NextTurnPending    *bool                           `json:"nextTurnPending,omitempty"`
 	Options            *map[string]interface{}         `json:"options,omitempty"`
 	PendingPermissions []AgentPermissionRequestPayload `json:"pendingPermissions"`
 	Persistence        *struct {
@@ -19613,6 +21508,7 @@ type AgentSnapshotPayload struct {
 	Title            *string        `json:"title"`
 	UpdatedAt        string         `json:"updatedAt"`
 	UsageScopeKey    *string        `json:"usageScopeKey,omitempty"`
+	WaitingOn        *int           `json:"waitingOn,omitempty"`
 	WorkspaceId      *string        `json:"workspaceId,omitempty"`
 }
 
@@ -19621,6 +21517,7 @@ type AgentSnapshotPayloadAttentionReason string
 
 // AgentSnapshotPayload_Capabilities defines model for AgentSnapshotPayload.Capabilities.
 type AgentSnapshotPayload_Capabilities struct {
+	SupportsActiveTurnSteering *bool           `json:"supportsActiveTurnSteering,omitempty"`
 	SupportsDynamicModes       bool            `json:"supportsDynamicModes"`
 	SupportsMcpServers         bool            `json:"supportsMcpServers"`
 	SupportsReasoningStream    bool            `json:"supportsReasoningStream"`
@@ -19677,11 +21574,12 @@ type AgentStreamEventPayload1Type string
 
 // AgentStreamEventPayload2 defines model for .
 type AgentStreamEventPayload2 struct {
-	Metrics  *[]AgentMetric               `json:"metrics,omitempty"`
-	Provider AgentProvider                `json:"provider"`
-	TurnId   *string                      `json:"turnId,omitempty"`
-	Type     AgentStreamEventPayload2Type `json:"type"`
-	Usage    *struct {
+	Metrics         *[]AgentMetric               `json:"metrics,omitempty"`
+	NextTurnPending *bool                        `json:"nextTurnPending,omitempty"`
+	Provider        AgentProvider                `json:"provider"`
+	TurnId          *string                      `json:"turnId,omitempty"`
+	Type            AgentStreamEventPayload2Type `json:"type"`
+	Usage           *struct {
 		CachedInputTokens       *float32 `json:"cachedInputTokens,omitempty"`
 		ContextWindowMaxTokens  *float32 `json:"contextWindowMaxTokens,omitempty"`
 		ContextWindowUsedTokens *float32 `json:"contextWindowUsedTokens,omitempty"`
@@ -19709,10 +21607,11 @@ type AgentStreamEventPayload3Type string
 
 // AgentStreamEventPayload4 defines model for .
 type AgentStreamEventPayload4 struct {
-	Provider AgentProvider                `json:"provider"`
-	Reason   string                       `json:"reason"`
-	TurnId   *string                      `json:"turnId,omitempty"`
-	Type     AgentStreamEventPayload4Type `json:"type"`
+	NextTurnPending *bool                        `json:"nextTurnPending,omitempty"`
+	Provider        AgentProvider                `json:"provider"`
+	Reason          string                       `json:"reason"`
+	TurnId          *string                      `json:"turnId,omitempty"`
+	Type            AgentStreamEventPayload4Type `json:"type"`
 }
 
 // AgentStreamEventPayload4Type defines model for AgentStreamEventPayload.4.Type.
@@ -19720,10 +21619,11 @@ type AgentStreamEventPayload4Type string
 
 // AgentStreamEventPayload5 defines model for .
 type AgentStreamEventPayload5 struct {
-	Item     AgentTimelineItemPayload     `json:"item"`
-	Provider AgentProvider                `json:"provider"`
-	TurnId   *string                      `json:"turnId,omitempty"`
-	Type     AgentStreamEventPayload5Type `json:"type"`
+	Item        AgentTimelineItemPayload     `json:"item"`
+	Provider    AgentProvider                `json:"provider"`
+	TurnId      *string                      `json:"turnId,omitempty"`
+	TurnMetrics *[]AgentMetric               `json:"turnMetrics,omitempty"`
+	Type        AgentStreamEventPayload5Type `json:"type"`
 }
 
 // AgentStreamEventPayload5Type defines model for AgentStreamEventPayload.5.Type.
@@ -19860,6 +21760,7 @@ type AgentTimelineItemPayload struct {
 // AgentTimelineItemPayload0 defines model for .
 type AgentTimelineItemPayload0 struct {
 	ClientMessageId *string                       `json:"clientMessageId,omitempty"`
+	Images          *[]UploadedImage              `json:"images,omitempty"`
 	MessageId       *string                       `json:"messageId,omitempty"`
 	Text            string                        `json:"text"`
 	Type            AgentTimelineItemPayload0Type `json:"type"`
@@ -19898,10 +21799,14 @@ type AgentTimelineItemPayload30 struct {
 	CallId       string                              `json:"callId"`
 	Detail       AgentTimelineItemPayload_3_0_Detail `json:"detail"`
 	Error        *AgentTimelineItemPayload30Error    `json:"error"`
-	Metadata     *map[string]interface{}             `json:"metadata,omitempty"`
-	Name         string                              `json:"name"`
-	Status       AgentTimelineItemPayload30Status    `json:"status"`
-	Type         AgentTimelineItemPayload30Type      `json:"type"`
+	Mcp          *struct {
+		Server string `json:"server"`
+		Tool   string `json:"tool"`
+	} `json:"mcp,omitempty"`
+	Metadata *map[string]interface{}          `json:"metadata,omitempty"`
+	Name     string                           `json:"name"`
+	Status   AgentTimelineItemPayload30Status `json:"status"`
+	Type     AgentTimelineItemPayload30Type   `json:"type"`
 }
 
 // AgentTimelineItemPayload30Detail0 defines model for .
@@ -20134,10 +22039,14 @@ type AgentTimelineItemPayload31 struct {
 	CallId       string                              `json:"callId"`
 	Detail       AgentTimelineItemPayload_3_1_Detail `json:"detail"`
 	Error        *AgentTimelineItemPayload31Error    `json:"error"`
-	Metadata     *map[string]interface{}             `json:"metadata,omitempty"`
-	Name         string                              `json:"name"`
-	Status       AgentTimelineItemPayload31Status    `json:"status"`
-	Type         AgentTimelineItemPayload31Type      `json:"type"`
+	Mcp          *struct {
+		Server string `json:"server"`
+		Tool   string `json:"tool"`
+	} `json:"mcp,omitempty"`
+	Metadata *map[string]interface{}          `json:"metadata,omitempty"`
+	Name     string                           `json:"name"`
+	Status   AgentTimelineItemPayload31Status `json:"status"`
+	Type     AgentTimelineItemPayload31Type   `json:"type"`
 }
 
 // AgentTimelineItemPayload31Detail0 defines model for .
@@ -20370,10 +22279,14 @@ type AgentTimelineItemPayload32 struct {
 	CallId       string                              `json:"callId"`
 	Detail       AgentTimelineItemPayload_3_2_Detail `json:"detail"`
 	Error        AgentTimelineItemPayload_3_2_Error  `json:"error"`
-	Metadata     *map[string]interface{}             `json:"metadata,omitempty"`
-	Name         string                              `json:"name"`
-	Status       AgentTimelineItemPayload32Status    `json:"status"`
-	Type         AgentTimelineItemPayload32Type      `json:"type"`
+	Mcp          *struct {
+		Server string `json:"server"`
+		Tool   string `json:"tool"`
+	} `json:"mcp,omitempty"`
+	Metadata *map[string]interface{}          `json:"metadata,omitempty"`
+	Name     string                           `json:"name"`
+	Status   AgentTimelineItemPayload32Status `json:"status"`
+	Type     AgentTimelineItemPayload32Type   `json:"type"`
 }
 
 // AgentTimelineItemPayload32Detail0 defines model for .
@@ -20623,10 +22536,14 @@ type AgentTimelineItemPayload33 struct {
 	CallId       string                              `json:"callId"`
 	Detail       AgentTimelineItemPayload_3_3_Detail `json:"detail"`
 	Error        *AgentTimelineItemPayload33Error    `json:"error"`
-	Metadata     *map[string]interface{}             `json:"metadata,omitempty"`
-	Name         string                              `json:"name"`
-	Status       AgentTimelineItemPayload33Status    `json:"status"`
-	Type         AgentTimelineItemPayload33Type      `json:"type"`
+	Mcp          *struct {
+		Server string `json:"server"`
+		Tool   string `json:"tool"`
+	} `json:"mcp,omitempty"`
+	Metadata *map[string]interface{}          `json:"metadata,omitempty"`
+	Name     string                           `json:"name"`
+	Status   AgentTimelineItemPayload33Status `json:"status"`
+	Type     AgentTimelineItemPayload33Type   `json:"type"`
 }
 
 // AgentTimelineItemPayload33Detail0 defines model for .
@@ -20923,6 +22840,27 @@ type AgentTimelineItemPayload8 struct {
 // AgentTimelineItemPayload8Type defines model for AgentTimelineItemPayload.8.Type.
 type AgentTimelineItemPayload8Type string
 
+// AgentTimelineItemPayload9 defines model for .
+type AgentTimelineItemPayload9 struct {
+	Context struct {
+		BudgetChars    int       `json:"budgetChars"`
+		CharCount      int       `json:"charCount"`
+		IncludedItems  int       `json:"includedItems"`
+		OmittedReasons *[]string `json:"omittedReasons,omitempty"`
+		Truncated      bool      `json:"truncated"`
+	} `json:"context"`
+	FromModel     *string                       `json:"fromModel,omitempty"`
+	FromProvider  AgentProvider                 `json:"fromProvider"`
+	FromSessionId *string                       `json:"fromSessionId,omitempty"`
+	ToModel       *string                       `json:"toModel,omitempty"`
+	ToProvider    AgentProvider                 `json:"toProvider"`
+	ToSessionId   *string                       `json:"toSessionId,omitempty"`
+	Type          AgentTimelineItemPayload9Type `json:"type"`
+}
+
+// AgentTimelineItemPayload9Type defines model for AgentTimelineItemPayload.9.Type.
+type AgentTimelineItemPayload9Type string
+
 // AgentTimelineListPromptsRequestMessage defines model for AgentTimelineListPromptsRequestMessage.
 type AgentTimelineListPromptsRequestMessage struct {
 	AgentId   string                                     `json:"agentId"`
@@ -20964,6 +22902,27 @@ type AgentTimelineReplacementMessage struct {
 
 // AgentTimelineReplacementMessageType defines model for AgentTimelineReplacementMessage.Type.
 type AgentTimelineReplacementMessageType string
+
+// AgentTimelineRetirement defines model for AgentTimelineRetirement.
+type AgentTimelineRetirement struct {
+	RetireFromSeq int `json:"retireFromSeq"`
+	Seq           int `json:"seq"`
+}
+
+// AgentTimelineRewindMessage defines model for AgentTimelineRewindMessage.
+type AgentTimelineRewindMessage struct {
+	Payload struct {
+		AgentId        string  `json:"agentId"`
+		Epoch          string  `json:"epoch"`
+		RetireFromSeq  int     `json:"retireFromSeq"`
+		Seq            int     `json:"seq"`
+		SubscriptionId *string `json:"subscriptionId,omitempty"`
+	} `json:"payload"`
+	Type AgentTimelineRewindMessageType `json:"type"`
+}
+
+// AgentTimelineRewindMessageType defines model for AgentTimelineRewindMessage.Type.
+type AgentTimelineRewindMessageType string
 
 // AgentTimelineSearchRequestMessage defines model for AgentTimelineSearchRequestMessage.
 type AgentTimelineSearchRequestMessage struct {
@@ -21049,8 +23008,15 @@ type ArchiveAgentRequestMessage struct {
 // ArchiveAgentRequestMessageType defines model for ArchiveAgentRequestMessage.Type.
 type ArchiveAgentRequestMessageType string
 
+// ArchiveHeadMeta defines model for ArchiveHeadMeta.
+type ArchiveHeadMeta struct {
+	Complete bool `json:"complete"`
+	HasOlder bool `json:"hasOlder"`
+}
+
 // ArchiveWorkspaceRequest defines model for ArchiveWorkspaceRequest.
 type ArchiveWorkspaceRequest struct {
+	Force       *bool                       `json:"force,omitempty"`
 	RequestId   string                      `json:"requestId"`
 	Type        ArchiveWorkspaceRequestType `json:"type"`
 	WorkspaceId string                      `json:"workspaceId"`
@@ -21062,17 +23028,191 @@ type ArchiveWorkspaceRequestType string
 // ArchiveWorkspaceResponseMessage defines model for ArchiveWorkspaceResponseMessage.
 type ArchiveWorkspaceResponseMessage struct {
 	Payload struct {
-		ArchivedAt  *string `json:"archivedAt"`
-		Canceled    *bool   `json:"canceled,omitempty"`
-		Error       *string `json:"error"`
-		RequestId   string  `json:"requestId"`
-		WorkspaceId string  `json:"workspaceId"`
+		ArchivedAt          *string `json:"archivedAt"`
+		Canceled            *bool   `json:"canceled,omitempty"`
+		DirectoryLeftBehind *struct {
+			Path   string `json:"path"`
+			Reason string `json:"reason"`
+		} `json:"directoryLeftBehind,omitempty"`
+		Error            *string `json:"error"`
+		RemovedDirectory *bool   `json:"removedDirectory,omitempty"`
+		RequestId        string  `json:"requestId"`
+		WorkspaceId      string  `json:"workspaceId"`
 	} `json:"payload"`
 	Type ArchiveWorkspaceResponseMessageType `json:"type"`
 }
 
 // ArchiveWorkspaceResponseMessageType defines model for ArchiveWorkspaceResponseMessage.Type.
 type ArchiveWorkspaceResponseMessageType string
+
+// ArchivedAgentHeadItem defines model for ArchivedAgentHeadItem.
+type ArchivedAgentHeadItem struct {
+	ArchivedAt string  `json:"archivedAt"`
+	Id         string  `json:"id"`
+	Provider   string  `json:"provider"`
+	Title      *string `json:"title"`
+}
+
+// ArchivedAgentHeadSyncRequestMessage defines model for ArchivedAgentHeadSyncRequestMessage.
+type ArchivedAgentHeadSyncRequestMessage struct {
+	Args struct {
+		WorkspaceId string `json:"workspaceId"`
+	} `json:"args"`
+	Page      *SyncPageRequest                        `json:"page,omitempty"`
+	RequestId string                                  `json:"requestId"`
+	Subscribe *SyncSubscribe                          `json:"subscribe,omitempty"`
+	Sync      *SyncCursor                             `json:"sync,omitempty"`
+	Type      ArchivedAgentHeadSyncRequestMessageType `json:"type"`
+}
+
+// ArchivedAgentHeadSyncRequestMessageType defines model for ArchivedAgentHeadSyncRequestMessage.Type.
+type ArchivedAgentHeadSyncRequestMessageType string
+
+// ArchivedAgentHeadSyncResponseMessage defines model for ArchivedAgentHeadSyncResponseMessage.
+type ArchivedAgentHeadSyncResponseMessage struct {
+	Payload struct {
+		Delta *struct {
+			Meta     *ArchiveHeadMeta   `json:"meta,omitempty"`
+			Removals []VersionedRemoval `json:"removals"`
+			Upserts  []struct {
+				Seq   int                   `json:"seq"`
+				Value ArchivedAgentHeadItem `json:"value"`
+			} `json:"upserts"`
+		} `json:"delta,omitempty"`
+		Error     *string `json:"error"`
+		RequestId string  `json:"requestId"`
+		Snapshot  *struct {
+			Items []struct {
+				Seq   int                   `json:"seq"`
+				Value ArchivedAgentHeadItem `json:"value"`
+			} `json:"items"`
+			Meta ArchiveHeadMeta `json:"meta"`
+		} `json:"snapshot,omitempty"`
+		SubscriptionId *string           `json:"subscriptionId,omitempty"`
+		Sync           *SyncResponseMeta `json:"sync,omitempty"`
+	} `json:"payload"`
+	Type ArchivedAgentHeadSyncResponseMessageType `json:"type"`
+}
+
+// ArchivedAgentHeadSyncResponseMessageType defines model for ArchivedAgentHeadSyncResponseMessage.Type.
+type ArchivedAgentHeadSyncResponseMessageType string
+
+// ArchivedAgentHeadUpdateMessage defines model for ArchivedAgentHeadUpdateMessage.
+type ArchivedAgentHeadUpdateMessage struct {
+	Payload struct {
+		Epoch string `json:"epoch"`
+		Event struct {
+			Meta     *ArchiveHeadMeta   `json:"meta,omitempty"`
+			Removals []VersionedRemoval `json:"removals"`
+			Upserts  []struct {
+				Seq   int                   `json:"seq"`
+				Value ArchivedAgentHeadItem `json:"value"`
+			} `json:"upserts"`
+		} `json:"event"`
+		PrevSeq        int     `json:"prevSeq"`
+		Seq            int     `json:"seq"`
+		SubscriptionId *string `json:"subscriptionId,omitempty"`
+	} `json:"payload"`
+	Type ArchivedAgentHeadUpdateMessageType `json:"type"`
+}
+
+// ArchivedAgentHeadUpdateMessageType defines model for ArchivedAgentHeadUpdateMessage.Type.
+type ArchivedAgentHeadUpdateMessageType string
+
+// ArchivedWorkspaceHeadItem defines model for ArchivedWorkspaceHeadItem.
+type ArchivedWorkspaceHeadItem struct {
+	Agents []struct {
+		Id       string  `json:"id"`
+		Provider string  `json:"provider"`
+		Title    *string `json:"title"`
+	} `json:"agents"`
+	ArchivedAt  string  `json:"archivedAt"`
+	Background  bool    `json:"background"`
+	Branch      *string `json:"branch"`
+	Name        string  `json:"name"`
+	ProjectId   string  `json:"projectId"`
+	ProjectName string  `json:"projectName"`
+	WorkspaceId string  `json:"workspaceId"`
+}
+
+// ArchivedWorkspaceHeadSyncRequestMessage defines model for ArchivedWorkspaceHeadSyncRequestMessage.
+type ArchivedWorkspaceHeadSyncRequestMessage struct {
+	Args      map[string]interface{}                      `json:"args"`
+	Page      *SyncPageRequest                            `json:"page,omitempty"`
+	RequestId string                                      `json:"requestId"`
+	Subscribe *SyncSubscribe                              `json:"subscribe,omitempty"`
+	Sync      *SyncCursor                                 `json:"sync,omitempty"`
+	Type      ArchivedWorkspaceHeadSyncRequestMessageType `json:"type"`
+}
+
+// ArchivedWorkspaceHeadSyncRequestMessageType defines model for ArchivedWorkspaceHeadSyncRequestMessage.Type.
+type ArchivedWorkspaceHeadSyncRequestMessageType string
+
+// ArchivedWorkspaceHeadSyncResponseMessage defines model for ArchivedWorkspaceHeadSyncResponseMessage.
+type ArchivedWorkspaceHeadSyncResponseMessage struct {
+	Payload struct {
+		Delta *struct {
+			Meta     *ArchiveHeadMeta   `json:"meta,omitempty"`
+			Removals []VersionedRemoval `json:"removals"`
+			Upserts  []struct {
+				Seq   int                       `json:"seq"`
+				Value ArchivedWorkspaceHeadItem `json:"value"`
+			} `json:"upserts"`
+		} `json:"delta,omitempty"`
+		Error     *string `json:"error"`
+		RequestId string  `json:"requestId"`
+		Snapshot  *struct {
+			Items []struct {
+				Seq   int                       `json:"seq"`
+				Value ArchivedWorkspaceHeadItem `json:"value"`
+			} `json:"items"`
+			Meta ArchiveHeadMeta `json:"meta"`
+		} `json:"snapshot,omitempty"`
+		SubscriptionId *string           `json:"subscriptionId,omitempty"`
+		Sync           *SyncResponseMeta `json:"sync,omitempty"`
+	} `json:"payload"`
+	Type ArchivedWorkspaceHeadSyncResponseMessageType `json:"type"`
+}
+
+// ArchivedWorkspaceHeadSyncResponseMessageType defines model for ArchivedWorkspaceHeadSyncResponseMessage.Type.
+type ArchivedWorkspaceHeadSyncResponseMessageType string
+
+// ArchivedWorkspaceHeadUpdateMessage defines model for ArchivedWorkspaceHeadUpdateMessage.
+type ArchivedWorkspaceHeadUpdateMessage struct {
+	Payload struct {
+		Epoch string `json:"epoch"`
+		Event struct {
+			Meta     *ArchiveHeadMeta   `json:"meta,omitempty"`
+			Removals []VersionedRemoval `json:"removals"`
+			Upserts  []struct {
+				Seq   int                       `json:"seq"`
+				Value ArchivedWorkspaceHeadItem `json:"value"`
+			} `json:"upserts"`
+		} `json:"event"`
+		PrevSeq        int     `json:"prevSeq"`
+		Seq            int     `json:"seq"`
+		SubscriptionId *string `json:"subscriptionId,omitempty"`
+	} `json:"payload"`
+	Type ArchivedWorkspaceHeadUpdateMessageType `json:"type"`
+}
+
+// ArchivedWorkspaceHeadUpdateMessageType defines model for ArchivedWorkspaceHeadUpdateMessage.Type.
+type ArchivedWorkspaceHeadUpdateMessageType string
+
+// ArchivedWorkspacePayload defines model for ArchivedWorkspacePayload.
+type ArchivedWorkspacePayload struct {
+	Agents []struct {
+		Id       string  `json:"id"`
+		Provider string  `json:"provider"`
+		Title    *string `json:"title"`
+	} `json:"agents"`
+	ArchivedAt  string  `json:"archivedAt"`
+	Branch      *string `json:"branch"`
+	Name        string  `json:"name"`
+	ProjectId   string  `json:"projectId"`
+	ProjectName string  `json:"projectName"`
+	WorkspaceId string  `json:"workspaceId"`
+}
 
 // ArtifactMessage defines model for ArtifactMessage.
 type ArtifactMessage struct {
@@ -22973,14 +25113,20 @@ type CheckoutStatusResponse struct {
 
 // CheckoutStatusResponsePayload0 defines model for .
 type CheckoutStatusResponsePayload0 struct {
-	AheadBehind       *CheckoutStatusResponsePayload0AheadBehind    `json:"aheadBehind"`
-	AheadOfOrigin     *CheckoutStatusResponsePayload0AheadOfOrigin  `json:"aheadOfOrigin"`
-	BaseRef           *CheckoutStatusResponsePayload0BaseRef        `json:"baseRef"`
+	AheadBehind   *CheckoutStatusResponsePayload0AheadBehind   `json:"aheadBehind"`
+	AheadOfOrigin *CheckoutStatusResponsePayload0AheadOfOrigin `json:"aheadOfOrigin"`
+	BaseRef       *CheckoutStatusResponsePayload0BaseRef       `json:"baseRef"`
+	BaseRefBranch *struct {
+		Branch    string  `json:"branch"`
+		IsCurrent bool    `json:"isCurrent"`
+		Remote    *string `json:"remote"`
+	} `json:"baseRefBranch,omitempty"`
 	BaseRefExact      *string                                       `json:"baseRefExact,omitempty"`
 	BehindOfOrigin    *CheckoutStatusResponsePayload0BehindOfOrigin `json:"behindOfOrigin"`
 	ComparisonBaseRef *string                                       `json:"comparisonBaseRef,omitempty"`
 	CurrentBranch     *CheckoutStatusResponsePayload0CurrentBranch  `json:"currentBranch"`
 	Cwd               string                                        `json:"cwd"`
+	DefaultBaseRef    *string                                       `json:"defaultBaseRef,omitempty"`
 	Error             *struct {
 		Code    CheckoutStatusResponsePayload0ErrorCode `json:"code"`
 		Message string                                  `json:"message"`
@@ -22998,6 +25144,7 @@ type CheckoutStatusResponsePayload0 struct {
 	RequestId            string                                             `json:"requestId"`
 	UpstreamRef          *string                                            `json:"upstreamRef,omitempty"`
 	UpstreamState        *CheckoutStatusResponsePayload0UpstreamState       `json:"upstreamState,omitempty"`
+	WorktreeRelativeCwd  *string                                            `json:"worktreeRelativeCwd,omitempty"`
 }
 
 // CheckoutStatusResponsePayload0AheadBehind defines model for CheckoutStatusResponse.Payload.0.AheadBehind.
@@ -23042,13 +25189,19 @@ type CheckoutStatusResponsePayload1 struct {
 		Ahead  float32 `json:"ahead"`
 		Behind float32 `json:"behind"`
 	} `json:"aheadBehind"`
-	AheadOfOrigin     *float32 `json:"aheadOfOrigin"`
-	BaseRef           *string  `json:"baseRef"`
+	AheadOfOrigin *float32 `json:"aheadOfOrigin"`
+	BaseRef       *string  `json:"baseRef"`
+	BaseRefBranch *struct {
+		Branch    string  `json:"branch"`
+		IsCurrent bool    `json:"isCurrent"`
+		Remote    *string `json:"remote"`
+	} `json:"baseRefBranch,omitempty"`
 	BaseRefExact      *string  `json:"baseRefExact,omitempty"`
 	BehindOfOrigin    *float32 `json:"behindOfOrigin"`
 	ComparisonBaseRef *string  `json:"comparisonBaseRef,omitempty"`
 	CurrentBranch     *string  `json:"currentBranch"`
 	Cwd               string   `json:"cwd"`
+	DefaultBaseRef    *string  `json:"defaultBaseRef,omitempty"`
 	Error             *struct {
 		Code    CheckoutStatusResponsePayload1ErrorCode `json:"code"`
 		Message string                                  `json:"message"`
@@ -23067,6 +25220,7 @@ type CheckoutStatusResponsePayload1 struct {
 	RequestId            string                                             `json:"requestId"`
 	UpstreamRef          *string                                            `json:"upstreamRef,omitempty"`
 	UpstreamState        *CheckoutStatusResponsePayload1UpstreamState       `json:"upstreamState,omitempty"`
+	WorktreeRelativeCwd  *string                                            `json:"worktreeRelativeCwd,omitempty"`
 }
 
 // CheckoutStatusResponsePayload1ErrorCode defines model for CheckoutStatusResponse.Payload.1.Error.Code.
@@ -23087,13 +25241,19 @@ type CheckoutStatusResponsePayload2 struct {
 		Ahead  float32 `json:"ahead"`
 		Behind float32 `json:"behind"`
 	} `json:"aheadBehind"`
-	AheadOfOrigin     *float32 `json:"aheadOfOrigin"`
-	BaseRef           string   `json:"baseRef"`
+	AheadOfOrigin *float32 `json:"aheadOfOrigin"`
+	BaseRef       string   `json:"baseRef"`
+	BaseRefBranch *struct {
+		Branch    string  `json:"branch"`
+		IsCurrent bool    `json:"isCurrent"`
+		Remote    *string `json:"remote"`
+	} `json:"baseRefBranch,omitempty"`
 	BaseRefExact      *string  `json:"baseRefExact,omitempty"`
 	BehindOfOrigin    *float32 `json:"behindOfOrigin"`
 	ComparisonBaseRef *string  `json:"comparisonBaseRef,omitempty"`
 	CurrentBranch     *string  `json:"currentBranch"`
 	Cwd               string   `json:"cwd"`
+	DefaultBaseRef    *string  `json:"defaultBaseRef,omitempty"`
 	Error             *struct {
 		Code    CheckoutStatusResponsePayload2ErrorCode `json:"code"`
 		Message string                                  `json:"message"`
@@ -23112,6 +25272,7 @@ type CheckoutStatusResponsePayload2 struct {
 	RequestId            string                                             `json:"requestId"`
 	UpstreamRef          *string                                            `json:"upstreamRef,omitempty"`
 	UpstreamState        *CheckoutStatusResponsePayload2UpstreamState       `json:"upstreamState,omitempty"`
+	WorktreeRelativeCwd  *string                                            `json:"worktreeRelativeCwd,omitempty"`
 }
 
 // CheckoutStatusResponsePayload2ErrorCode defines model for CheckoutStatusResponse.Payload.2.Error.Code.
@@ -23136,26 +25297,238 @@ type CheckoutStatusResponseType string
 
 // CheckoutStatusUpdate defines model for CheckoutStatusUpdate.
 type CheckoutStatusUpdate struct {
-	Payload struct {
-		PrStatus *struct {
-			AuthState *ForgeAuthState `json:"authState,omitempty"`
-			Cwd       string          `json:"cwd"`
-			Error     *struct {
-				Code    CheckoutStatusUpdatePayloadPrStatusErrorCode `json:"code"`
-				Message string                                       `json:"message"`
-			} `json:"error"`
-			Forge                 *string           `json:"forge,omitempty"`
-			GithubFeaturesEnabled bool              `json:"githubFeaturesEnabled"`
-			RequestId             string            `json:"requestId"`
-			Status                *CheckoutPrStatus `json:"status"`
-		} `json:"prStatus,omitempty"`
-		SubscriptionId *string `json:"subscriptionId,omitempty"`
-	} `json:"payload"`
-	Type CheckoutStatusUpdateType `json:"type"`
+	Payload CheckoutStatusUpdate_Payload `json:"payload"`
+	Type    CheckoutStatusUpdateType     `json:"type"`
 }
 
-// CheckoutStatusUpdatePayloadPrStatusErrorCode defines model for CheckoutStatusUpdate.Payload.PrStatus.Error.Code.
-type CheckoutStatusUpdatePayloadPrStatusErrorCode string
+// CheckoutStatusUpdatePayload0 defines model for .
+type CheckoutStatusUpdatePayload0 struct {
+	AheadBehind   *CheckoutStatusUpdatePayload0AheadBehind   `json:"aheadBehind"`
+	AheadOfOrigin *CheckoutStatusUpdatePayload0AheadOfOrigin `json:"aheadOfOrigin"`
+	BaseRef       *CheckoutStatusUpdatePayload0BaseRef       `json:"baseRef"`
+	BaseRefBranch *struct {
+		Branch    string  `json:"branch"`
+		IsCurrent bool    `json:"isCurrent"`
+		Remote    *string `json:"remote"`
+	} `json:"baseRefBranch,omitempty"`
+	BaseRefExact      *string                                     `json:"baseRefExact,omitempty"`
+	BehindOfOrigin    *CheckoutStatusUpdatePayload0BehindOfOrigin `json:"behindOfOrigin"`
+	ComparisonBaseRef *string                                     `json:"comparisonBaseRef,omitempty"`
+	CurrentBranch     *CheckoutStatusUpdatePayload0CurrentBranch  `json:"currentBranch"`
+	Cwd               string                                      `json:"cwd"`
+	DefaultBaseRef    *string                                     `json:"defaultBaseRef,omitempty"`
+	Error             *struct {
+		Code    CheckoutStatusUpdatePayload0ErrorCode `json:"code"`
+		Message string                                `json:"message"`
+	} `json:"error"`
+	FirstPushRemote      *string                                          `json:"firstPushRemote,omitempty"`
+	ForgeWeb             *ForgeWeb                                        `json:"forgeWeb,omitempty"`
+	HasRemote            bool                                             `json:"hasRemote"`
+	IsDirty              *CheckoutStatusUpdatePayload0IsDirty             `json:"isDirty"`
+	IsGit                CheckoutStatusUpdatePayload0IsGit                `json:"isGit"`
+	IsPaseoOwnedWorktree CheckoutStatusUpdatePayload0IsPaseoOwnedWorktree `json:"isPaseoOwnedWorktree"`
+	PrStatus             *struct {
+		AuthState *ForgeAuthState `json:"authState,omitempty"`
+		Cwd       string          `json:"cwd"`
+		Error     *struct {
+			Code    CheckoutStatusUpdatePayload0PrStatusErrorCode `json:"code"`
+			Message string                                        `json:"message"`
+		} `json:"error"`
+		Forge                 *string           `json:"forge,omitempty"`
+		GithubFeaturesEnabled bool              `json:"githubFeaturesEnabled"`
+		RequestId             string            `json:"requestId"`
+		Status                *CheckoutPrStatus `json:"status"`
+	} `json:"prStatus,omitempty"`
+	PullRemote          *string                                    `json:"pullRemote,omitempty"`
+	PushRemote          *string                                    `json:"pushRemote,omitempty"`
+	RemoteUrl           *CheckoutStatusUpdatePayload0RemoteUrl     `json:"remoteUrl"`
+	RepoRoot            *CheckoutStatusUpdatePayload0RepoRoot      `json:"repoRoot"`
+	RequestId           string                                     `json:"requestId"`
+	SubscriptionId      *string                                    `json:"subscriptionId,omitempty"`
+	UpstreamRef         *string                                    `json:"upstreamRef,omitempty"`
+	UpstreamState       *CheckoutStatusUpdatePayload0UpstreamState `json:"upstreamState,omitempty"`
+	WorktreeRelativeCwd *string                                    `json:"worktreeRelativeCwd,omitempty"`
+}
+
+// CheckoutStatusUpdatePayload0AheadBehind defines model for CheckoutStatusUpdate.Payload.0.AheadBehind.
+type CheckoutStatusUpdatePayload0AheadBehind string
+
+// CheckoutStatusUpdatePayload0AheadOfOrigin defines model for CheckoutStatusUpdate.Payload.0.AheadOfOrigin.
+type CheckoutStatusUpdatePayload0AheadOfOrigin string
+
+// CheckoutStatusUpdatePayload0BaseRef defines model for CheckoutStatusUpdate.Payload.0.BaseRef.
+type CheckoutStatusUpdatePayload0BaseRef string
+
+// CheckoutStatusUpdatePayload0BehindOfOrigin defines model for CheckoutStatusUpdate.Payload.0.BehindOfOrigin.
+type CheckoutStatusUpdatePayload0BehindOfOrigin string
+
+// CheckoutStatusUpdatePayload0CurrentBranch defines model for CheckoutStatusUpdate.Payload.0.CurrentBranch.
+type CheckoutStatusUpdatePayload0CurrentBranch string
+
+// CheckoutStatusUpdatePayload0ErrorCode defines model for CheckoutStatusUpdate.Payload.0.Error.Code.
+type CheckoutStatusUpdatePayload0ErrorCode string
+
+// CheckoutStatusUpdatePayload0IsDirty defines model for CheckoutStatusUpdate.Payload.0.IsDirty.
+type CheckoutStatusUpdatePayload0IsDirty string
+
+// CheckoutStatusUpdatePayload0IsGit defines model for CheckoutStatusUpdate.Payload.0.IsGit.
+type CheckoutStatusUpdatePayload0IsGit bool
+
+// CheckoutStatusUpdatePayload0IsPaseoOwnedWorktree defines model for CheckoutStatusUpdate.Payload.0.IsPaseoOwnedWorktree.
+type CheckoutStatusUpdatePayload0IsPaseoOwnedWorktree bool
+
+// CheckoutStatusUpdatePayload0PrStatusErrorCode defines model for CheckoutStatusUpdate.Payload.0.PrStatus.Error.Code.
+type CheckoutStatusUpdatePayload0PrStatusErrorCode string
+
+// CheckoutStatusUpdatePayload0RemoteUrl defines model for CheckoutStatusUpdate.Payload.0.RemoteUrl.
+type CheckoutStatusUpdatePayload0RemoteUrl string
+
+// CheckoutStatusUpdatePayload0RepoRoot defines model for CheckoutStatusUpdate.Payload.0.RepoRoot.
+type CheckoutStatusUpdatePayload0RepoRoot string
+
+// CheckoutStatusUpdatePayload0UpstreamState defines model for CheckoutStatusUpdate.Payload.0.UpstreamState.
+type CheckoutStatusUpdatePayload0UpstreamState string
+
+// CheckoutStatusUpdatePayload1 defines model for .
+type CheckoutStatusUpdatePayload1 struct {
+	AheadBehind *struct {
+		Ahead  float32 `json:"ahead"`
+		Behind float32 `json:"behind"`
+	} `json:"aheadBehind"`
+	AheadOfOrigin *float32 `json:"aheadOfOrigin"`
+	BaseRef       *string  `json:"baseRef"`
+	BaseRefBranch *struct {
+		Branch    string  `json:"branch"`
+		IsCurrent bool    `json:"isCurrent"`
+		Remote    *string `json:"remote"`
+	} `json:"baseRefBranch,omitempty"`
+	BaseRefExact      *string  `json:"baseRefExact,omitempty"`
+	BehindOfOrigin    *float32 `json:"behindOfOrigin"`
+	ComparisonBaseRef *string  `json:"comparisonBaseRef,omitempty"`
+	CurrentBranch     *string  `json:"currentBranch"`
+	Cwd               string   `json:"cwd"`
+	DefaultBaseRef    *string  `json:"defaultBaseRef,omitempty"`
+	Error             *struct {
+		Code    CheckoutStatusUpdatePayload1ErrorCode `json:"code"`
+		Message string                                `json:"message"`
+	} `json:"error"`
+	FirstPushRemote      *string                                          `json:"firstPushRemote,omitempty"`
+	ForgeWeb             *ForgeWeb                                        `json:"forgeWeb,omitempty"`
+	HasRemote            bool                                             `json:"hasRemote"`
+	IsDirty              bool                                             `json:"isDirty"`
+	IsGit                CheckoutStatusUpdatePayload1IsGit                `json:"isGit"`
+	IsPaseoOwnedWorktree CheckoutStatusUpdatePayload1IsPaseoOwnedWorktree `json:"isPaseoOwnedWorktree"`
+	MainRepoRoot         *string                                          `json:"mainRepoRoot,omitempty"`
+	PrStatus             *struct {
+		AuthState *ForgeAuthState `json:"authState,omitempty"`
+		Cwd       string          `json:"cwd"`
+		Error     *struct {
+			Code    CheckoutStatusUpdatePayload1PrStatusErrorCode `json:"code"`
+			Message string                                        `json:"message"`
+		} `json:"error"`
+		Forge                 *string           `json:"forge,omitempty"`
+		GithubFeaturesEnabled bool              `json:"githubFeaturesEnabled"`
+		RequestId             string            `json:"requestId"`
+		Status                *CheckoutPrStatus `json:"status"`
+	} `json:"prStatus,omitempty"`
+	PullRemote          *string                                    `json:"pullRemote,omitempty"`
+	PushRemote          *string                                    `json:"pushRemote,omitempty"`
+	RemoteUrl           *string                                    `json:"remoteUrl"`
+	RepoRoot            string                                     `json:"repoRoot"`
+	RequestId           string                                     `json:"requestId"`
+	SubscriptionId      *string                                    `json:"subscriptionId,omitempty"`
+	UpstreamRef         *string                                    `json:"upstreamRef,omitempty"`
+	UpstreamState       *CheckoutStatusUpdatePayload1UpstreamState `json:"upstreamState,omitempty"`
+	WorktreeRelativeCwd *string                                    `json:"worktreeRelativeCwd,omitempty"`
+}
+
+// CheckoutStatusUpdatePayload1ErrorCode defines model for CheckoutStatusUpdate.Payload.1.Error.Code.
+type CheckoutStatusUpdatePayload1ErrorCode string
+
+// CheckoutStatusUpdatePayload1IsGit defines model for CheckoutStatusUpdate.Payload.1.IsGit.
+type CheckoutStatusUpdatePayload1IsGit bool
+
+// CheckoutStatusUpdatePayload1IsPaseoOwnedWorktree defines model for CheckoutStatusUpdate.Payload.1.IsPaseoOwnedWorktree.
+type CheckoutStatusUpdatePayload1IsPaseoOwnedWorktree bool
+
+// CheckoutStatusUpdatePayload1PrStatusErrorCode defines model for CheckoutStatusUpdate.Payload.1.PrStatus.Error.Code.
+type CheckoutStatusUpdatePayload1PrStatusErrorCode string
+
+// CheckoutStatusUpdatePayload1UpstreamState defines model for CheckoutStatusUpdate.Payload.1.UpstreamState.
+type CheckoutStatusUpdatePayload1UpstreamState string
+
+// CheckoutStatusUpdatePayload2 defines model for .
+type CheckoutStatusUpdatePayload2 struct {
+	AheadBehind *struct {
+		Ahead  float32 `json:"ahead"`
+		Behind float32 `json:"behind"`
+	} `json:"aheadBehind"`
+	AheadOfOrigin *float32 `json:"aheadOfOrigin"`
+	BaseRef       string   `json:"baseRef"`
+	BaseRefBranch *struct {
+		Branch    string  `json:"branch"`
+		IsCurrent bool    `json:"isCurrent"`
+		Remote    *string `json:"remote"`
+	} `json:"baseRefBranch,omitempty"`
+	BaseRefExact      *string  `json:"baseRefExact,omitempty"`
+	BehindOfOrigin    *float32 `json:"behindOfOrigin"`
+	ComparisonBaseRef *string  `json:"comparisonBaseRef,omitempty"`
+	CurrentBranch     *string  `json:"currentBranch"`
+	Cwd               string   `json:"cwd"`
+	DefaultBaseRef    *string  `json:"defaultBaseRef,omitempty"`
+	Error             *struct {
+		Code    CheckoutStatusUpdatePayload2ErrorCode `json:"code"`
+		Message string                                `json:"message"`
+	} `json:"error"`
+	FirstPushRemote      *string                                          `json:"firstPushRemote,omitempty"`
+	ForgeWeb             *ForgeWeb                                        `json:"forgeWeb,omitempty"`
+	HasRemote            bool                                             `json:"hasRemote"`
+	IsDirty              bool                                             `json:"isDirty"`
+	IsGit                CheckoutStatusUpdatePayload2IsGit                `json:"isGit"`
+	IsPaseoOwnedWorktree CheckoutStatusUpdatePayload2IsPaseoOwnedWorktree `json:"isPaseoOwnedWorktree"`
+	MainRepoRoot         string                                           `json:"mainRepoRoot"`
+	PrStatus             *struct {
+		AuthState *ForgeAuthState `json:"authState,omitempty"`
+		Cwd       string          `json:"cwd"`
+		Error     *struct {
+			Code    CheckoutStatusUpdatePayload2PrStatusErrorCode `json:"code"`
+			Message string                                        `json:"message"`
+		} `json:"error"`
+		Forge                 *string           `json:"forge,omitempty"`
+		GithubFeaturesEnabled bool              `json:"githubFeaturesEnabled"`
+		RequestId             string            `json:"requestId"`
+		Status                *CheckoutPrStatus `json:"status"`
+	} `json:"prStatus,omitempty"`
+	PullRemote          *string                                    `json:"pullRemote,omitempty"`
+	PushRemote          *string                                    `json:"pushRemote,omitempty"`
+	RemoteUrl           *string                                    `json:"remoteUrl"`
+	RepoRoot            string                                     `json:"repoRoot"`
+	RequestId           string                                     `json:"requestId"`
+	SubscriptionId      *string                                    `json:"subscriptionId,omitempty"`
+	UpstreamRef         *string                                    `json:"upstreamRef,omitempty"`
+	UpstreamState       *CheckoutStatusUpdatePayload2UpstreamState `json:"upstreamState,omitempty"`
+	WorktreeRelativeCwd *string                                    `json:"worktreeRelativeCwd,omitempty"`
+}
+
+// CheckoutStatusUpdatePayload2ErrorCode defines model for CheckoutStatusUpdate.Payload.2.Error.Code.
+type CheckoutStatusUpdatePayload2ErrorCode string
+
+// CheckoutStatusUpdatePayload2IsGit defines model for CheckoutStatusUpdate.Payload.2.IsGit.
+type CheckoutStatusUpdatePayload2IsGit bool
+
+// CheckoutStatusUpdatePayload2IsPaseoOwnedWorktree defines model for CheckoutStatusUpdate.Payload.2.IsPaseoOwnedWorktree.
+type CheckoutStatusUpdatePayload2IsPaseoOwnedWorktree bool
+
+// CheckoutStatusUpdatePayload2PrStatusErrorCode defines model for CheckoutStatusUpdate.Payload.2.PrStatus.Error.Code.
+type CheckoutStatusUpdatePayload2PrStatusErrorCode string
+
+// CheckoutStatusUpdatePayload2UpstreamState defines model for CheckoutStatusUpdate.Payload.2.UpstreamState.
+type CheckoutStatusUpdatePayload2UpstreamState string
+
+// CheckoutStatusUpdate_Payload defines model for CheckoutStatusUpdate.Payload.
+type CheckoutStatusUpdate_Payload struct {
+	union json.RawMessage
+}
 
 // CheckoutStatusUpdateType defines model for CheckoutStatusUpdate.Type.
 type CheckoutStatusUpdateType string
@@ -23346,15 +25719,17 @@ type CompactProviderSnapshotEntry struct {
 	LaunchWrap    *bool                           `json:"launchWrap,omitempty"`
 	Models        *[]CompactProviderSnapshotModel `json:"models,omitempty"`
 	Modes         *[]struct {
-		ColorTier   *string `json:"colorTier,omitempty"`
-		Description *string `json:"description,omitempty"`
-		Icon        *string `json:"icon,omitempty"`
-		Id          string  `json:"id"`
-		Label       string  `json:"label"`
+		ColorTier    *string `json:"colorTier,omitempty"`
+		Description  *string `json:"description,omitempty"`
+		Icon         *string `json:"icon,omitempty"`
+		Id           string  `json:"id"`
+		IsUnattended *bool   `json:"isUnattended,omitempty"`
+		Label        string  `json:"label"`
 	} `json:"modes,omitempty"`
-	Provider AgentProvider                       `json:"provider"`
-	Source   *CompactProviderSnapshotEntrySource `json:"source,omitempty"`
-	Status   CompactProviderSnapshotEntryStatus  `json:"status"`
+	Provider    AgentProvider                       `json:"provider"`
+	ShownModels *[]string                           `json:"shownModels,omitempty"`
+	Source      *CompactProviderSnapshotEntrySource `json:"source,omitempty"`
+	Status      CompactProviderSnapshotEntryStatus  `json:"status"`
 }
 
 // CompactProviderSnapshotEntrySource defines model for CompactProviderSnapshotEntry.Source.
@@ -23373,6 +25748,7 @@ type CompactProviderSnapshotModel struct {
 	IsDefault               *bool                   `json:"isDefault,omitempty"`
 	IsSelectable            *bool                   `json:"isSelectable,omitempty"`
 	Label                   string                  `json:"label"`
+	Legacy                  *bool                   `json:"legacy,omitempty"`
 	Metadata                *map[string]interface{} `json:"metadata,omitempty"`
 	ThinkingSet             *int                    `json:"thinkingSet,omitempty"`
 }
@@ -23396,11 +25772,9 @@ type CreateAgentRequestMessage struct {
 		ThinkingOptionId *string                                                                      `json:"thinkingOptionId,omitempty"`
 		Title            *string                                                                      `json:"title,omitempty"`
 		ToolPolicy       *struct {
-			Preapproved []struct {
-				Kind   CreateAgentRequestMessageConfigToolPolicyPreapprovedKind `json:"kind"`
-				Server string                                                   `json:"server"`
-				Tool   string                                                   `json:"tool"`
-			} `json:"preapproved"`
+			DenyMessage *string                                                        `json:"denyMessage,omitempty"`
+			Preapproved []CreateAgentRequestMessage_Config_ToolPolicy_Preapproved_Item `json:"preapproved"`
+			Unmatched   *CreateAgentRequestMessageConfigToolPolicyUnmatched            `json:"unmatched,omitempty"`
 		} `json:"toolPolicy,omitempty"`
 	} `json:"config"`
 	Env *map[string]string `json:"env,omitempty"`
@@ -23471,8 +25845,32 @@ type CreateAgentRequestMessage_Config_McpServers_AdditionalProperties struct {
 	union json.RawMessage
 }
 
-// CreateAgentRequestMessageConfigToolPolicyPreapprovedKind defines model for CreateAgentRequestMessage.Config.ToolPolicy.Preapproved.Kind.
-type CreateAgentRequestMessageConfigToolPolicyPreapprovedKind string
+// CreateAgentRequestMessageConfigToolPolicyPreapproved0 defines model for .
+type CreateAgentRequestMessageConfigToolPolicyPreapproved0 struct {
+	Kind   CreateAgentRequestMessageConfigToolPolicyPreapproved0Kind `json:"kind"`
+	Server string                                                    `json:"server"`
+	Tool   string                                                    `json:"tool"`
+}
+
+// CreateAgentRequestMessageConfigToolPolicyPreapproved0Kind defines model for CreateAgentRequestMessage.Config.ToolPolicy.Preapproved.0.Kind.
+type CreateAgentRequestMessageConfigToolPolicyPreapproved0Kind string
+
+// CreateAgentRequestMessageConfigToolPolicyPreapproved1 defines model for .
+type CreateAgentRequestMessageConfigToolPolicyPreapproved1 struct {
+	Kind CreateAgentRequestMessageConfigToolPolicyPreapproved1Kind `json:"kind"`
+	Name string                                                    `json:"name"`
+}
+
+// CreateAgentRequestMessageConfigToolPolicyPreapproved1Kind defines model for CreateAgentRequestMessage.Config.ToolPolicy.Preapproved.1.Kind.
+type CreateAgentRequestMessageConfigToolPolicyPreapproved1Kind string
+
+// CreateAgentRequestMessage_Config_ToolPolicy_Preapproved_Item defines model for CreateAgentRequestMessage.config.toolPolicy.preapproved.Item.
+type CreateAgentRequestMessage_Config_ToolPolicy_Preapproved_Item struct {
+	union json.RawMessage
+}
+
+// CreateAgentRequestMessageConfigToolPolicyUnmatched defines model for CreateAgentRequestMessage.Config.ToolPolicy.Unmatched.
+type CreateAgentRequestMessageConfigToolPolicyUnmatched string
 
 // CreateAgentRequestMessageGitAction defines model for CreateAgentRequestMessage.Git.Action.
 type CreateAgentRequestMessageGitAction string
@@ -23553,13 +25951,14 @@ type CreatePaseoWorktreeResponseType string
 
 // CreateTerminalRequest defines model for CreateTerminalRequest.
 type CreateTerminalRequest struct {
-	AgentId   *string   `json:"agentId,omitempty"`
-	Args      *[]string `json:"args,omitempty"`
-	Command   *string   `json:"command,omitempty"`
-	Cwd       string    `json:"cwd"`
-	Name      *string   `json:"name,omitempty"`
-	RequestId string    `json:"requestId"`
-	Size      *struct {
+	AgentId       *string                `json:"agentId,omitempty"`
+	Args          *[]string              `json:"args,omitempty"`
+	Command       *string                `json:"command,omitempty"`
+	Cwd           string                 `json:"cwd"`
+	DefaultColors *TerminalDefaultColors `json:"defaultColors,omitempty"`
+	Name          *string                `json:"name,omitempty"`
+	RequestId     string                 `json:"requestId"`
+	Size          *struct {
 		Cols int `json:"cols"`
 		Rows int `json:"rows"`
 	} `json:"size,omitempty"`
@@ -23647,6 +26046,66 @@ type CreationSubscribeResponse struct {
 // CreationSubscribeResponseType defines model for CreationSubscribeResponse.Type.
 type CreationSubscribeResponseType string
 
+// DaemonAuthPasswordSetRequest defines model for DaemonAuthPasswordSetRequest.
+type DaemonAuthPasswordSetRequest struct {
+	CurrentPassword *string                          `json:"currentPassword,omitempty"`
+	Password        *string                          `json:"password"`
+	RequestId       string                           `json:"requestId"`
+	Type            DaemonAuthPasswordSetRequestType `json:"type"`
+}
+
+// DaemonAuthPasswordSetRequestType defines model for DaemonAuthPasswordSetRequest.Type.
+type DaemonAuthPasswordSetRequestType string
+
+// DaemonAuthPasswordSetResponse defines model for DaemonAuthPasswordSetResponse.
+type DaemonAuthPasswordSetResponse struct {
+	Payload struct {
+		DisconnectedSessionCount int    `json:"disconnectedSessionCount"`
+		PasswordConfigured       bool   `json:"passwordConfigured"`
+		RequestId                string `json:"requestId"`
+	} `json:"payload"`
+	Type DaemonAuthPasswordSetResponseType `json:"type"`
+}
+
+// DaemonAuthPasswordSetResponseType defines model for DaemonAuthPasswordSetResponse.Type.
+type DaemonAuthPasswordSetResponseType string
+
+// DaemonClientsChanged defines model for DaemonClientsChanged.
+type DaemonClientsChanged struct {
+	Payload struct {
+		Sessions       []DaemonSessionSummary `json:"sessions"`
+		SubscriptionId string                 `json:"subscriptionId"`
+	} `json:"payload"`
+	Type DaemonClientsChangedType `json:"type"`
+}
+
+// DaemonClientsChangedType defines model for DaemonClientsChanged.Type.
+type DaemonClientsChangedType string
+
+// DaemonClientsListRequest defines model for DaemonClientsListRequest.
+type DaemonClientsListRequest struct {
+	IncludeInternal *bool                        `json:"includeInternal,omitempty"`
+	Observe         *bool                        `json:"observe,omitempty"`
+	RequestId       string                       `json:"requestId"`
+	Type            DaemonClientsListRequestType `json:"type"`
+}
+
+// DaemonClientsListRequestType defines model for DaemonClientsListRequest.Type.
+type DaemonClientsListRequestType string
+
+// DaemonClientsListResponse defines model for DaemonClientsListResponse.
+type DaemonClientsListResponse struct {
+	Payload struct {
+		RequestId      string                 `json:"requestId"`
+		Sessions       []DaemonSessionSummary `json:"sessions"`
+		SubscriptionId *string                `json:"subscriptionId,omitempty"`
+	} `json:"payload"`
+	Type DaemonClientsListResponseType `json:"type"`
+}
+
+// DaemonClientsListResponseType defines model for DaemonClientsListResponse.Type.
+type DaemonClientsListResponseType string
+
 // DaemonConfigChangedStatusPayload defines model for DaemonConfigChangedStatusPayload.
 type DaemonConfigChangedStatusPayload struct {
 	Config               MutableDaemonConfig                    `json:"config"`
@@ -23713,6 +26172,7 @@ type DaemonGetPairingOfferResponseType string
 
 // DaemonGetStatusRequest defines model for DaemonGetStatusRequest.
 type DaemonGetStatusRequest struct {
+	ForceRefresh     *bool                      `json:"forceRefresh,omitempty"`
 	IncludeProviders *bool                      `json:"includeProviders,omitempty"`
 	RequestId        string                     `json:"requestId"`
 	Type             DaemonGetStatusRequestType `json:"type"`
@@ -23745,10 +26205,12 @@ type DaemonGetStatusResponse_Payload struct {
 		Address string                                            `json:"address"`
 		State   DaemonGetStatusResponsePayloadExtraListenersState `json:"state"`
 	} `json:"extraListeners,omitempty"`
-	Listen    *string `json:"listen"`
-	NodePath  string  `json:"nodePath"`
-	Pid       float32 `json:"pid"`
-	Providers []struct {
+	Listen               *string `json:"listen"`
+	NodePath             string  `json:"nodePath"`
+	PasswordConfigured   *bool   `json:"passwordConfigured,omitempty"`
+	PasswordManagedByEnv *bool   `json:"passwordManagedByEnv,omitempty"`
+	Pid                  float32 `json:"pid"`
+	Providers            []struct {
 		Available bool    `json:"available"`
 		Error     *string `json:"error,omitempty"`
 		Provider  string  `json:"provider"`
@@ -23787,6 +26249,38 @@ type DaemonGetStatusResponseType string
 
 // DaemonPermission defines model for DaemonPermission.
 type DaemonPermission string
+
+// DaemonSessionIpSource defines model for DaemonSessionIpSource.
+type DaemonSessionIpSource string
+
+// DaemonSessionSummary defines model for DaemonSessionSummary.
+type DaemonSessionSummary struct {
+	AppKind          *string                `json:"appKind,omitempty"`
+	AppVersion       *string                `json:"appVersion"`
+	AuthMethod       *string                `json:"authMethod,omitempty"`
+	BrowserName      *string                `json:"browserName,omitempty"`
+	ClientType       WSClientType           `json:"clientType"`
+	ConnectedAt      string                 `json:"connectedAt"`
+	DeviceKey        *string                `json:"deviceKey,omitempty"`
+	DeviceModel      *string                `json:"deviceModel,omitempty"`
+	IpSource         *DaemonSessionIpSource `json:"ipSource,omitempty"`
+	IsCurrentSession bool                   `json:"isCurrentSession"`
+	Name             *string                `json:"name"`
+	OsName           *string                `json:"osName,omitempty"`
+	OsVersion        *string                `json:"osVersion,omitempty"`
+	Permissions      []DaemonPermission     `json:"permissions"`
+	Platform         *string                `json:"platform"`
+	PrincipalId      string                 `json:"principalId"`
+	RemoteIp         *string                `json:"remoteIp,omitempty"`
+	ServesHostLink   *bool                  `json:"servesHostLink,omitempty"`
+	SessionId        string                 `json:"sessionId"`
+	SocketCount      int                    `json:"socketCount"`
+	Transport        DaemonSessionTransport `json:"transport"`
+	ViaSessionId     *string                `json:"viaSessionId,omitempty"`
+}
+
+// DaemonSessionTransport defines model for DaemonSessionTransport.
+type DaemonSessionTransport string
 
 // DaemonTailscaleSetRequest defines model for DaemonTailscaleSetRequest.
 type DaemonTailscaleSetRequest struct {
@@ -24102,9 +26596,10 @@ type DiffUnsubscribeRequestType string
 
 // DirectoryPluginSource defines model for DirectoryPluginSource.
 type DirectoryPluginSource struct {
-	Enabled *bool                       `json:"enabled,omitempty"`
-	Path    string                      `json:"path"`
-	Source  DirectoryPluginSourceSource `json:"source"`
+	Enabled  *bool                       `json:"enabled,omitempty"`
+	Path     string                      `json:"path"`
+	Required *bool                       `json:"required,omitempty"`
+	Source   DirectoryPluginSourceSource `json:"source"`
 }
 
 // DirectoryPluginSourceSource defines model for DirectoryPluginSource.Source.
@@ -24162,14 +26657,19 @@ type ExternalResourceAttachmentMetadata struct {
 // FetchAgentHistoryRequestMessage defines model for FetchAgentHistoryRequestMessage.
 type FetchAgentHistoryRequestMessage struct {
 	Filter *struct {
+		ArchivedOnly      *bool              `json:"archivedOnly,omitempty"`
+		Cwd               *string            `json:"cwd,omitempty"`
+		ExcludeSubagents  *bool              `json:"excludeSubagents,omitempty"`
 		IncludeArchived   *bool              `json:"includeArchived,omitempty"`
 		IncludeBackground *bool              `json:"includeBackground,omitempty"`
 		IncludeInternal   *bool              `json:"includeInternal,omitempty"`
 		Labels            *map[string]string `json:"labels,omitempty"`
 		ProjectKeys       *[]string          `json:"projectKeys,omitempty"`
+		Query             *string            `json:"query,omitempty"`
 		RequiresAttention *bool              `json:"requiresAttention,omitempty"`
 		Statuses          *[]AgentStatus     `json:"statuses,omitempty"`
 		ThinkingOptionId  *string            `json:"thinkingOptionId,omitempty"`
+		WorkspaceId       *string            `json:"workspaceId,omitempty"`
 	} `json:"filter,omitempty"`
 	Page *struct {
 		Cursor *string `json:"cursor,omitempty"`
@@ -24207,6 +26707,7 @@ type FetchAgentHistoryResponseMessage struct {
 			HasMore    bool    `json:"hasMore"`
 			NextCursor *string `json:"nextCursor"`
 			PrevCursor *string `json:"prevCursor"`
+			TotalCount *int    `json:"totalCount,omitempty"`
 		} `json:"pageInfo"`
 		RequestId       string `json:"requestId"`
 		SearchTruncated *bool  `json:"searchTruncated,omitempty"`
@@ -24266,23 +26767,25 @@ type FetchAgentTimelineRequestMessageType string
 // FetchAgentTimelineResponseMessage defines model for FetchAgentTimelineResponseMessage.
 type FetchAgentTimelineResponseMessage struct {
 	Payload struct {
-		Agent       *AgentSnapshotPayload                              `json:"agent"`
-		AgentId     string                                             `json:"agentId"`
-		Direction   FetchAgentTimelineResponseMessagePayloadDirection  `json:"direction"`
-		EndCursor   *AgentTimelineCursor                               `json:"endCursor"`
-		Entries     []AgentTimelineEntryPayload                        `json:"entries"`
-		Epoch       string                                             `json:"epoch"`
-		Error       *string                                            `json:"error"`
-		Gap         bool                                               `json:"gap"`
-		HasNewer    bool                                               `json:"hasNewer"`
-		HasOlder    bool                                               `json:"hasOlder"`
-		MergeWindow *bool                                              `json:"mergeWindow,omitempty"`
-		Projection  FetchAgentTimelineResponseMessagePayloadProjection `json:"projection"`
-		RequestId   string                                             `json:"requestId"`
-		Reset       bool                                               `json:"reset"`
-		StaleCursor bool                                               `json:"staleCursor"`
-		StartCursor *AgentTimelineCursor                               `json:"startCursor"`
-		Window      struct {
+		ActiveSegmentStartSeq *int                                               `json:"activeSegmentStartSeq,omitempty"`
+		Agent                 *AgentSnapshotPayload                              `json:"agent"`
+		AgentId               string                                             `json:"agentId"`
+		Direction             FetchAgentTimelineResponseMessagePayloadDirection  `json:"direction"`
+		EndCursor             *AgentTimelineCursor                               `json:"endCursor"`
+		Entries               []AgentTimelineEntryPayload                        `json:"entries"`
+		Epoch                 string                                             `json:"epoch"`
+		Error                 *string                                            `json:"error"`
+		Gap                   bool                                               `json:"gap"`
+		HasNewer              bool                                               `json:"hasNewer"`
+		HasOlder              bool                                               `json:"hasOlder"`
+		MergeWindow           *bool                                              `json:"mergeWindow,omitempty"`
+		Projection            FetchAgentTimelineResponseMessagePayloadProjection `json:"projection"`
+		RequestId             string                                             `json:"requestId"`
+		Reset                 bool                                               `json:"reset"`
+		Retirements           *[]AgentTimelineRetirement                         `json:"retirements,omitempty"`
+		StaleCursor           bool                                               `json:"staleCursor"`
+		StartCursor           *AgentTimelineCursor                               `json:"startCursor"`
+		Window                struct {
 			MaxSeq  int `json:"maxSeq"`
 			MinSeq  int `json:"minSeq"`
 			NextSeq int `json:"nextSeq"`
@@ -24303,16 +26806,22 @@ type FetchAgentTimelineResponseMessageType string
 // FetchAgentsRequestMessage defines model for FetchAgentsRequestMessage.
 type FetchAgentsRequestMessage struct {
 	Filter *struct {
+		ArchivedOnly      *bool              `json:"archivedOnly,omitempty"`
+		Cwd               *string            `json:"cwd,omitempty"`
+		ExcludeSubagents  *bool              `json:"excludeSubagents,omitempty"`
 		IncludeArchived   *bool              `json:"includeArchived,omitempty"`
 		IncludeBackground *bool              `json:"includeBackground,omitempty"`
 		IncludeInternal   *bool              `json:"includeInternal,omitempty"`
 		Labels            *map[string]string `json:"labels,omitempty"`
 		ProjectKeys       *[]string          `json:"projectKeys,omitempty"`
+		Query             *string            `json:"query,omitempty"`
 		RequiresAttention *bool              `json:"requiresAttention,omitempty"`
 		Statuses          *[]AgentStatus     `json:"statuses,omitempty"`
 		ThinkingOptionId  *string            `json:"thinkingOptionId,omitempty"`
+		WorkspaceId       *string            `json:"workspaceId,omitempty"`
 	} `json:"filter,omitempty"`
-	IncludeBackground *bool `json:"includeBackground,omitempty"`
+	IncludeBackground *bool                           `json:"includeBackground,omitempty"`
+	Order             *FetchAgentsRequestMessageOrder `json:"order,omitempty"`
 	Page              *struct {
 		Cursor *string `json:"cursor,omitempty"`
 		Limit  int     `json:"limit"`
@@ -24332,6 +26841,9 @@ type FetchAgentsRequestMessage struct {
 	} `json:"sync,omitempty"`
 	Type FetchAgentsRequestMessageType `json:"type"`
 }
+
+// FetchAgentsRequestMessageOrder defines model for FetchAgentsRequestMessage.Order.
+type FetchAgentsRequestMessageOrder string
 
 // FetchAgentsRequestMessageScope defines model for FetchAgentsRequestMessage.Scope.
 type FetchAgentsRequestMessageScope string
@@ -24359,6 +26871,7 @@ type FetchAgentsResponseMessage struct {
 			HasMore    bool    `json:"hasMore"`
 			NextCursor *string `json:"nextCursor"`
 			PrevCursor *string `json:"prevCursor"`
+			TotalCount *int    `json:"totalCount,omitempty"`
 		} `json:"pageInfo"`
 		RequestId      string  `json:"requestId"`
 		SubscriptionId *string `json:"subscriptionId,omitempty"`
@@ -24416,9 +26929,33 @@ type FetchRecentProviderSessionsResponseMessage struct {
 // FetchRecentProviderSessionsResponseMessageType defines model for FetchRecentProviderSessionsResponseMessage.Type.
 type FetchRecentProviderSessionsResponseMessageType string
 
+// FetchWorkspaceRequestMessage defines model for FetchWorkspaceRequestMessage.
+type FetchWorkspaceRequestMessage struct {
+	RequestId   string                           `json:"requestId"`
+	Type        FetchWorkspaceRequestMessageType `json:"type"`
+	WorkspaceId string                           `json:"workspaceId"`
+}
+
+// FetchWorkspaceRequestMessageType defines model for FetchWorkspaceRequestMessage.Type.
+type FetchWorkspaceRequestMessageType string
+
+// FetchWorkspaceResponseMessage defines model for FetchWorkspaceResponseMessage.
+type FetchWorkspaceResponseMessage struct {
+	Payload struct {
+		Error     *string                     `json:"error"`
+		RequestId string                      `json:"requestId"`
+		Workspace *WorkspaceDescriptorPayload `json:"workspace"`
+	} `json:"payload"`
+	Type FetchWorkspaceResponseMessageType `json:"type"`
+}
+
+// FetchWorkspaceResponseMessageType defines model for FetchWorkspaceResponseMessage.Type.
+type FetchWorkspaceResponseMessageType string
+
 // FetchWorkspacesRequestMessage defines model for FetchWorkspacesRequestMessage.
 type FetchWorkspacesRequestMessage struct {
 	Filter *struct {
+		Cwd               *string `json:"cwd,omitempty"`
 		IdPrefix          *string `json:"idPrefix,omitempty"`
 		IncludeBackground *bool   `json:"includeBackground,omitempty"`
 		IncludeInternal   *bool   `json:"includeInternal,omitempty"`
@@ -24463,6 +27000,7 @@ type FetchWorkspacesResponseMessage struct {
 			HasMore    bool    `json:"hasMore"`
 			NextCursor *string `json:"nextCursor"`
 			PrevCursor *string `json:"prevCursor"`
+			TotalCount *int    `json:"totalCount,omitempty"`
 		} `json:"pageInfo"`
 		RequestId      string  `json:"requestId"`
 		SubscriptionId *string `json:"subscriptionId,omitempty"`
@@ -24635,6 +27173,7 @@ type FileEntryRenameResponseType string
 type FileExplorerRequest struct {
 	AcceptBinary *bool                   `json:"acceptBinary,omitempty"`
 	Cwd          string                  `json:"cwd"`
+	IfRevision   *string                 `json:"ifRevision,omitempty"`
 	MaxBytes     *int                    `json:"maxBytes,omitempty"`
 	Mode         FileExplorerRequestMode `json:"mode"`
 	Path         *string                 `json:"path,omitempty"`
@@ -24673,9 +27212,15 @@ type FileExplorerResponse struct {
 			Revision   *string                                 `json:"revision,omitempty"`
 			Size       float32                                 `json:"size"`
 		} `json:"file"`
-		Mode      FileExplorerResponsePayloadMode `json:"mode"`
-		Path      string                          `json:"path"`
-		RequestId string                          `json:"requestId"`
+		Kind        *FileExplorerResponsePayloadKind `json:"kind,omitempty"`
+		MimeType    *string                          `json:"mimeType,omitempty"`
+		Mode        FileExplorerResponsePayloadMode  `json:"mode"`
+		ModifiedAt  *string                          `json:"modifiedAt,omitempty"`
+		NotModified *bool                            `json:"notModified,omitempty"`
+		Path        string                           `json:"path"`
+		RequestId   string                           `json:"requestId"`
+		Revision    *string                          `json:"revision,omitempty"`
+		Size        *float32                         `json:"size,omitempty"`
 	} `json:"payload"`
 	Type FileExplorerResponseType `json:"type"`
 }
@@ -24688,6 +27233,9 @@ type FileExplorerResponsePayloadFileEncoding string
 
 // FileExplorerResponsePayloadFileKind defines model for FileExplorerResponse.Payload.File.Kind.
 type FileExplorerResponsePayloadFileKind string
+
+// FileExplorerResponsePayloadKind defines model for FileExplorerResponse.Payload.Kind.
+type FileExplorerResponsePayloadKind string
 
 // FileExplorerResponsePayloadMode defines model for FileExplorerResponse.Payload.Mode.
 type FileExplorerResponsePayloadMode string
@@ -25000,6 +27548,7 @@ type GetDaemonConfigResponseMessageType string
 type GetProvidersSnapshotRequestMessage struct {
 	Cwd         *string                                `json:"cwd,omitempty"`
 	IfNoneMatch *string                                `json:"ifNoneMatch,omitempty"`
+	KnownHashes *[]string                              `json:"knownHashes,omitempty"`
 	RequestId   string                                 `json:"requestId"`
 	Type        GetProvidersSnapshotRequestMessageType `json:"type"`
 }
@@ -25102,6 +27651,23 @@ type GithubRepository struct {
 // GithubRepositoryVisibility defines model for GithubRepository.Visibility.
 type GithubRepositoryVisibility string
 
+// HelloClientInfo defines model for HelloClientInfo.
+type HelloClientInfo struct {
+	AppKind     *string              `json:"appKind,omitempty"`
+	BrowserName *string              `json:"browserName,omitempty"`
+	DeviceModel *string              `json:"deviceModel,omitempty"`
+	Name        *string              `json:"name,omitempty"`
+	OsName      *string              `json:"osName,omitempty"`
+	OsVersion   *string              `json:"osVersion,omitempty"`
+	Platform    *HelloClientPlatform `json:"platform,omitempty"`
+}
+
+// HelloClientPlatform defines model for HelloClientPlatform.
+type HelloClientPlatform string
+
+// HexColor defines model for HexColor.
+type HexColor = string
+
 // HostAdd defines model for HostAdd.
 type HostAdd struct {
 	Connection string        `json:"connection"`
@@ -25124,23 +27690,26 @@ type HostMetadata map[string]string
 
 // HostSummary defines model for HostSummary.
 type HostSummary struct {
-	Enabled bool `json:"enabled"`
-	Error   *struct {
+	ConnectedAt *string `json:"connectedAt,omitempty"`
+	Enabled     bool    `json:"enabled"`
+	Error       *struct {
 		Code    string `json:"code"`
 		Message string `json:"message"`
 	} `json:"error"`
-	Label          *string      `json:"label"`
-	LastOnlineAt   *string      `json:"lastOnlineAt"`
-	Metadata       HostMetadata `json:"metadata"`
-	NextRetryAt    *string      `json:"nextRetryAt"`
-	RegistrationId string       `json:"registrationId"`
-	ServerId       *string      `json:"serverId"`
+	Label          *string             `json:"label"`
+	LastOnlineAt   *string             `json:"lastOnlineAt"`
+	Metadata       HostMetadata        `json:"metadata"`
+	NextRetryAt    *string             `json:"nextRetryAt"`
+	Permissions    *[]DaemonPermission `json:"permissions,omitempty"`
+	RegistrationId string              `json:"registrationId"`
+	ServerId       *string             `json:"serverId"`
 	Source         struct {
 		Id  string `json:"id"`
 		Key string `json:"key"`
 	} `json:"source"`
 	Status            HostSummaryStatus `json:"status"`
 	TargetDescription string            `json:"targetDescription"`
+	Version           *string           `json:"version,omitempty"`
 }
 
 // HostSummaryStatus defines model for HostSummary.Status.
@@ -25381,11 +27950,9 @@ type HubExecutionAgentCreateRequest struct {
 	RequestId        string                                                                     `json:"requestId"`
 	ThinkingOptionId *string                                                                    `json:"thinkingOptionId,omitempty"`
 	ToolPolicy       *struct {
-		Preapproved []struct {
-			Kind   HubExecutionAgentCreateRequestToolPolicyPreapprovedKind `json:"kind"`
-			Server string                                                  `json:"server"`
-			Tool   string                                                  `json:"tool"`
-		} `json:"preapproved"`
+		DenyMessage *string                                                      `json:"denyMessage,omitempty"`
+		Preapproved []HubExecutionAgentCreateRequest_ToolPolicy_Preapproved_Item `json:"preapproved"`
+		Unmatched   *HubExecutionAgentCreateRequestToolPolicyUnmatched           `json:"unmatched,omitempty"`
 	} `json:"toolPolicy,omitempty"`
 	Type        HubExecutionAgentCreateRequestType `json:"type"`
 	WorkspaceId *string                            `json:"workspaceId,omitempty"`
@@ -25431,8 +27998,32 @@ type HubExecutionAgentCreateRequest_McpServers_AdditionalProperties struct {
 	union json.RawMessage
 }
 
-// HubExecutionAgentCreateRequestToolPolicyPreapprovedKind defines model for HubExecutionAgentCreateRequest.ToolPolicy.Preapproved.Kind.
-type HubExecutionAgentCreateRequestToolPolicyPreapprovedKind string
+// HubExecutionAgentCreateRequestToolPolicyPreapproved0 defines model for .
+type HubExecutionAgentCreateRequestToolPolicyPreapproved0 struct {
+	Kind   HubExecutionAgentCreateRequestToolPolicyPreapproved0Kind `json:"kind"`
+	Server string                                                   `json:"server"`
+	Tool   string                                                   `json:"tool"`
+}
+
+// HubExecutionAgentCreateRequestToolPolicyPreapproved0Kind defines model for HubExecutionAgentCreateRequest.ToolPolicy.Preapproved.0.Kind.
+type HubExecutionAgentCreateRequestToolPolicyPreapproved0Kind string
+
+// HubExecutionAgentCreateRequestToolPolicyPreapproved1 defines model for .
+type HubExecutionAgentCreateRequestToolPolicyPreapproved1 struct {
+	Kind HubExecutionAgentCreateRequestToolPolicyPreapproved1Kind `json:"kind"`
+	Name string                                                   `json:"name"`
+}
+
+// HubExecutionAgentCreateRequestToolPolicyPreapproved1Kind defines model for HubExecutionAgentCreateRequest.ToolPolicy.Preapproved.1.Kind.
+type HubExecutionAgentCreateRequestToolPolicyPreapproved1Kind string
+
+// HubExecutionAgentCreateRequest_ToolPolicy_Preapproved_Item defines model for HubExecutionAgentCreateRequest.ToolPolicy.Preapproved.Item.
+type HubExecutionAgentCreateRequest_ToolPolicy_Preapproved_Item struct {
+	union json.RawMessage
+}
+
+// HubExecutionAgentCreateRequestToolPolicyUnmatched defines model for HubExecutionAgentCreateRequest.ToolPolicy.Unmatched.
+type HubExecutionAgentCreateRequestToolPolicyUnmatched string
 
 // HubExecutionAgentCreateRequestType defines model for HubExecutionAgentCreateRequest.Type.
 type HubExecutionAgentCreateRequestType string
@@ -25717,6 +28308,7 @@ type HubRelationshipStatusState string
 type ImportAgentRequestMessage struct {
 	Cwd              *string                       `json:"cwd,omitempty"`
 	Labels           *map[string]string            `json:"labels,omitempty"`
+	NewWorkspace     *bool                         `json:"newWorkspace,omitempty"`
 	Provider         *AgentProvider                `json:"provider,omitempty"`
 	ProviderHandleId *string                       `json:"providerHandleId,omitempty"`
 	ProviderId       *string                       `json:"providerId,omitempty"`
@@ -25936,6 +28528,7 @@ type ListProviderModelsResponseMessage struct {
 			IsDefault               *bool                   `json:"isDefault,omitempty"`
 			IsSelectable            *bool                   `json:"isSelectable,omitempty"`
 			Label                   string                  `json:"label"`
+			Legacy                  *bool                   `json:"legacy,omitempty"`
 			Metadata                *map[string]interface{} `json:"metadata,omitempty"`
 			Provider                AgentProvider           `json:"provider"`
 			ThinkingOptions         *[]struct {
@@ -25972,11 +28565,12 @@ type ListProviderModesResponseMessage struct {
 		Error     *string `json:"error,omitempty"`
 		FetchedAt string  `json:"fetchedAt"`
 		Modes     *[]struct {
-			ColorTier   *string `json:"colorTier,omitempty"`
-			Description *string `json:"description,omitempty"`
-			Icon        *string `json:"icon,omitempty"`
-			Id          string  `json:"id"`
-			Label       string  `json:"label"`
+			ColorTier    *string `json:"colorTier,omitempty"`
+			Description  *string `json:"description,omitempty"`
+			Icon         *string `json:"icon,omitempty"`
+			Id           string  `json:"id"`
+			IsUnattended *bool   `json:"isUnattended,omitempty"`
+			Label        string  `json:"label"`
 		} `json:"modes,omitempty"`
 		Provider  AgentProvider `json:"provider"`
 		RequestId string        `json:"requestId"`
@@ -26309,6 +28903,7 @@ type MutableDaemonConfig struct {
 		Selection *AgentSkillSelection `json:"selection,omitempty"`
 	} `json:"skills,omitempty"`
 	TerminalProfiles *[]TerminalProfile                  `json:"terminalProfiles,omitempty"`
+	Tools            *MutableDaemonToolsConfig           `json:"tools,omitempty"`
 	TrustedProxies   *MutableDaemonConfig_TrustedProxies `json:"trustedProxies,omitempty"`
 	Usage            *struct {
 		Enabled bool `json:"enabled"`
@@ -26375,6 +28970,7 @@ type MutableDaemonConfig_Providers_AdditionalProperties struct {
 	AdditionalModels     *[]MutableDaemonConfig_Providers_AdditionalModels_Item `json:"additionalModels,omitempty"`
 	Enabled              *bool                                                  `json:"enabled,omitempty"`
 	PaseoTools           *ProviderPaseoToolsPolicy                              `json:"paseoTools,omitempty"`
+	ShownModels          *[]string                                              `json:"shownModels,omitempty"`
 	AdditionalProperties map[string]interface{}                                 `json:"-"`
 }
 
@@ -26415,6 +29011,7 @@ type MutableDaemonConfigPatch struct {
 	ResumeOnStartup          *bool                                                               `json:"resumeOnStartup,omitempty"`
 	ResumePrompt             *string                                                             `json:"resumePrompt,omitempty"`
 	TerminalProfiles         *[]TerminalProfile                                                  `json:"terminalProfiles,omitempty"`
+	Tools                    *MutableDaemonToolsConfigPatch                                      `json:"tools,omitempty"`
 	Usage                    *struct {
 		Enabled bool `json:"enabled"`
 	} `json:"usage,omitempty"`
@@ -26462,6 +29059,7 @@ type MutableDaemonConfigPatch_Providers_AdditionalProperties struct {
 	AdditionalModels     *[]MutableDaemonConfigPatch_Providers_AdditionalModels_Item `json:"additionalModels,omitempty"`
 	Enabled              *bool                                                       `json:"enabled,omitempty"`
 	PaseoTools           *ProviderPaseoToolsPolicy                                   `json:"paseoTools,omitempty"`
+	ShownModels          *[]string                                                   `json:"shownModels,omitempty"`
 	AdditionalProperties map[string]interface{}                                      `json:"-"`
 }
 
@@ -26470,6 +29068,29 @@ type MutableDaemonConfigPatch_Relay struct {
 	Enabled                  *bool                  `json:"enabled,omitempty"`
 	RequireProtectedSecurity *bool                  `json:"requireProtectedSecurity,omitempty"`
 	AdditionalProperties     map[string]interface{} `json:"-"`
+}
+
+// MutableDaemonToolGroups defines model for MutableDaemonToolGroups.
+type MutableDaemonToolGroups struct {
+	Browser              *bool                  `json:"browser,omitempty"`
+	ChangeRequests       *bool                  `json:"changeRequests,omitempty"`
+	Orchestration        *bool                  `json:"orchestration,omitempty"`
+	Schedules            *bool                  `json:"schedules,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// MutableDaemonToolsConfig defines model for MutableDaemonToolsConfig.
+type MutableDaemonToolsConfig struct {
+	Enabled              bool                     `json:"enabled"`
+	Groups               *MutableDaemonToolGroups `json:"groups,omitempty"`
+	AdditionalProperties map[string]interface{}   `json:"-"`
+}
+
+// MutableDaemonToolsConfigPatch defines model for MutableDaemonToolsConfigPatch.
+type MutableDaemonToolsConfigPatch struct {
+	Enabled              *bool                    `json:"enabled,omitempty"`
+	Groups               *MutableDaemonToolGroups `json:"groups,omitempty"`
+	AdditionalProperties map[string]interface{}   `json:"-"`
 }
 
 // NetworkTunnelCreateTicketRequest defines model for NetworkTunnelCreateTicketRequest.
@@ -26601,6 +29222,7 @@ type PaseoServicePortAllocation struct {
 type PaseoWorktreeArchiveRequest struct {
 	BranchName             *string                           `json:"branchName,omitempty"`
 	DeleteWorktreeFromDisk *bool                             `json:"deleteWorktreeFromDisk,omitempty"`
+	Force                  *bool                             `json:"force,omitempty"`
 	RepoRoot               *string                           `json:"repoRoot,omitempty"`
 	RequestId              string                            `json:"requestId"`
 	Scope                  *PaseoWorktreeArchiveRequestScope `json:"scope,omitempty"`
@@ -26618,13 +29240,18 @@ type PaseoWorktreeArchiveRequestType string
 // PaseoWorktreeArchiveResponse defines model for PaseoWorktreeArchiveResponse.
 type PaseoWorktreeArchiveResponse struct {
 	Payload struct {
+		DirectoryLeftBehind *struct {
+			Path   string `json:"path"`
+			Reason string `json:"reason"`
+		} `json:"directoryLeftBehind,omitempty"`
 		Error *struct {
 			Code    PaseoWorktreeArchiveResponsePayloadErrorCode `json:"code"`
 			Message string                                       `json:"message"`
 		} `json:"error"`
-		RemovedAgents *[]string `json:"removedAgents,omitempty"`
-		RequestId     string    `json:"requestId"`
-		Success       bool      `json:"success"`
+		RemovedAgents    *[]string `json:"removedAgents,omitempty"`
+		RemovedDirectory *bool     `json:"removedDirectory,omitempty"`
+		RequestId        string    `json:"requestId"`
+		Success          bool      `json:"success"`
 	} `json:"payload"`
 	Type PaseoWorktreeArchiveResponseType `json:"type"`
 }
@@ -26689,6 +29316,13 @@ type PingMessage struct {
 
 // PingMessageType defines model for PingMessage.Type.
 type PingMessageType string
+
+// PluginActionLink defines model for PluginActionLink.
+type PluginActionLink struct {
+	Icon  *string `json:"icon,omitempty"`
+	Label string  `json:"label"`
+	Url   string  `json:"url"`
+}
 
 // PluginCatalogChangedStatusPayload defines model for PluginCatalogChangedStatusPayload.
 type PluginCatalogChangedStatusPayload struct {
@@ -26818,6 +29452,30 @@ type PluginEnableResponse struct {
 // PluginEnableResponseType defines model for PluginEnableResponse.Type.
 type PluginEnableResponseType string
 
+// PluginFundingLink defines model for PluginFundingLink.
+type PluginFundingLink struct {
+	Label    *string `json:"label,omitempty"`
+	Platform *string `json:"platform,omitempty"`
+	Url      string  `json:"url"`
+}
+
+// PluginHealth defines model for PluginHealth.
+type PluginHealth struct {
+	Grade   PluginHealthGrade    `json:"grade"`
+	Signals []PluginHealthSignal `json:"signals"`
+	Summary string               `json:"summary"`
+}
+
+// PluginHealthGrade defines model for PluginHealthGrade.
+type PluginHealthGrade = string
+
+// PluginHealthSignal defines model for PluginHealthSignal.
+type PluginHealthSignal struct {
+	Id      string  `json:"id"`
+	Label   *string `json:"label,omitempty"`
+	Summary string  `json:"summary"`
+}
+
 // PluginId defines model for PluginId.
 type PluginId = string
 
@@ -26842,6 +29500,7 @@ type PluginListItem struct {
 	Path         string                 `json:"path"`
 	Ref          *string                `json:"ref,omitempty"`
 	Remote       *string                `json:"remote,omitempty"`
+	Required     *bool                  `json:"required,omitempty"`
 	Source       *PluginListItemSource  `json:"source,omitempty"`
 	Status       PluginStatus           `json:"status"`
 }
@@ -26876,30 +29535,37 @@ type PluginListing struct {
 		Commit  *string `json:"commit,omitempty"`
 		Kind    string  `json:"kind"`
 		Package *string `json:"package,omitempty"`
+		Tag     *string `json:"tag,omitempty"`
 		Version *string `json:"version,omitempty"`
 	} `json:"artifact"`
 	Author struct {
-		Github string  `json:"github"`
-		Name   *string `json:"name,omitempty"`
-		Npm    *string `json:"npm,omitempty"`
+		Bio     *string `json:"bio,omitempty"`
+		Github  string  `json:"github"`
+		Name    *string `json:"name,omitempty"`
+		Npm     *string `json:"npm,omitempty"`
+		Website *string `json:"website,omitempty"`
 	} `json:"author"`
-	Categories  []string         `json:"categories"`
-	Description string           `json:"description"`
-	Icon        *string          `json:"icon,omitempty"`
-	Id          PluginRegistryId `json:"id"`
-	Installs    *int             `json:"installs,omitempty"`
-	License     *string          `json:"license,omitempty"`
-	Media       []string         `json:"media"`
-	Name        string           `json:"name"`
-	PublishedAt string           `json:"publishedAt"`
+	Categories  []string             `json:"categories"`
+	Description string               `json:"description"`
+	Funding     *[]PluginFundingLink `json:"funding,omitempty"`
+	Icon        *string              `json:"icon,omitempty"`
+	Id          PluginRegistryId     `json:"id"`
+	Installs    *int                 `json:"installs,omitempty"`
+	License     *string              `json:"license,omitempty"`
+	Links       *[]PluginActionLink  `json:"links,omitempty"`
+	Media       []string             `json:"media"`
+	Name        string               `json:"name"`
+	PublishedAt string               `json:"publishedAt"`
 	Repository  struct {
 		Commit *string `json:"commit,omitempty"`
 		Url    string  `json:"url"`
 	} `json:"repository"`
-	ReviewedAt   string                     `json:"reviewedAt"`
-	SubmittedAt  string                     `json:"submittedAt"`
-	Translations *PluginListingTranslations `json:"translations,omitempty"`
-	UpdatedAt    string                     `json:"updatedAt"`
+	Requirements     *PluginRequirementsSummary `json:"requirements,omitempty"`
+	ReviewedAt       string                     `json:"reviewedAt"`
+	ScorecardSummary *PluginScorecardSummary    `json:"scorecardSummary,omitempty"`
+	SubmittedAt      string                     `json:"submittedAt"`
+	Translations     *PluginListingTranslations `json:"translations,omitempty"`
+	UpdatedAt        string                     `json:"updatedAt"`
 }
 
 // PluginListingDetail defines model for PluginListingDetail.
@@ -26908,32 +29574,42 @@ type PluginListingDetail struct {
 		Commit  *string `json:"commit,omitempty"`
 		Kind    string  `json:"kind"`
 		Package *string `json:"package,omitempty"`
+		Tag     *string `json:"tag,omitempty"`
 		Version *string `json:"version,omitempty"`
 	} `json:"artifact"`
 	Author struct {
-		Github string  `json:"github"`
-		Name   *string `json:"name,omitempty"`
-		Npm    *string `json:"npm,omitempty"`
+		Bio     *string `json:"bio,omitempty"`
+		Github  string  `json:"github"`
+		Name    *string `json:"name,omitempty"`
+		Npm     *string `json:"npm,omitempty"`
+		Website *string `json:"website,omitempty"`
 	} `json:"author"`
-	Categories           []string           `json:"categories"`
-	Description          string             `json:"description"`
-	Icon                 *string            `json:"icon,omitempty"`
-	Id                   PluginRegistryId   `json:"id"`
-	Installs             *int               `json:"installs,omitempty"`
-	License              *string            `json:"license,omitempty"`
-	Media                []string           `json:"media"`
-	Name                 string             `json:"name"`
-	OverviewTranslations *map[string]string `json:"overviewTranslations,omitempty"`
-	PublishedAt          string             `json:"publishedAt"`
-	Readme               string             `json:"readme"`
+	Categories           []string             `json:"categories"`
+	Description          string               `json:"description"`
+	Funding              *[]PluginFundingLink `json:"funding,omitempty"`
+	Health               *PluginHealth        `json:"health,omitempty"`
+	History              *[]PluginRevision    `json:"history,omitempty"`
+	Icon                 *string              `json:"icon,omitempty"`
+	Id                   PluginRegistryId     `json:"id"`
+	Installs             *int                 `json:"installs,omitempty"`
+	License              *string              `json:"license,omitempty"`
+	Links                *[]PluginActionLink  `json:"links,omitempty"`
+	Media                []string             `json:"media"`
+	Name                 string               `json:"name"`
+	OverviewTranslations *map[string]string   `json:"overviewTranslations,omitempty"`
+	PublishedAt          string               `json:"publishedAt"`
+	Readme               string               `json:"readme"`
 	Repository           struct {
 		Commit *string `json:"commit,omitempty"`
 		Url    string  `json:"url"`
 	} `json:"repository"`
-	ReviewedAt   string                     `json:"reviewedAt"`
-	SubmittedAt  string                     `json:"submittedAt"`
-	Translations *PluginListingTranslations `json:"translations,omitempty"`
-	UpdatedAt    string                     `json:"updatedAt"`
+	Requirements     *PluginRequirementsSummary `json:"requirements,omitempty"`
+	Review           *PluginReview              `json:"review,omitempty"`
+	ReviewedAt       string                     `json:"reviewedAt"`
+	ScorecardSummary *PluginScorecardSummary    `json:"scorecardSummary,omitempty"`
+	SubmittedAt      string                     `json:"submittedAt"`
+	Translations     *PluginListingTranslations `json:"translations,omitempty"`
+	UpdatedAt        string                     `json:"updatedAt"`
 }
 
 // PluginListingIndex defines model for PluginListingIndex.
@@ -26947,17 +29623,22 @@ type PluginListingIndex struct {
 	GeneratedAt string          `json:"generatedAt"`
 	Plugins     []PluginListing `json:"plugins"`
 	Registry    struct {
-		Name string `json:"name"`
-		Url  string `json:"url"`
+		Name            string  `json:"name"`
+		ReviewPolicyUrl *string `json:"reviewPolicyUrl,omitempty"`
+		Url             string  `json:"url"`
 	} `json:"registry"`
 	SchemaVersion int `json:"schemaVersion"`
 }
 
-// PluginListingTranslations defines model for PluginListingTranslations.
-type PluginListingTranslations map[string]struct {
-	Description *string `json:"description,omitempty"`
-	Name        *string `json:"name,omitempty"`
+// PluginListingTranslation defines model for PluginListingTranslation.
+type PluginListingTranslation struct {
+	Description *string   `json:"description,omitempty"`
+	Media       *[]string `json:"media,omitempty"`
+	Name        *string   `json:"name,omitempty"`
 }
+
+// PluginListingTranslations defines model for PluginListingTranslations.
+type PluginListingTranslations map[string]PluginListingTranslation
 
 // PluginLogEntry defines model for PluginLogEntry.
 type PluginLogEntry struct {
@@ -27019,31 +29700,41 @@ type PluginNotificationOpenTarget struct {
 
 // PluginNotificationOpenTarget0 defines model for .
 type PluginNotificationOpenTarget0 struct {
-	AgentId string                            `json:"agentId"`
-	Type    PluginNotificationOpenTarget0Type `json:"type"`
+	union json.RawMessage
 }
 
-// PluginNotificationOpenTarget0Type defines model for PluginNotificationOpenTarget.0.Type.
-type PluginNotificationOpenTarget0Type string
+// PluginNotificationOpenTarget00 defines model for .
+type PluginNotificationOpenTarget00 struct {
+	AgentId string                             `json:"agentId"`
+	Type    PluginNotificationOpenTarget00Type `json:"type"`
+}
+
+// PluginNotificationOpenTarget00Type defines model for PluginNotificationOpenTarget.0.0.Type.
+type PluginNotificationOpenTarget00Type string
+
+// PluginNotificationOpenTarget01 defines model for .
+type PluginNotificationOpenTarget01 struct {
+	Type        PluginNotificationOpenTarget01Type `json:"type"`
+	WorkspaceId string                             `json:"workspaceId"`
+}
+
+// PluginNotificationOpenTarget01Type defines model for PluginNotificationOpenTarget.0.1.Type.
+type PluginNotificationOpenTarget01Type string
+
+// PluginNotificationOpenTarget02 defines model for .
+type PluginNotificationOpenTarget02 struct {
+	Params   *map[string]string                 `json:"params,omitempty"`
+	ScreenId string                             `json:"screenId"`
+	Type     PluginNotificationOpenTarget02Type `json:"type"`
+}
+
+// PluginNotificationOpenTarget02Type defines model for PluginNotificationOpenTarget.0.2.Type.
+type PluginNotificationOpenTarget02Type string
 
 // PluginNotificationOpenTarget1 defines model for .
 type PluginNotificationOpenTarget1 struct {
-	Type        PluginNotificationOpenTarget1Type `json:"type"`
-	WorkspaceId string                            `json:"workspaceId"`
+	Type string `json:"type"`
 }
-
-// PluginNotificationOpenTarget1Type defines model for PluginNotificationOpenTarget.1.Type.
-type PluginNotificationOpenTarget1Type string
-
-// PluginNotificationOpenTarget2 defines model for .
-type PluginNotificationOpenTarget2 struct {
-	Params   *map[string]string                `json:"params,omitempty"`
-	ScreenId string                            `json:"screenId"`
-	Type     PluginNotificationOpenTarget2Type `json:"type"`
-}
-
-// PluginNotificationOpenTarget2Type defines model for PluginNotificationOpenTarget.2.Type.
-type PluginNotificationOpenTarget2Type string
 
 // PluginNpmInstallation defines model for PluginNpmInstallation.
 type PluginNpmInstallation struct {
@@ -27150,7 +29841,50 @@ type PluginRemoveResponseType string
 
 // PluginRequirements defines model for PluginRequirements.
 type PluginRequirements struct {
+	App   *string `json:"app,omitempty"`
 	Paseo *string `json:"paseo,omitempty"`
+}
+
+// PluginRequirementsSummary defines model for PluginRequirementsSummary.
+type PluginRequirementsSummary struct {
+	App   *string `json:"app,omitempty"`
+	Paseo *string `json:"paseo,omitempty"`
+}
+
+// PluginReview defines model for PluginReview.
+type PluginReview struct {
+	Capabilities []PluginReviewItem `json:"capabilities"`
+	Notes        []PluginReviewItem `json:"notes"`
+	Passed       []PluginReviewItem `json:"passed"`
+	Platforms    *[]string          `json:"platforms,omitempty"`
+	PolicyUrl    *string            `json:"policyUrl,omitempty"`
+	ReviewUrl    *string            `json:"reviewUrl,omitempty"`
+	ReviewedAt   *string            `json:"reviewedAt,omitempty"`
+	Score        int                `json:"score"`
+	Status       PluginReviewStatus `json:"status"`
+}
+
+// PluginReviewItem defines model for PluginReviewItem.
+type PluginReviewItem struct {
+	Details *string `json:"details,omitempty"`
+	Id      string  `json:"id"`
+	Label   *string `json:"label,omitempty"`
+	Summary string  `json:"summary"`
+}
+
+// PluginReviewStatus defines model for PluginReviewStatus.
+type PluginReviewStatus = string
+
+// PluginRevision defines model for PluginRevision.
+type PluginRevision struct {
+	Commit      *string `json:"commit,omitempty"`
+	Kind        string  `json:"kind"`
+	Label       string  `json:"label"`
+	PublishedAt string  `json:"publishedAt"`
+	ReviewUrl   *string `json:"reviewUrl,omitempty"`
+	Tag         *string `json:"tag,omitempty"`
+	Url         *string `json:"url,omitempty"`
+	Version     *string `json:"version,omitempty"`
 }
 
 // PluginRpcClosed defines model for PluginRpcClosed.
@@ -27224,6 +29958,41 @@ type PluginRpcSubscribeResponse struct {
 
 // PluginRpcSubscribeResponseType defines model for PluginRpcSubscribeResponse.Type.
 type PluginRpcSubscribeResponseType string
+
+// PluginScorecardSummary defines model for PluginScorecardSummary.
+type PluginScorecardSummary struct {
+	Health *struct {
+		Grade PluginHealthGrade `json:"grade"`
+	} `json:"health,omitempty"`
+	Review *struct {
+		NoteCount *int               `json:"noteCount,omitempty"`
+		Score     int                `json:"score"`
+		Status    PluginReviewStatus `json:"status"`
+	} `json:"review,omitempty"`
+}
+
+// PluginSetRequiredRequest defines model for PluginSetRequiredRequest.
+type PluginSetRequiredRequest struct {
+	PluginId  PluginId                     `json:"pluginId"`
+	RequestId string                       `json:"requestId"`
+	Required  bool                         `json:"required"`
+	Type      PluginSetRequiredRequestType `json:"type"`
+}
+
+// PluginSetRequiredRequestType defines model for PluginSetRequiredRequest.Type.
+type PluginSetRequiredRequestType string
+
+// PluginSetRequiredResponse defines model for PluginSetRequiredResponse.
+type PluginSetRequiredResponse struct {
+	Payload struct {
+		Plugin    PluginListItem `json:"plugin"`
+		RequestId string         `json:"requestId"`
+	} `json:"payload"`
+	Type PluginSetRequiredResponseType `json:"type"`
+}
+
+// PluginSetRequiredResponseType defines model for PluginSetRequiredResponse.Type.
+type PluginSetRequiredResponseType string
 
 // PluginSettingsChangedStatusPayload defines model for PluginSettingsChangedStatusPayload.
 type PluginSettingsChangedStatusPayload struct {
@@ -28334,6 +31103,7 @@ type ProviderSnapshotEntry struct {
 		IsDefault               *bool                   `json:"isDefault,omitempty"`
 		IsSelectable            *bool                   `json:"isSelectable,omitempty"`
 		Label                   string                  `json:"label"`
+		Legacy                  *bool                   `json:"legacy,omitempty"`
 		Metadata                *map[string]interface{} `json:"metadata,omitempty"`
 		Provider                AgentProvider           `json:"provider"`
 		ThinkingOptions         *[]struct {
@@ -28345,15 +31115,17 @@ type ProviderSnapshotEntry struct {
 		} `json:"thinkingOptions,omitempty"`
 	} `json:"models,omitempty"`
 	Modes *[]struct {
-		ColorTier   *string `json:"colorTier,omitempty"`
-		Description *string `json:"description,omitempty"`
-		Icon        *string `json:"icon,omitempty"`
-		Id          string  `json:"id"`
-		Label       string  `json:"label"`
+		ColorTier    *string `json:"colorTier,omitempty"`
+		Description  *string `json:"description,omitempty"`
+		Icon         *string `json:"icon,omitempty"`
+		Id           string  `json:"id"`
+		IsUnattended *bool   `json:"isUnattended,omitempty"`
+		Label        string  `json:"label"`
 	} `json:"modes,omitempty"`
-	Provider AgentProvider                `json:"provider"`
-	Source   *ProviderSnapshotEntrySource `json:"source,omitempty"`
-	Status   ProviderSnapshotEntryStatus  `json:"status"`
+	Provider    AgentProvider                `json:"provider"`
+	ShownModels *[]string                    `json:"shownModels,omitempty"`
+	Source      *ProviderSnapshotEntrySource `json:"source,omitempty"`
+	Status      ProviderSnapshotEntryStatus  `json:"status"`
 }
 
 // ProviderSnapshotEntrySource defines model for ProviderSnapshotEntry.Source.
@@ -28549,14 +31321,15 @@ type ProviderUsage struct {
 
 // ProviderUsageBalance defines model for ProviderUsageBalance.
 type ProviderUsageBalance struct {
-	Id        string                   `json:"id"`
-	Label     string                   `json:"label"`
-	Limit     *float32                 `json:"limit,omitempty"`
-	Remaining *float32                 `json:"remaining,omitempty"`
-	ResetsAt  *string                  `json:"resetsAt,omitempty"`
-	Tone      *ProviderUsageTone       `json:"tone,omitempty"`
-	Unit      ProviderUsageBalanceUnit `json:"unit"`
-	Used      *float32                 `json:"used,omitempty"`
+	Id         string                   `json:"id"`
+	Label      string                   `json:"label"`
+	Limit      *float32                 `json:"limit,omitempty"`
+	Remaining  *float32                 `json:"remaining,omitempty"`
+	ResetsAt   *string                  `json:"resetsAt,omitempty"`
+	ShortLabel *string                  `json:"shortLabel,omitempty"`
+	Tone       *ProviderUsageTone       `json:"tone,omitempty"`
+	Unit       ProviderUsageBalanceUnit `json:"unit"`
+	Used       *float32                 `json:"used,omitempty"`
 }
 
 // ProviderUsageBalanceUnit defines model for ProviderUsageBalance.Unit.
@@ -28764,6 +31537,79 @@ type PushUnregisterResponse struct {
 // PushUnregisterResponseType defines model for PushUnregisterResponse.Type.
 type PushUnregisterResponseType string
 
+// QueuedAgentMessagePayload defines model for QueuedAgentMessagePayload.
+type QueuedAgentMessagePayload struct {
+	Attachments    *[]AgentAttachment             `json:"attachments,omitempty"`
+	EnqueuedAt     string                         `json:"enqueuedAt"`
+	Held           bool                           `json:"held"`
+	Id             string                         `json:"id"`
+	ProviderSwitch *QueuedProviderSwitch          `json:"providerSwitch,omitempty"`
+	Sender         QueuedMessageSender            `json:"sender"`
+	Seq            int                            `json:"seq"`
+	State          QueuedAgentMessagePayloadState `json:"state"`
+	Text           string                         `json:"text"`
+}
+
+// QueuedAgentMessagePayloadState defines model for QueuedAgentMessagePayload.State.
+type QueuedAgentMessagePayloadState string
+
+// QueuedMessageSender defines model for QueuedMessageSender.
+type QueuedMessageSender struct {
+	union json.RawMessage
+}
+
+// QueuedMessageSender0 defines model for .
+type QueuedMessageSender0 struct {
+	Kind QueuedMessageSender0Kind `json:"kind"`
+}
+
+// QueuedMessageSender0Kind defines model for QueuedMessageSender.0.Kind.
+type QueuedMessageSender0Kind string
+
+// QueuedMessageSender1 defines model for .
+type QueuedMessageSender1 struct {
+	AgentId  string                   `json:"agentId"`
+	Kind     QueuedMessageSender1Kind `json:"kind"`
+	ServerId *string                  `json:"serverId,omitempty"`
+	Title    *string                  `json:"title,omitempty"`
+}
+
+// QueuedMessageSender1Kind defines model for QueuedMessageSender.1.Kind.
+type QueuedMessageSender1Kind string
+
+// QueuedMessageSender2 defines model for .
+type QueuedMessageSender2 struct {
+	AgentId  string                    `json:"agentId"`
+	Event    QueuedMessageSender2Event `json:"event"`
+	Kind     QueuedMessageSender2Kind  `json:"kind"`
+	ServerId *string                   `json:"serverId,omitempty"`
+	Title    *string                   `json:"title,omitempty"`
+}
+
+// QueuedMessageSender2Event defines model for QueuedMessageSender.2.Event.
+type QueuedMessageSender2Event string
+
+// QueuedMessageSender2Kind defines model for QueuedMessageSender.2.Kind.
+type QueuedMessageSender2Kind string
+
+// QueuedMessageSender3 defines model for .
+type QueuedMessageSender3 struct {
+	Kind QueuedMessageSender3Kind `json:"kind"`
+	Url  string                   `json:"url"`
+}
+
+// QueuedMessageSender3Kind defines model for QueuedMessageSender.3.Kind.
+type QueuedMessageSender3Kind string
+
+// QueuedProviderSwitch defines model for QueuedProviderSwitch.
+type QueuedProviderSwitch struct {
+	ModeId           *string                 `json:"modeId,omitempty"`
+	Model            *string                 `json:"model,omitempty"`
+	Provider         AgentProvider           `json:"provider"`
+	ProviderOptions  *map[string]interface{} `json:"providerOptions,omitempty"`
+	ThinkingOptionId *string                 `json:"thinkingOptionId,omitempty"`
+}
+
 // ReadProjectConfigRequestMessage defines model for ReadProjectConfigRequestMessage.
 type ReadProjectConfigRequestMessage struct {
 	RepoRoot  string                              `json:"repoRoot"`
@@ -28933,11 +31779,9 @@ type ResumeAgentRequestMessage struct {
 		ThinkingOptionId *string                                                                         `json:"thinkingOptionId,omitempty"`
 		Title            *string                                                                         `json:"title,omitempty"`
 		ToolPolicy       *struct {
-			Preapproved []struct {
-				Kind   ResumeAgentRequestMessageOverridesToolPolicyPreapprovedKind `json:"kind"`
-				Server string                                                      `json:"server"`
-				Tool   string                                                      `json:"tool"`
-			} `json:"preapproved"`
+			DenyMessage *string                                                           `json:"denyMessage,omitempty"`
+			Preapproved []ResumeAgentRequestMessage_Overrides_ToolPolicy_Preapproved_Item `json:"preapproved"`
+			Unmatched   *ResumeAgentRequestMessageOverridesToolPolicyUnmatched            `json:"unmatched,omitempty"`
 		} `json:"toolPolicy,omitempty"`
 	} `json:"overrides,omitempty"`
 	RequestId string                        `json:"requestId"`
@@ -28983,8 +31827,32 @@ type ResumeAgentRequestMessage_Overrides_McpServers_AdditionalProperties struct 
 	union json.RawMessage
 }
 
-// ResumeAgentRequestMessageOverridesToolPolicyPreapprovedKind defines model for ResumeAgentRequestMessage.Overrides.ToolPolicy.Preapproved.Kind.
-type ResumeAgentRequestMessageOverridesToolPolicyPreapprovedKind string
+// ResumeAgentRequestMessageOverridesToolPolicyPreapproved0 defines model for .
+type ResumeAgentRequestMessageOverridesToolPolicyPreapproved0 struct {
+	Kind   ResumeAgentRequestMessageOverridesToolPolicyPreapproved0Kind `json:"kind"`
+	Server string                                                       `json:"server"`
+	Tool   string                                                       `json:"tool"`
+}
+
+// ResumeAgentRequestMessageOverridesToolPolicyPreapproved0Kind defines model for ResumeAgentRequestMessage.Overrides.ToolPolicy.Preapproved.0.Kind.
+type ResumeAgentRequestMessageOverridesToolPolicyPreapproved0Kind string
+
+// ResumeAgentRequestMessageOverridesToolPolicyPreapproved1 defines model for .
+type ResumeAgentRequestMessageOverridesToolPolicyPreapproved1 struct {
+	Kind ResumeAgentRequestMessageOverridesToolPolicyPreapproved1Kind `json:"kind"`
+	Name string                                                       `json:"name"`
+}
+
+// ResumeAgentRequestMessageOverridesToolPolicyPreapproved1Kind defines model for ResumeAgentRequestMessage.Overrides.ToolPolicy.Preapproved.1.Kind.
+type ResumeAgentRequestMessageOverridesToolPolicyPreapproved1Kind string
+
+// ResumeAgentRequestMessage_Overrides_ToolPolicy_Preapproved_Item defines model for ResumeAgentRequestMessage.overrides.toolPolicy.preapproved.Item.
+type ResumeAgentRequestMessage_Overrides_ToolPolicy_Preapproved_Item struct {
+	union json.RawMessage
+}
+
+// ResumeAgentRequestMessageOverridesToolPolicyUnmatched defines model for ResumeAgentRequestMessage.Overrides.ToolPolicy.Unmatched.
+type ResumeAgentRequestMessageOverridesToolPolicyUnmatched string
 
 // ResumeAgentRequestMessageType defines model for ResumeAgentRequestMessage.Type.
 type ResumeAgentRequestMessageType string
@@ -29468,6 +32336,7 @@ type SendAgentMessageResponseMessage struct {
 		DeliveryStatus     *SendAgentMessageResponseMessagePayloadDeliveryStatus `json:"deliveryStatus,omitempty"`
 		Error              *string                                               `json:"error"`
 		Guidance           *string                                               `json:"guidance,omitempty"`
+		MessageId          *string                                               `json:"messageId,omitempty"`
 		RequestId          string                                                `json:"requestId"`
 	} `json:"payload"`
 	Type SendAgentMessageResponseMessageType `json:"type"`
@@ -29484,134 +32353,159 @@ type ServerInfoStatusPayload struct {
 	Capabilities   interface{} `json:"capabilities,omitempty"`
 	DesktopManaged *bool       `json:"desktopManaged,omitempty"`
 	Features       *struct {
-		AgentActiveTurnBehaviors        *bool `json:"agentActiveTurnBehaviors,omitempty"`
-		AgentBackgroundWork             *bool `json:"agentBackgroundWork,omitempty"`
-		AgentBackgroundWorkStop         *bool `json:"agentBackgroundWorkStop,omitempty"`
-		AgentConfigApply                *bool `json:"agentConfigApply,omitempty"`
-		AgentDetach                     *bool `json:"agentDetach,omitempty"`
-		AgentForkContext                *bool `json:"agentForkContext,omitempty"`
-		AgentForkContextCursor          *bool `json:"agentForkContextCursor,omitempty"`
-		AgentHistorySearch              *bool `json:"agentHistorySearch,omitempty"`
-		AgentMessageBatching            *bool `json:"agentMessageBatching,omitempty"`
-		AgentMessageProvenance          *bool `json:"agentMessageProvenance,omitempty"`
-		AgentProfiles                   *bool `json:"agentProfiles,omitempty"`
-		AgentRequestReceipts            *bool `json:"agentRequestReceipts,omitempty"`
-		AgentThinkingUpdate             *bool `json:"agentThinkingUpdate,omitempty"`
-		AgentTimelinePromptIndex        *bool `json:"agentTimelinePromptIndex,omitempty"`
-		AgentTurnIdentity               *bool `json:"agentTurnIdentity,omitempty"`
-		BackgroundAgents                *bool `json:"backgroundAgents,omitempty"`
-		BackgroundWorkspaces            *bool `json:"backgroundWorkspaces,omitempty"`
-		BinaryChunkingV1                *bool `json:"binaryChunkingV1,omitempty"`
-		CanonicalSubmittedPrompts       *bool `json:"canonicalSubmittedPrompts,omitempty"`
-		CheckoutDiffAll                 *bool `json:"checkoutDiffAll,omitempty"`
-		CheckoutDiscardChanges          *bool `json:"checkoutDiscardChanges,omitempty"`
-		CheckoutForgeSetAutoMerge       *bool `json:"checkoutForgeSetAutoMerge,omitempty"`
-		CheckoutGithubSetAutoMerge      *bool `json:"checkoutGithubSetAutoMerge,omitempty"`
-		CheckoutRefresh                 *bool `json:"checkoutRefresh,omitempty"`
-		CheckoutWorktreeList            *bool `json:"checkoutWorktreeList,omitempty"`
-		CommitBaseClassification        *bool `json:"commitBaseClassification,omitempty"`
-		CommitsList                     *bool `json:"commitsList,omitempty"`
-		ConnectedHosts                  *bool `json:"connectedHosts,omitempty"`
-		CreationLifecycle               *bool `json:"creationLifecycle,omitempty"`
-		DaemonConfigReload              *bool `json:"daemonConfigReload,omitempty"`
-		DaemonDiagnostics               *bool `json:"daemonDiagnostics,omitempty"`
-		DaemonSelfUpdate                *bool `json:"daemonSelfUpdate,omitempty"`
-		DaemonStatusRpc                 *bool `json:"daemonStatusRpc,omitempty"`
-		DiffSubscription                *bool `json:"diffSubscription,omitempty"`
-		DirectorySync                   *bool `json:"directorySync,omitempty"`
-		EntityMetadata                  *bool `json:"entityMetadata,omitempty"`
-		ExplicitEventSubscriptions      *bool `json:"explicitEventSubscriptions,omitempty"`
-		FileByteWrites                  *bool `json:"fileByteWrites,omitempty"`
-		ForgeCheckDetails               *bool `json:"forgeCheckDetails,omitempty"`
-		ForgeProviders                  *bool `json:"forgeProviders,omitempty"`
-		ForgeSearch                     *bool `json:"forgeSearch,omitempty"`
-		FsEntryDuplicate                *bool `json:"fsEntryDuplicate,omitempty"`
-		FsEntryOps                      *bool `json:"fsEntryOps,omitempty"`
-		FxProvider                      *bool `json:"fxProvider,omitempty"`
-		GithubCheckDetails              *bool `json:"githubCheckDetails,omitempty"`
-		GooseProvider                   *bool `json:"gooseProvider,omitempty"`
-		HermesProvider                  *bool `json:"hermesProvider,omitempty"`
-		HopliteProvider                 *bool `json:"hopliteProvider,omitempty"`
-		HostMultiplexing                *bool `json:"hostMultiplexing,omitempty"`
-		HubAgentRpc                     *bool `json:"hubAgentRpc,omitempty"`
-		HubRelationship                 *bool `json:"hubRelationship,omitempty"`
-		IdleRuntimeCleanupSetting       *bool `json:"idleRuntimeCleanupSetting,omitempty"`
-		ImportSessionSearch             *bool `json:"importSessionSearch,omitempty"`
-		ImportSessionWorkspaceTarget    *bool `json:"importSessionWorkspaceTarget,omitempty"`
-		InternalAgents                  *bool `json:"internalAgents,omitempty"`
-		InternalWorkspaces              *bool `json:"internalWorkspaces,omitempty"`
-		MetadataGenerationInstructions  *bool `json:"metadataGenerationInstructions,omitempty"`
-		NetworkTunnel                   *bool `json:"networkTunnel,omitempty"`
-		OwnedSubscriptions              *bool `json:"ownedSubscriptions,omitempty"`
-		PluginGitManagement             *bool `json:"pluginGitManagement,omitempty"`
-		PluginLogs                      *bool `json:"pluginLogs,omitempty"`
-		PluginManagement                *bool `json:"pluginManagement,omitempty"`
-		PluginNotifications             *bool `json:"pluginNotifications,omitempty"`
-		PluginRegistry                  *bool `json:"pluginRegistry,omitempty"`
-		PluginSettings                  *bool `json:"pluginSettings,omitempty"`
-		PluginSourceInstallation        *bool `json:"pluginSourceInstallation,omitempty"`
-		PluginSourceUpdates             *bool `json:"pluginSourceUpdates,omitempty"`
-		PluginSubscriptions             *bool `json:"pluginSubscriptions,omitempty"`
-		PluginThemes                    *bool `json:"pluginThemes,omitempty"`
-		PluginTimelineItems             *bool `json:"pluginTimelineItems,omitempty"`
-		Plugins                         *bool `json:"plugins,omitempty"`
-		ProjectAdd                      *bool `json:"projectAdd,omitempty"`
-		ProjectCreateDirectory          *bool `json:"projectCreateDirectory,omitempty"`
-		ProjectCustomIcon               *bool `json:"projectCustomIcon,omitempty"`
-		ProjectGithubClone              *bool `json:"projectGithubClone,omitempty"`
-		ProjectList                     *bool `json:"projectList,omitempty"`
-		ProjectRemove                   *bool `json:"projectRemove,omitempty"`
-		ProjectSuggestions              *bool `json:"projectSuggestions,omitempty"`
-		ProjectedSubagentTimeline       *bool `json:"projectedSubagentTimeline,omitempty"`
-		ProviderInstallation            *bool `json:"providerInstallation,omitempty"`
-		ProviderOptionControls          *bool `json:"providerOptionControls,omitempty"`
-		ProviderRemoval                 *bool `json:"providerRemoval,omitempty"`
-		ProviderSubagentNesting         *bool `json:"providerSubagentNesting,omitempty"`
-		ProviderSubagents               *bool `json:"providerSubagents,omitempty"`
-		ProviderUsageList               *bool `json:"providerUsageList,omitempty"`
-		ProvidersSnapshot               *bool `json:"providersSnapshot,omitempty"`
-		ProvidersSnapshotCwd            *bool `json:"providersSnapshotCwd,omitempty"`
-		PushNotificationPreferences     *bool `json:"pushNotificationPreferences,omitempty"`
-		PushTokenRevocation             *bool `json:"pushTokenRevocation,omitempty"`
-		RelayConfig                     *bool `json:"relayConfig,omitempty"`
-		RelayProtectedSecurity          *bool `json:"relayProtectedSecurity,omitempty"`
-		ResumeOnStartupSetting          *bool `json:"resumeOnStartupSetting,omitempty"`
-		Rewind                          *bool `json:"rewind,omitempty"`
-		SelectiveAgentTimeline          *bool `json:"selectiveAgentTimeline,omitempty"`
-		SkillManagement                 *bool `json:"skillManagement,omitempty"`
-		SpeechSettings                  *bool `json:"speechSettings,omitempty"`
-		StableProjectIdentity           *bool `json:"stableProjectIdentity,omitempty"`
-		Tailscale                       *bool `json:"tailscale,omitempty"`
-		TerminalGraphemeWidths          *bool `json:"terminal-grapheme-widths,omitempty"`
-		TerminalInputModeReplay         *bool `json:"terminal-input-mode-replay,omitempty"`
-		TerminalRestoreModes            *bool `json:"terminal-restore-modes,omitempty"`
-		TerminalSizeOwnership           *bool `json:"terminal-size-ownership,omitempty"`
-		TerminalCollection              *bool `json:"terminalCollection,omitempty"`
-		TerminalsSurviveRestart         *bool `json:"terminalsSurviveRestart,omitempty"`
-		TimelineFreshnessCheck          *bool `json:"timelineFreshnessCheck,omitempty"`
-		UsageSetting                    *bool `json:"usageSetting,omitempty"`
-		UsageSources                    *bool `json:"usageSources,omitempty"`
-		WholeTurnTimeline               *bool `json:"wholeTurnTimeline,omitempty"`
-		WorkspaceArchiveUndo            *bool `json:"workspaceArchiveUndo,omitempty"`
-		WorkspaceBaseBranch             *bool `json:"workspaceBaseBranch,omitempty"`
-		WorkspaceFileEditing            *bool `json:"workspaceFileEditing,omitempty"`
-		WorkspaceGithubRepositorySearch *bool `json:"workspaceGithubRepositorySearch,omitempty"`
-		WorkspaceLabels                 *bool `json:"workspaceLabels,omitempty"`
-		WorkspaceMarkUnread             *bool `json:"workspaceMarkUnread,omitempty"`
-		WorkspaceMultiplicity           *bool `json:"workspaceMultiplicity,omitempty"`
-		WorkspacePinning                *bool `json:"workspacePinning,omitempty"`
-		WorkspaceRecovery               *bool `json:"workspaceRecovery,omitempty"`
-		WorkspaceRequestReceipts        *bool `json:"workspaceRequestReceipts,omitempty"`
-		WorkspaceScriptManagement       *bool `json:"workspaceScriptManagement,omitempty"`
-		WorkspaceSetupObservation       *bool `json:"workspaceSetupObservation,omitempty"`
-		WorkspaceSetupRun               *bool `json:"workspaceSetupRun,omitempty"`
-		WorkspaceSortTimes              *bool `json:"workspaceSortTimes,omitempty"`
-		WorkspaceTerminals              *bool `json:"workspaceTerminals,omitempty"`
-		WorktreeRefActions              *bool `json:"worktreeRefActions,omitempty"`
-		WorktreeRestore                 *bool `json:"worktreeRestore,omitempty"`
+		AgentActiveTurnBehaviors        *bool     `json:"agentActiveTurnBehaviors,omitempty"`
+		AgentBackgroundWork             *bool     `json:"agentBackgroundWork,omitempty"`
+		AgentBackgroundWorkStop         *bool     `json:"agentBackgroundWorkStop,omitempty"`
+		AgentConfigApply                *bool     `json:"agentConfigApply,omitempty"`
+		AgentDetach                     *bool     `json:"agentDetach,omitempty"`
+		AgentForkContext                *bool     `json:"agentForkContext,omitempty"`
+		AgentForkContextCursor          *bool     `json:"agentForkContextCursor,omitempty"`
+		AgentHistorySearch              *bool     `json:"agentHistorySearch,omitempty"`
+		AgentMessageBatching            *bool     `json:"agentMessageBatching,omitempty"`
+		AgentMessageProvenance          *bool     `json:"agentMessageProvenance,omitempty"`
+		AgentMessageQueue               *bool     `json:"agentMessageQueue,omitempty"`
+		AgentProfiles                   *bool     `json:"agentProfiles,omitempty"`
+		AgentRequestReceipts            *bool     `json:"agentRequestReceipts,omitempty"`
+		AgentThinkingUpdate             *bool     `json:"agentThinkingUpdate,omitempty"`
+		AgentTimelinePromptIndex        *bool     `json:"agentTimelinePromptIndex,omitempty"`
+		AgentTurnIdentity               *bool     `json:"agentTurnIdentity,omitempty"`
+		ArchiveHeads                    *bool     `json:"archiveHeads,omitempty"`
+		ArchivedAgentsFilter            *bool     `json:"archivedAgentsFilter,omitempty"`
+		BackgroundAgents                *bool     `json:"backgroundAgents,omitempty"`
+		BackgroundWorkspaces            *bool     `json:"backgroundWorkspaces,omitempty"`
+		BinaryChunkingV1                *bool     `json:"binaryChunkingV1,omitempty"`
+		CanonicalSubmittedPrompts       *bool     `json:"canonicalSubmittedPrompts,omitempty"`
+		CheckoutDiffAll                 *bool     `json:"checkoutDiffAll,omitempty"`
+		CheckoutDiscardChanges          *bool     `json:"checkoutDiscardChanges,omitempty"`
+		CheckoutForgeSetAutoMerge       *bool     `json:"checkoutForgeSetAutoMerge,omitempty"`
+		CheckoutGithubSetAutoMerge      *bool     `json:"checkoutGithubSetAutoMerge,omitempty"`
+		CheckoutRefresh                 *bool     `json:"checkoutRefresh,omitempty"`
+		CheckoutWorktreeList            *bool     `json:"checkoutWorktreeList,omitempty"`
+		CommitBaseClassification        *bool     `json:"commitBaseClassification,omitempty"`
+		CommitsList                     *bool     `json:"commitsList,omitempty"`
+		ConnectedClients                *bool     `json:"connectedClients,omitempty"`
+		ConnectedHosts                  *bool     `json:"connectedHosts,omitempty"`
+		CreationLifecycle               *bool     `json:"creationLifecycle,omitempty"`
+		DaemonConfigReload              *bool     `json:"daemonConfigReload,omitempty"`
+		DaemonDiagnostics               *bool     `json:"daemonDiagnostics,omitempty"`
+		DaemonPasswordManagement        *bool     `json:"daemonPasswordManagement,omitempty"`
+		DaemonSelfUpdate                *bool     `json:"daemonSelfUpdate,omitempty"`
+		DaemonStatusRpc                 *bool     `json:"daemonStatusRpc,omitempty"`
+		DaemonToolsConfig               *bool     `json:"daemonToolsConfig,omitempty"`
+		DiffSubscription                *bool     `json:"diffSubscription,omitempty"`
+		DirectorySync                   *bool     `json:"directorySync,omitempty"`
+		DiscoveryQuery                  *bool     `json:"discoveryQuery,omitempty"`
+		EntityMetadata                  *bool     `json:"entityMetadata,omitempty"`
+		ExplicitEventSubscriptions      *bool     `json:"explicitEventSubscriptions,omitempty"`
+		FileByteWrites                  *bool     `json:"fileByteWrites,omitempty"`
+		ForgeCheckDetails               *bool     `json:"forgeCheckDetails,omitempty"`
+		ForgeProviders                  *bool     `json:"forgeProviders,omitempty"`
+		ForgeSearch                     *bool     `json:"forgeSearch,omitempty"`
+		FrameCodecs                     *[]string `json:"frameCodecs,omitempty"`
+		FsEntryDuplicate                *bool     `json:"fsEntryDuplicate,omitempty"`
+		FsEntryOps                      *bool     `json:"fsEntryOps,omitempty"`
+		FxProvider                      *bool     `json:"fxProvider,omitempty"`
+		GithubCheckDetails              *bool     `json:"githubCheckDetails,omitempty"`
+		GooseProvider                   *bool     `json:"gooseProvider,omitempty"`
+		HermesProvider                  *bool     `json:"hermesProvider,omitempty"`
+		HopliteProvider                 *bool     `json:"hopliteProvider,omitempty"`
+		HostMultiplexing                *bool     `json:"hostMultiplexing,omitempty"`
+		HubAgentRpc                     *bool     `json:"hubAgentRpc,omitempty"`
+		HubRelationship                 *bool     `json:"hubRelationship,omitempty"`
+		IdleRuntimeCleanupSetting       *bool     `json:"idleRuntimeCleanupSetting,omitempty"`
+		ImportSessionSearch             *bool     `json:"importSessionSearch,omitempty"`
+		ImportSessionWorkspaceTarget    *bool     `json:"importSessionWorkspaceTarget,omitempty"`
+		InternalAgents                  *bool     `json:"internalAgents,omitempty"`
+		InternalWorkspaces              *bool     `json:"internalWorkspaces,omitempty"`
+		MetadataGenerationInstructions  *bool     `json:"metadataGenerationInstructions,omitempty"`
+		NetworkTunnel                   *bool     `json:"networkTunnel,omitempty"`
+		NonAgentMessageQueue            *bool     `json:"nonAgentMessageQueue,omitempty"`
+		OwnedSubscriptions              *bool     `json:"ownedSubscriptions,omitempty"`
+		PluginGitManagement             *bool     `json:"pluginGitManagement,omitempty"`
+		PluginLogs                      *bool     `json:"pluginLogs,omitempty"`
+		PluginManagement                *bool     `json:"pluginManagement,omitempty"`
+		PluginNotifications             *bool     `json:"pluginNotifications,omitempty"`
+		PluginRegistry                  *bool     `json:"pluginRegistry,omitempty"`
+		PluginRegistryScorecards        *bool     `json:"pluginRegistryScorecards,omitempty"`
+		PluginRequired                  *bool     `json:"pluginRequired,omitempty"`
+		PluginSettings                  *bool     `json:"pluginSettings,omitempty"`
+		PluginSourceInstallation        *bool     `json:"pluginSourceInstallation,omitempty"`
+		PluginSourceUpdates             *bool     `json:"pluginSourceUpdates,omitempty"`
+		PluginSubscriptions             *bool     `json:"pluginSubscriptions,omitempty"`
+		PluginThemes                    *bool     `json:"pluginThemes,omitempty"`
+		PluginTimelineItems             *bool     `json:"pluginTimelineItems,omitempty"`
+		Plugins                         *bool     `json:"plugins,omitempty"`
+		ProjectAdd                      *bool     `json:"projectAdd,omitempty"`
+		ProjectCreateDirectory          *bool     `json:"projectCreateDirectory,omitempty"`
+		ProjectCustomIcon               *bool     `json:"projectCustomIcon,omitempty"`
+		ProjectGithubClone              *bool     `json:"projectGithubClone,omitempty"`
+		ProjectList                     *bool     `json:"projectList,omitempty"`
+		ProjectRemove                   *bool     `json:"projectRemove,omitempty"`
+		ProjectSuggestions              *bool     `json:"projectSuggestions,omitempty"`
+		ProjectedSubagentTimeline       *bool     `json:"projectedSubagentTimeline,omitempty"`
+		ProviderInstallation            *bool     `json:"providerInstallation,omitempty"`
+		ProviderOptionControls          *bool     `json:"providerOptionControls,omitempty"`
+		ProviderRemoval                 *bool     `json:"providerRemoval,omitempty"`
+		ProviderShownModels             *bool     `json:"providerShownModels,omitempty"`
+		ProviderSubagentNesting         *bool     `json:"providerSubagentNesting,omitempty"`
+		ProviderSubagents               *bool     `json:"providerSubagents,omitempty"`
+		ProviderSwitching               *bool     `json:"providerSwitching,omitempty"`
+		ProviderUsageList               *bool     `json:"providerUsageList,omitempty"`
+		ProvidersSnapshot               *bool     `json:"providersSnapshot,omitempty"`
+		ProvidersSnapshotCwd            *bool     `json:"providersSnapshotCwd,omitempty"`
+		PushNotificationPreferences     *bool     `json:"pushNotificationPreferences,omitempty"`
+		PushTokenRevocation             *bool     `json:"pushTokenRevocation,omitempty"`
+		RelayConfig                     *bool     `json:"relayConfig,omitempty"`
+		RelayProtectedSecurity          *bool     `json:"relayProtectedSecurity,omitempty"`
+		ResumeOnStartupSetting          *bool     `json:"resumeOnStartupSetting,omitempty"`
+		Rewind                          *bool     `json:"rewind,omitempty"`
+		RoutedNetworkTunnel             *bool     `json:"routedNetworkTunnel,omitempty"`
+		SelectiveAgentTimeline          *bool     `json:"selectiveAgentTimeline,omitempty"`
+		SkillManagement                 *bool     `json:"skillManagement,omitempty"`
+		SpeechSettings                  *bool     `json:"speechSettings,omitempty"`
+		StableProjectIdentity           *bool     `json:"stableProjectIdentity,omitempty"`
+		Tailscale                       *bool     `json:"tailscale,omitempty"`
+		TerminalGraphemeWidths          *bool     `json:"terminal-grapheme-widths,omitempty"`
+		TerminalInputModeReplay         *bool     `json:"terminal-input-mode-replay,omitempty"`
+		TerminalPaletteOwnership        *bool     `json:"terminal-palette-ownership,omitempty"`
+		TerminalRestoreModes            *bool     `json:"terminal-restore-modes,omitempty"`
+		TerminalSizeOwnership           *bool     `json:"terminal-size-ownership,omitempty"`
+		TerminalCollection              *bool     `json:"terminalCollection,omitempty"`
+		TerminalsSurviveRestart         *bool     `json:"terminalsSurviveRestart,omitempty"`
+		TimelineFreshnessCheck          *bool     `json:"timelineFreshnessCheck,omitempty"`
+		TimelineRewindOperations        *bool     `json:"timelineRewindOperations,omitempty"`
+		ToolPolicyEvaluation            *bool     `json:"toolPolicyEvaluation,omitempty"`
+		TunnelProviders                 *bool     `json:"tunnelProviders,omitempty"`
+		UploadedImageAttachments        *bool     `json:"uploadedImageAttachments,omitempty"`
+		UsageReportUpdates              *bool     `json:"usageReportUpdates,omitempty"`
+		UsageSetting                    *bool     `json:"usageSetting,omitempty"`
+		UsageSources                    *bool     `json:"usageSources,omitempty"`
+		WholeTurnTimeline               *bool     `json:"wholeTurnTimeline,omitempty"`
+		WorkspaceArchiveList            *bool     `json:"workspaceArchiveList,omitempty"`
+		WorkspaceArchiveUndo            *bool     `json:"workspaceArchiveUndo,omitempty"`
+		WorkspaceBaseBranch             *bool     `json:"workspaceBaseBranch,omitempty"`
+		WorkspaceFileEditing            *bool     `json:"workspaceFileEditing,omitempty"`
+		WorkspaceGithubRepositorySearch *bool     `json:"workspaceGithubRepositorySearch,omitempty"`
+		WorkspaceLabels                 *bool     `json:"workspaceLabels,omitempty"`
+		WorkspaceMarkUnread             *bool     `json:"workspaceMarkUnread,omitempty"`
+		WorkspaceMultiplicity           *bool     `json:"workspaceMultiplicity,omitempty"`
+		WorkspacePinning                *bool     `json:"workspacePinning,omitempty"`
+		WorkspaceRecovery               *bool     `json:"workspaceRecovery,omitempty"`
+		WorkspaceRequestReceipts        *bool     `json:"workspaceRequestReceipts,omitempty"`
+		WorkspaceScriptManagement       *bool     `json:"workspaceScriptManagement,omitempty"`
+		WorkspaceScriptTunnels          *bool     `json:"workspaceScriptTunnels,omitempty"`
+		WorkspaceSetupObservation       *bool     `json:"workspaceSetupObservation,omitempty"`
+		WorkspaceSetupRun               *bool     `json:"workspaceSetupRun,omitempty"`
+		WorkspaceSortTimes              *bool     `json:"workspaceSortTimes,omitempty"`
+		WorkspaceTerminals              *bool     `json:"workspaceTerminals,omitempty"`
+		WorktreeRefActions              *bool     `json:"worktreeRefActions,omitempty"`
+		WorktreeRestore                 *bool     `json:"worktreeRestore,omitempty"`
 	} `json:"features,omitempty"`
 	Hostname             interface{}                   `json:"hostname,omitempty"`
+	LocalCredentialAuth  *bool                         `json:"localCredentialAuth,omitempty"`
 	MachineKind          *string                       `json:"machineKind,omitempty"`
+	PasswordConfigured   *bool                         `json:"passwordConfigured,omitempty"`
+	PasswordManagedByEnv *bool                         `json:"passwordManagedByEnv,omitempty"`
 	Permissions          *[]DaemonPermission           `json:"permissions,omitempty"`
 	ProtocolVersion      *int                          `json:"protocolVersion,omitempty"`
 	ServerId             string                        `json:"serverId"`
@@ -29652,11 +32546,12 @@ type SessionEventsSetSubscriptionResponseType string
 
 // SetAgentFeatureRequestMessage defines model for SetAgentFeatureRequestMessage.
 type SetAgentFeatureRequestMessage struct {
-	AgentId   string                            `json:"agentId"`
-	FeatureId string                            `json:"featureId"`
-	RequestId string                            `json:"requestId"`
-	Type      SetAgentFeatureRequestMessageType `json:"type"`
-	Value     interface{}                       `json:"value"`
+	AgentId          string                            `json:"agentId"`
+	ExpectedProvider *AgentProvider                    `json:"expectedProvider,omitempty"`
+	FeatureId        string                            `json:"featureId"`
+	RequestId        string                            `json:"requestId"`
+	Type             SetAgentFeatureRequestMessageType `json:"type"`
+	Value            interface{}                       `json:"value"`
 }
 
 // SetAgentFeatureRequestMessageType defines model for SetAgentFeatureRequestMessage.Type.
@@ -29711,10 +32606,11 @@ type SetAgentFeatureResponseMessageType string
 
 // SetAgentModeRequestMessage defines model for SetAgentModeRequestMessage.
 type SetAgentModeRequestMessage struct {
-	AgentId   string                         `json:"agentId"`
-	ModeId    string                         `json:"modeId"`
-	RequestId string                         `json:"requestId"`
-	Type      SetAgentModeRequestMessageType `json:"type"`
+	AgentId          string                         `json:"agentId"`
+	ExpectedProvider *AgentProvider                 `json:"expectedProvider,omitempty"`
+	ModeId           string                         `json:"modeId"`
+	RequestId        string                         `json:"requestId"`
+	Type             SetAgentModeRequestMessageType `json:"type"`
 }
 
 // SetAgentModeRequestMessageType defines model for SetAgentModeRequestMessage.Type.
@@ -29769,10 +32665,11 @@ type SetAgentModeResponseMessageType string
 
 // SetAgentModelRequestMessage defines model for SetAgentModelRequestMessage.
 type SetAgentModelRequestMessage struct {
-	AgentId   string                          `json:"agentId"`
-	ModelId   *string                         `json:"modelId"`
-	RequestId string                          `json:"requestId"`
-	Type      SetAgentModelRequestMessageType `json:"type"`
+	AgentId          string                          `json:"agentId"`
+	ExpectedProvider *AgentProvider                  `json:"expectedProvider,omitempty"`
+	ModelId          *string                         `json:"modelId"`
+	RequestId        string                          `json:"requestId"`
+	Type             SetAgentModelRequestMessageType `json:"type"`
 }
 
 // SetAgentModelRequestMessageType defines model for SetAgentModelRequestMessage.Type.
@@ -29828,6 +32725,7 @@ type SetAgentModelResponseMessageType string
 // SetAgentThinkingRequestMessage defines model for SetAgentThinkingRequestMessage.
 type SetAgentThinkingRequestMessage struct {
 	AgentId          string                             `json:"agentId"`
+	ExpectedProvider *AgentProvider                     `json:"expectedProvider,omitempty"`
 	RequestId        string                             `json:"requestId"`
 	ThinkingOptionId *string                            `json:"thinkingOptionId"`
 	Type             SetAgentThinkingRequestMessageType `json:"type"`
@@ -30653,11 +33551,50 @@ type SubscriptionReleaseResponse struct {
 // SubscriptionReleaseResponseType defines model for SubscriptionReleaseResponse.Type.
 type SubscriptionReleaseResponseType string
 
+// SyncCursor defines model for SyncCursor.
+type SyncCursor struct {
+	AfterSeq int    `json:"afterSeq"`
+	Epoch    string `json:"epoch"`
+}
+
+// SyncPageRequest defines model for SyncPageRequest.
+type SyncPageRequest struct {
+	Cursor     *int                     `json:"cursor,omitempty"`
+	Direction  SyncPageRequestDirection `json:"direction"`
+	Limit      *int                     `json:"limit,omitempty"`
+	WholeTurns *bool                    `json:"wholeTurns,omitempty"`
+}
+
+// SyncPageRequestDirection defines model for SyncPageRequest.Direction.
+type SyncPageRequestDirection string
+
+// SyncResponseMeta defines model for SyncResponseMeta.
+type SyncResponseMeta struct {
+	Epoch    string                  `json:"epoch"`
+	HasNewer *bool                   `json:"hasNewer,omitempty"`
+	HasOlder *bool                   `json:"hasOlder,omitempty"`
+	HeadSeq  int                     `json:"headSeq"`
+	Mode     SyncResponseMetaMode    `json:"mode"`
+	Reason   *SyncResponseMetaReason `json:"reason,omitempty"`
+	StartSeq *int                    `json:"startSeq,omitempty"`
+}
+
+// SyncResponseMetaMode defines model for SyncResponseMeta.Mode.
+type SyncResponseMetaMode string
+
+// SyncResponseMetaReason defines model for SyncResponseMeta.Reason.
+type SyncResponseMetaReason string
+
+// SyncSubscribe defines model for SyncSubscribe.
+type SyncSubscribe struct {
+	SubscriptionId *string `json:"subscriptionId,omitempty"`
+}
+
 // TerminalActivity defines model for TerminalActivity.
 type TerminalActivity struct {
 	AttentionReason *TerminalActivityAttentionReason `json:"attentionReason,omitempty"`
 	ChangedAt       float32                          `json:"changedAt"`
-	State           *TerminalActivityState           `json:"state,omitempty"`
+	State           TerminalActivityState            `json:"state"`
 }
 
 // TerminalActivityAttentionReason defines model for TerminalActivity.AttentionReason.
@@ -30687,6 +33624,13 @@ type TerminalAttentionRequiredPayloadReason string
 
 // TerminalAttentionRequiredType defines model for TerminalAttentionRequired.Type.
 type TerminalAttentionRequiredType string
+
+// TerminalDefaultColors defines model for TerminalDefaultColors.
+type TerminalDefaultColors struct {
+	Background HexColor  `json:"background"`
+	Cursor     *HexColor `json:"cursor,omitempty"`
+	Foreground HexColor  `json:"foreground"`
+}
 
 // TerminalInput defines model for TerminalInput.
 type TerminalInput struct {
@@ -30732,6 +33676,19 @@ type TerminalInputMessage2Action string
 
 // TerminalInputMessage2Type defines model for TerminalInput.Message.2.Type.
 type TerminalInputMessage2Type string
+
+// TerminalInputMessage3 defines model for .
+type TerminalInputMessage3 struct {
+	DefaultColors TerminalDefaultColors        `json:"defaultColors"`
+	Intent        *TerminalInputMessage3Intent `json:"intent,omitempty"`
+	Type          TerminalInputMessage3Type    `json:"type"`
+}
+
+// TerminalInputMessage3Intent defines model for TerminalInput.Message.3.Intent.
+type TerminalInputMessage3Intent string
+
+// TerminalInputMessage3Type defines model for TerminalInput.Message.3.Type.
+type TerminalInputMessage3Type string
 
 // TerminalInput_Message defines model for TerminalInput.Message.
 type TerminalInput_Message struct {
@@ -30826,6 +33783,175 @@ type TranscriptionResultMessage struct {
 // TranscriptionResultMessageType defines model for TranscriptionResultMessage.Type.
 type TranscriptionResultMessageType string
 
+// TunnelExposure defines model for TunnelExposure.
+type TunnelExposure struct {
+	CreatedAt  string               `json:"createdAt"`
+	Detail     *string              `json:"detail"`
+	Error      *string              `json:"error"`
+	Id         string               `json:"id"`
+	ProviderId string               `json:"providerId"`
+	Stability  *TunnelStability     `json:"stability"`
+	State      TunnelExposureState  `json:"state"`
+	Target     TunnelExposureTarget `json:"target"`
+	UpdatedAt  string               `json:"updatedAt"`
+	Url        *string              `json:"url"`
+}
+
+// TunnelExposureChanged defines model for TunnelExposureChanged.
+type TunnelExposureChanged struct {
+	Payload struct {
+		Exposure       TunnelExposure `json:"exposure"`
+		SubscriptionId string         `json:"subscriptionId"`
+	} `json:"payload"`
+	Type TunnelExposureChangedType `json:"type"`
+}
+
+// TunnelExposureChangedType defines model for TunnelExposureChanged.Type.
+type TunnelExposureChangedType string
+
+// TunnelExposureCloseRequest defines model for TunnelExposureCloseRequest.
+type TunnelExposureCloseRequest struct {
+	ExposureId string                         `json:"exposureId"`
+	RequestId  string                         `json:"requestId"`
+	Type       TunnelExposureCloseRequestType `json:"type"`
+}
+
+// TunnelExposureCloseRequestType defines model for TunnelExposureCloseRequest.Type.
+type TunnelExposureCloseRequestType string
+
+// TunnelExposureCloseResponse defines model for TunnelExposureCloseResponse.
+type TunnelExposureCloseResponse struct {
+	Payload struct {
+		Closed     bool   `json:"closed"`
+		ExposureId string `json:"exposureId"`
+		RequestId  string `json:"requestId"`
+	} `json:"payload"`
+	Type TunnelExposureCloseResponseType `json:"type"`
+}
+
+// TunnelExposureCloseResponseType defines model for TunnelExposureCloseResponse.Type.
+type TunnelExposureCloseResponseType string
+
+// TunnelExposureOpenRequest defines model for TunnelExposureOpenRequest.
+type TunnelExposureOpenRequest struct {
+	Host       string                        `json:"host"`
+	Id         *string                       `json:"id,omitempty"`
+	Label      *string                       `json:"label,omitempty"`
+	Port       int                           `json:"port"`
+	ProviderId string                        `json:"providerId"`
+	RequestId  string                        `json:"requestId"`
+	Slug       *string                       `json:"slug,omitempty"`
+	Type       TunnelExposureOpenRequestType `json:"type"`
+}
+
+// TunnelExposureOpenRequestType defines model for TunnelExposureOpenRequest.Type.
+type TunnelExposureOpenRequestType string
+
+// TunnelExposureOpenResponse defines model for TunnelExposureOpenResponse.
+type TunnelExposureOpenResponse struct {
+	Payload struct {
+		Exposure  TunnelExposure `json:"exposure"`
+		RequestId string         `json:"requestId"`
+	} `json:"payload"`
+	Type TunnelExposureOpenResponseType `json:"type"`
+}
+
+// TunnelExposureOpenResponseType defines model for TunnelExposureOpenResponse.Type.
+type TunnelExposureOpenResponseType string
+
+// TunnelExposureState defines model for TunnelExposureState.
+type TunnelExposureState string
+
+// TunnelExposureTarget defines model for TunnelExposureTarget.
+type TunnelExposureTarget struct {
+	Host  string  `json:"host"`
+	Label *string `json:"label,omitempty"`
+	Port  int     `json:"port"`
+	Slug  *string `json:"slug,omitempty"`
+}
+
+// TunnelExposuresListRequest defines model for TunnelExposuresListRequest.
+type TunnelExposuresListRequest struct {
+	Observe   *bool                          `json:"observe,omitempty"`
+	RequestId string                         `json:"requestId"`
+	Type      TunnelExposuresListRequestType `json:"type"`
+}
+
+// TunnelExposuresListRequestType defines model for TunnelExposuresListRequest.Type.
+type TunnelExposuresListRequestType string
+
+// TunnelExposuresListResponse defines model for TunnelExposuresListResponse.
+type TunnelExposuresListResponse struct {
+	Payload struct {
+		Exposures      []TunnelExposure `json:"exposures"`
+		RequestId      string           `json:"requestId"`
+		SubscriptionId *string          `json:"subscriptionId,omitempty"`
+	} `json:"payload"`
+	Type TunnelExposuresListResponseType `json:"type"`
+}
+
+// TunnelExposuresListResponseType defines model for TunnelExposuresListResponse.Type.
+type TunnelExposuresListResponseType string
+
+// TunnelProviderAvailability defines model for TunnelProviderAvailability.
+type TunnelProviderAvailability struct {
+	union json.RawMessage
+}
+
+// TunnelProviderAvailability0 defines model for .
+type TunnelProviderAvailability0 struct {
+	Detail *string                           `json:"detail,omitempty"`
+	Status TunnelProviderAvailability0Status `json:"status"`
+}
+
+// TunnelProviderAvailability0Status defines model for TunnelProviderAvailability.0.Status.
+type TunnelProviderAvailability0Status string
+
+// TunnelProviderAvailability1 defines model for .
+type TunnelProviderAvailability1 struct {
+	FixHint    *string                           `json:"fixHint,omitempty"`
+	InstallUrl *string                           `json:"installUrl,omitempty"`
+	Reason     string                            `json:"reason"`
+	Status     TunnelProviderAvailability1Status `json:"status"`
+}
+
+// TunnelProviderAvailability1Status defines model for TunnelProviderAvailability.1.Status.
+type TunnelProviderAvailability1Status string
+
+// TunnelProviderInfo defines model for TunnelProviderInfo.
+type TunnelProviderInfo struct {
+	Availability TunnelProviderAvailability `json:"availability"`
+	Description  *string                    `json:"description,omitempty"`
+	DocsUrl      *string                    `json:"docsUrl,omitempty"`
+	Id           string                     `json:"id"`
+	Label        string                     `json:"label"`
+	PluginId     string                     `json:"pluginId"`
+}
+
+// TunnelProvidersListRequest defines model for TunnelProvidersListRequest.
+type TunnelProvidersListRequest struct {
+	RequestId string                         `json:"requestId"`
+	Type      TunnelProvidersListRequestType `json:"type"`
+}
+
+// TunnelProvidersListRequestType defines model for TunnelProvidersListRequest.Type.
+type TunnelProvidersListRequestType string
+
+// TunnelProvidersListResponse defines model for TunnelProvidersListResponse.
+type TunnelProvidersListResponse struct {
+	Payload struct {
+		Providers []TunnelProviderInfo `json:"providers"`
+		RequestId string               `json:"requestId"`
+	} `json:"payload"`
+	Type TunnelProvidersListResponseType `json:"type"`
+}
+
+// TunnelProvidersListResponseType defines model for TunnelProvidersListResponse.Type.
+type TunnelProvidersListResponseType string
+
+// TunnelStability defines model for TunnelStability.
+type TunnelStability string
+
 // UnsubscribeCheckoutDiffRequest defines model for UnsubscribeCheckoutDiffRequest.
 type UnsubscribeCheckoutDiffRequest struct {
 	SubscriptionId string                             `json:"subscriptionId"`
@@ -30915,16 +34041,29 @@ type UpdateAgentResponseMessageType string
 
 // UploadedFileAttachment defines model for UploadedFileAttachment.
 type UploadedFileAttachment struct {
-	FileName string                     `json:"fileName"`
-	Id       string                     `json:"id"`
-	MimeType string                     `json:"mimeType"`
-	Path     string                     `json:"path"`
-	Size     int                        `json:"size"`
-	Type     UploadedFileAttachmentType `json:"type"`
+	FileName string                      `json:"fileName"`
+	Id       string                      `json:"id"`
+	MimeType string                      `json:"mimeType"`
+	Path     string                      `json:"path"`
+	Role     *UploadedFileAttachmentRole `json:"role,omitempty"`
+	Size     int                         `json:"size"`
+	Type     UploadedFileAttachmentType  `json:"type"`
 }
+
+// UploadedFileAttachmentRole defines model for UploadedFileAttachment.Role.
+type UploadedFileAttachmentRole string
 
 // UploadedFileAttachmentType defines model for UploadedFileAttachment.Type.
 type UploadedFileAttachmentType string
+
+// UploadedImage defines model for UploadedImage.
+type UploadedImage struct {
+	FileName string `json:"fileName"`
+	Id       string `json:"id"`
+	MimeType string `json:"mimeType"`
+	Path     string `json:"path"`
+	Size     int    `json:"size"`
+}
 
 // UsageListReportsRequestMessage defines model for UsageListReportsRequestMessage.
 type UsageListReportsRequestMessage struct {
@@ -30996,41 +34135,17 @@ type UsageProblem2 struct {
 // UsageProblem2Kind defines model for UsageProblem.2.Kind.
 type UsageProblem2Kind string
 
-// UsageReport defines model for UsageReport.
-type UsageReport struct {
-	union json.RawMessage
+// UsageRefresh defines model for UsageRefresh.
+type UsageRefresh string
+
+// UsageReportChangedStatusPayload defines model for UsageReportChangedStatusPayload.
+type UsageReportChangedStatusPayload struct {
+	Report UsageReportEntry                      `json:"report"`
+	Status UsageReportChangedStatusPayloadStatus `json:"status"`
 }
 
-// UsageReport0 defines model for .
-type UsageReport0 struct {
-	Balances   *[]ProviderUsageBalance `json:"balances,omitempty"`
-	Details    *[]ProviderUsageDetail  `json:"details,omitempty"`
-	ObservedAt *string                 `json:"observedAt,omitempty"`
-	PlanLabel  *string                 `json:"planLabel,omitempty"`
-	Status     UsageReport0Status      `json:"status"`
-	Windows    []ProviderUsageWindow   `json:"windows"`
-}
-
-// UsageReport0Status defines model for UsageReport.0.Status.
-type UsageReport0Status string
-
-// UsageReport1 defines model for .
-type UsageReport1 struct {
-	Problem UsageProblem       `json:"problem"`
-	Status  UsageReport1Status `json:"status"`
-}
-
-// UsageReport1Status defines model for UsageReport.1.Status.
-type UsageReport1Status string
-
-// UsageReport2 defines model for .
-type UsageReport2 struct {
-	Error  string             `json:"error"`
-	Status UsageReport2Status `json:"status"`
-}
-
-// UsageReport2Status defines model for UsageReport.2.Status.
-type UsageReport2Status string
+// UsageReportChangedStatusPayloadStatus defines model for UsageReportChangedStatusPayload.Status.
+type UsageReportChangedStatusPayloadStatus string
 
 // UsageReportEntry defines model for UsageReportEntry.
 type UsageReportEntry struct {
@@ -31056,10 +34171,15 @@ type UsageReportEntry struct {
 		Harness string                              `json:"harness"`
 		Report  UsageReportEntry_LoginErrors_Report `json:"report"`
 	} `json:"loginErrors,omitempty"`
-	Report       UsageReport `json:"report"`
-	SourceId     string      `json:"sourceId"`
-	SourceLabel  string      `json:"sourceLabel"`
-	SuccessfulAt *string     `json:"successfulAt,omitempty"`
+	Refresh         *UsageRefresh `json:"refresh,omitempty"`
+	RefreshDeferred *struct {
+		Reason  string    `json:"reason"`
+		RetryAt time.Time `json:"retryAt"`
+	} `json:"refreshDeferred,omitempty"`
+	Report       UsageReportEntry_Report `json:"report"`
+	SourceId     string                  `json:"sourceId"`
+	SourceLabel  string                  `json:"sourceLabel"`
+	SuccessfulAt *string                 `json:"successfulAt,omitempty"`
 }
 
 // UsageReportEntryLastSuccessfulReportStatus defines model for UsageReportEntry.LastSuccessful.Report.Status.
@@ -31076,8 +34196,9 @@ type UsageReportEntryLoginErrorsReport0Status string
 
 // UsageReportEntryLoginErrorsReport1 defines model for .
 type UsageReportEntryLoginErrorsReport1 struct {
-	Error  string                                   `json:"error"`
-	Status UsageReportEntryLoginErrorsReport1Status `json:"status"`
+	Error   string                                   `json:"error"`
+	RetryAt *time.Time                               `json:"retryAt,omitempty"`
+	Status  UsageReportEntryLoginErrorsReport1Status `json:"status"`
 }
 
 // UsageReportEntryLoginErrorsReport1Status defines model for UsageReportEntry.LoginErrors.Report.1.Status.
@@ -31085,6 +34206,51 @@ type UsageReportEntryLoginErrorsReport1Status string
 
 // UsageReportEntry_LoginErrors_Report defines model for UsageReportEntry.LoginErrors.Report.
 type UsageReportEntry_LoginErrors_Report struct {
+	union json.RawMessage
+}
+
+// UsageReportEntryReport0 defines model for .
+type UsageReportEntryReport0 struct {
+	Balances   *[]ProviderUsageBalance       `json:"balances,omitempty"`
+	Details    *[]ProviderUsageDetail        `json:"details,omitempty"`
+	ObservedAt *string                       `json:"observedAt,omitempty"`
+	PlanLabel  *string                       `json:"planLabel,omitempty"`
+	Status     UsageReportEntryReport0Status `json:"status"`
+	Windows    []ProviderUsageWindow         `json:"windows"`
+}
+
+// UsageReportEntryReport0Status defines model for UsageReportEntry.Report.0.Status.
+type UsageReportEntryReport0Status string
+
+// UsageReportEntryReport1 defines model for .
+type UsageReportEntryReport1 struct {
+	Problem UsageProblem                  `json:"problem"`
+	Status  UsageReportEntryReport1Status `json:"status"`
+}
+
+// UsageReportEntryReport1Status defines model for UsageReportEntry.Report.1.Status.
+type UsageReportEntryReport1Status string
+
+// UsageReportEntryReport2 defines model for .
+type UsageReportEntryReport2 struct {
+	Error   string                        `json:"error"`
+	RetryAt *time.Time                    `json:"retryAt,omitempty"`
+	Status  UsageReportEntryReport2Status `json:"status"`
+}
+
+// UsageReportEntryReport2Status defines model for UsageReportEntry.Report.2.Status.
+type UsageReportEntryReport2Status string
+
+// UsageReportEntryReport3 defines model for .
+type UsageReportEntryReport3 struct {
+	Status UsageReportEntryReport3Status `json:"status"`
+}
+
+// UsageReportEntryReport3Status defines model for UsageReportEntry.Report.3.Status.
+type UsageReportEntryReport3Status string
+
+// UsageReportEntry_Report defines model for UsageReportEntry.Report.
+type UsageReportEntry_Report struct {
 	union json.RawMessage
 }
 
@@ -31114,6 +34280,12 @@ type ValidateBranchResponse struct {
 // ValidateBranchResponseType defines model for ValidateBranchResponse.Type.
 type ValidateBranchResponseType string
 
+// VersionedRemoval defines model for VersionedRemoval.
+type VersionedRemoval struct {
+	Id  string `json:"id"`
+	Seq int    `json:"seq"`
+}
+
 // VoiceAudioChunkMessage defines model for VoiceAudioChunkMessage.
 type VoiceAudioChunkMessage struct {
 	Audio  string                     `json:"audio"`
@@ -31136,13 +34308,18 @@ type VoiceInputStateMessage struct {
 // VoiceInputStateMessageType defines model for VoiceInputStateMessage.Type.
 type VoiceInputStateMessageType string
 
+// WSClientType defines model for WSClientType.
+type WSClientType string
+
 // WSHelloMessage defines model for WSHelloMessage.
 type WSHelloMessage struct {
 	AppVersion   *string                      `json:"appVersion,omitempty"`
 	Auth         *WSHelloMessage_Auth         `json:"auth,omitempty"`
 	Capabilities *WSHelloMessage_Capabilities `json:"capabilities,omitempty"`
 	ClientId     string                       `json:"clientId"`
-	ClientType   WSHelloMessageClientType     `json:"clientType"`
+	ClientInfo   *HelloClientInfo             `json:"clientInfo,omitempty"`
+	ClientType   WSClientType                 `json:"clientType"`
+	HostLink     *bool                        `json:"hostLink,omitempty"`
 	Producer     *struct {
 		ServerId string `json:"serverId"`
 		SourceId string `json:"sourceId"`
@@ -31183,8 +34360,11 @@ type WSHelloMessage_Capabilities struct {
 	BrowserHost                     *BrowserAutomationHostCapability `json:"browser_host,omitempty"`
 	CompactProviderSnapshots        *bool                            `json:"compact_provider_snapshots,omitempty"`
 	CustomModeIcons                 *bool                            `json:"custom_mode_icons,omitempty"`
+	EvolvableHelloRejection         *bool                            `json:"evolvable_hello_rejection,omitempty"`
 	ExplicitEventSubscriptions      *bool                            `json:"explicit_event_subscriptions,omitempty"`
+	FrameCodecs                     *[]string                        `json:"frame_codecs,omitempty"`
 	HelloRejection                  *bool                            `json:"hello_rejection,omitempty"`
+	PluginTimelineItems             *bool                            `json:"plugin_timeline_items,omitempty"`
 	ProjectUpdates                  *bool                            `json:"project_updates,omitempty"`
 	ProviderSnapshotReferences      *bool                            `json:"provider_snapshot_references,omitempty"`
 	ProviderSubagents               *bool                            `json:"provider_subagents,omitempty"`
@@ -31193,29 +34373,23 @@ type WSHelloMessage_Capabilities struct {
 	SelectiveAgentTimeline          *bool                            `json:"selective_agent_timeline,omitempty"`
 	TerminalReflowableSnapshot      *bool                            `json:"terminal_reflowable_snapshot,omitempty"`
 	TimelineNotifications           *bool                            `json:"timeline_notifications,omitempty"`
+	TimelineProviderSwitches        *bool                            `json:"timeline_provider_switches,omitempty"`
 	TimelineReplacementInvalidation *bool                            `json:"timeline_replacement_invalidation,omitempty"`
+	TimelineRewindOperations        *bool                            `json:"timeline_rewind_operations,omitempty"`
 	Voice                           *bool                            `json:"voice,omitempty"`
 	AdditionalProperties            map[string]interface{}           `json:"-"`
 }
-
-// WSHelloMessageClientType defines model for WSHelloMessage.ClientType.
-type WSHelloMessageClientType string
 
 // WSHelloMessageType defines model for WSHelloMessage.Type.
 type WSHelloMessageType string
 
 // WSHelloRejectedMessage defines model for WSHelloRejectedMessage.
 type WSHelloRejectedMessage struct {
-	Accepts []WSHelloRejectedMessageAccepts `json:"accepts"`
-	Reason  WSHelloRejectedMessageReason    `json:"reason"`
-	Type    WSHelloRejectedMessageType      `json:"type"`
+	Accepts *[]string                  `json:"accepts,omitempty"`
+	Message *string                    `json:"message,omitempty"`
+	Reason  string                     `json:"reason"`
+	Type    WSHelloRejectedMessageType `json:"type"`
 }
-
-// WSHelloRejectedMessageAccepts defines model for WSHelloRejectedMessage.Accepts.
-type WSHelloRejectedMessageAccepts string
-
-// WSHelloRejectedMessageReason defines model for WSHelloRejectedMessage.Reason.
-type WSHelloRejectedMessageReason string
 
 // WSHelloRejectedMessageType defines model for WSHelloRejectedMessage.Type.
 type WSHelloRejectedMessageType string
@@ -31282,6 +34456,36 @@ type WaitForFinishResponseMessagePayloadStatus string
 
 // WaitForFinishResponseMessageType defines model for WaitForFinishResponseMessage.Type.
 type WaitForFinishResponseMessageType string
+
+// WorkspaceArchiveListRequest defines model for WorkspaceArchiveListRequest.
+type WorkspaceArchiveListRequest struct {
+	Before *struct {
+		ArchivedAt  string `json:"archivedAt"`
+		WorkspaceId string `json:"workspaceId"`
+	} `json:"before,omitempty"`
+	IncludeBackground *bool                           `json:"includeBackground,omitempty"`
+	Limit             int                             `json:"limit"`
+	Query             *string                         `json:"query,omitempty"`
+	RequestId         string                          `json:"requestId"`
+	Type              WorkspaceArchiveListRequestType `json:"type"`
+	WorkspaceId       *string                         `json:"workspaceId,omitempty"`
+}
+
+// WorkspaceArchiveListRequestType defines model for WorkspaceArchiveListRequest.Type.
+type WorkspaceArchiveListRequestType string
+
+// WorkspaceArchiveListResponse defines model for WorkspaceArchiveListResponse.
+type WorkspaceArchiveListResponse struct {
+	Payload struct {
+		HasMore    bool                       `json:"hasMore"`
+		RequestId  string                     `json:"requestId"`
+		Workspaces []ArchivedWorkspacePayload `json:"workspaces"`
+	} `json:"payload"`
+	Type WorkspaceArchiveListResponseType `json:"type"`
+}
+
+// WorkspaceArchiveListResponseType defines model for WorkspaceArchiveListResponse.Type.
+type WorkspaceArchiveListResponseType string
 
 // WorkspaceArchiveUndoRequest defines model for WorkspaceArchiveUndoRequest.
 type WorkspaceArchiveUndoRequest struct {
@@ -31497,6 +34701,8 @@ type WorkspaceDescriptorPayload struct {
 	ActivityAt  *string `json:"activityAt"`
 	ArchivingAt *string `json:"archivingAt,omitempty"`
 	Background  *bool   `json:"background,omitempty"`
+	BaseBranch  *string `json:"baseBranch,omitempty"`
+	Branch      *string `json:"branch,omitempty"`
 	CreatedAt   *string `json:"createdAt,omitempty"`
 	DiffStat    *struct {
 		Additions float32 `json:"additions"`
@@ -31517,6 +34723,7 @@ type WorkspaceDescriptorPayload struct {
 		RemoteUrl            *string  `json:"remoteUrl,omitempty"`
 	} `json:"gitRuntime,omitempty"`
 	GithubRuntime             *WorkspaceGitHubRuntimePayload          `json:"githubRuntime,omitempty"`
+	HeartbeatCount            *int                                    `json:"heartbeatCount,omitempty"`
 	Id                        string                                  `json:"id"`
 	Internal                  *bool                                   `json:"internal,omitempty"`
 	Labels                    *[]string                               `json:"labels,omitempty"`
@@ -31538,6 +34745,8 @@ type WorkspaceDescriptorPayload struct {
 	StatusEnteredAt           *string                                 `json:"statusEnteredAt,omitempty"`
 	SyncSeq                   *int                                    `json:"syncSeq,omitempty"`
 	Title                     *string                                 `json:"title,omitempty"`
+	UpdatedAt                 *string                                 `json:"updatedAt,omitempty"`
+	WaitingOn                 *int                                    `json:"waitingOn,omitempty"`
 	WorkspaceDirectory        *string                                 `json:"workspaceDirectory,omitempty"`
 	WorkspaceKind             WorkspaceDescriptorPayloadWorkspaceKind `json:"workspaceKind"`
 	WorktreeSlug              *string                                 `json:"worktreeSlug,omitempty"`
@@ -31712,11 +34921,9 @@ type WorkspaceInitialAgent struct {
 		ThinkingOptionId *string                                                                  `json:"thinkingOptionId,omitempty"`
 		Title            *string                                                                  `json:"title,omitempty"`
 		ToolPolicy       *struct {
-			Preapproved []struct {
-				Kind   WorkspaceInitialAgentConfigToolPolicyPreapprovedKind `json:"kind"`
-				Server string                                               `json:"server"`
-				Tool   string                                               `json:"tool"`
-			} `json:"preapproved"`
+			DenyMessage *string                                                    `json:"denyMessage,omitempty"`
+			Preapproved []WorkspaceInitialAgent_Config_ToolPolicy_Preapproved_Item `json:"preapproved"`
+			Unmatched   *WorkspaceInitialAgentConfigToolPolicyUnmatched            `json:"unmatched,omitempty"`
 		} `json:"toolPolicy,omitempty"`
 	} `json:"config"`
 	Env    *map[string]string `json:"env,omitempty"`
@@ -31770,8 +34977,32 @@ type WorkspaceInitialAgent_Config_McpServers_AdditionalProperties struct {
 	union json.RawMessage
 }
 
-// WorkspaceInitialAgentConfigToolPolicyPreapprovedKind defines model for WorkspaceInitialAgent.Config.ToolPolicy.Preapproved.Kind.
-type WorkspaceInitialAgentConfigToolPolicyPreapprovedKind string
+// WorkspaceInitialAgentConfigToolPolicyPreapproved0 defines model for .
+type WorkspaceInitialAgentConfigToolPolicyPreapproved0 struct {
+	Kind   WorkspaceInitialAgentConfigToolPolicyPreapproved0Kind `json:"kind"`
+	Server string                                                `json:"server"`
+	Tool   string                                                `json:"tool"`
+}
+
+// WorkspaceInitialAgentConfigToolPolicyPreapproved0Kind defines model for WorkspaceInitialAgent.Config.ToolPolicy.Preapproved.0.Kind.
+type WorkspaceInitialAgentConfigToolPolicyPreapproved0Kind string
+
+// WorkspaceInitialAgentConfigToolPolicyPreapproved1 defines model for .
+type WorkspaceInitialAgentConfigToolPolicyPreapproved1 struct {
+	Kind WorkspaceInitialAgentConfigToolPolicyPreapproved1Kind `json:"kind"`
+	Name string                                                `json:"name"`
+}
+
+// WorkspaceInitialAgentConfigToolPolicyPreapproved1Kind defines model for WorkspaceInitialAgent.Config.ToolPolicy.Preapproved.1.Kind.
+type WorkspaceInitialAgentConfigToolPolicyPreapproved1Kind string
+
+// WorkspaceInitialAgent_Config_ToolPolicy_Preapproved_Item defines model for WorkspaceInitialAgent.config.toolPolicy.preapproved.Item.
+type WorkspaceInitialAgent_Config_ToolPolicy_Preapproved_Item struct {
+	union json.RawMessage
+}
+
+// WorkspaceInitialAgentConfigToolPolicyUnmatched defines model for WorkspaceInitialAgent.Config.ToolPolicy.Unmatched.
+type WorkspaceInitialAgentConfigToolPolicyUnmatched string
 
 // WorkspaceLabelAssignmentSetRequest defines model for WorkspaceLabelAssignmentSetRequest.
 type WorkspaceLabelAssignmentSetRequest struct {
@@ -32170,6 +35401,7 @@ type WorkspaceScriptPayload struct {
 	PublicProxyUrl *string                     `json:"publicProxyUrl,omitempty"`
 	ScriptName     string                      `json:"scriptName"`
 	TerminalId     *string                     `json:"terminalId,omitempty"`
+	Tunnel         *WorkspaceScriptTunnel      `json:"tunnel,omitempty"`
 	Type           *WorkspaceScriptPayloadType `json:"type,omitempty"`
 }
 
@@ -32229,6 +35461,72 @@ type WorkspaceScriptStopResponseMessage struct {
 
 // WorkspaceScriptStopResponseMessageType defines model for WorkspaceScriptStopResponseMessage.Type.
 type WorkspaceScriptStopResponseMessageType string
+
+// WorkspaceScriptTunnel defines model for WorkspaceScriptTunnel.
+type WorkspaceScriptTunnel struct {
+	Detail     *string             `json:"detail"`
+	Error      *string             `json:"error"`
+	ExposureId string              `json:"exposureId"`
+	ProviderId string              `json:"providerId"`
+	Stability  *TunnelStability    `json:"stability"`
+	State      TunnelExposureState `json:"state"`
+	Url        *string             `json:"url"`
+}
+
+// WorkspaceScriptTunnelCloseRequest defines model for WorkspaceScriptTunnelCloseRequest.
+type WorkspaceScriptTunnelCloseRequest struct {
+	RequestId   string                                `json:"requestId"`
+	ScriptName  string                                `json:"scriptName"`
+	Type        WorkspaceScriptTunnelCloseRequestType `json:"type"`
+	WorkspaceId string                                `json:"workspaceId"`
+}
+
+// WorkspaceScriptTunnelCloseRequestType defines model for WorkspaceScriptTunnelCloseRequest.Type.
+type WorkspaceScriptTunnelCloseRequestType string
+
+// WorkspaceScriptTunnelCloseResponseMessage defines model for WorkspaceScriptTunnelCloseResponseMessage.
+type WorkspaceScriptTunnelCloseResponseMessage struct {
+	Payload struct {
+		Error       *string                   `json:"error"`
+		RequestId   string                    `json:"requestId"`
+		Script      *WorkspaceScriptPayload   `json:"script,omitempty"`
+		ScriptName  *string                   `json:"scriptName,omitempty"`
+		Scripts     *[]WorkspaceScriptPayload `json:"scripts,omitempty"`
+		WorkspaceId string                    `json:"workspaceId"`
+	} `json:"payload"`
+	Type WorkspaceScriptTunnelCloseResponseMessageType `json:"type"`
+}
+
+// WorkspaceScriptTunnelCloseResponseMessageType defines model for WorkspaceScriptTunnelCloseResponseMessage.Type.
+type WorkspaceScriptTunnelCloseResponseMessageType string
+
+// WorkspaceScriptTunnelOpenRequest defines model for WorkspaceScriptTunnelOpenRequest.
+type WorkspaceScriptTunnelOpenRequest struct {
+	ProviderId  string                               `json:"providerId"`
+	RequestId   string                               `json:"requestId"`
+	ScriptName  string                               `json:"scriptName"`
+	Type        WorkspaceScriptTunnelOpenRequestType `json:"type"`
+	WorkspaceId string                               `json:"workspaceId"`
+}
+
+// WorkspaceScriptTunnelOpenRequestType defines model for WorkspaceScriptTunnelOpenRequest.Type.
+type WorkspaceScriptTunnelOpenRequestType string
+
+// WorkspaceScriptTunnelOpenResponseMessage defines model for WorkspaceScriptTunnelOpenResponseMessage.
+type WorkspaceScriptTunnelOpenResponseMessage struct {
+	Payload struct {
+		Error       *string                   `json:"error"`
+		RequestId   string                    `json:"requestId"`
+		Script      *WorkspaceScriptPayload   `json:"script,omitempty"`
+		ScriptName  *string                   `json:"scriptName,omitempty"`
+		Scripts     *[]WorkspaceScriptPayload `json:"scripts,omitempty"`
+		WorkspaceId string                    `json:"workspaceId"`
+	} `json:"payload"`
+	Type WorkspaceScriptTunnelOpenResponseMessageType `json:"type"`
+}
+
+// WorkspaceScriptTunnelOpenResponseMessageType defines model for WorkspaceScriptTunnelOpenResponseMessage.Type.
+type WorkspaceScriptTunnelOpenResponseMessageType string
 
 // WorkspaceSetupProgressMessage defines model for WorkspaceSetupProgressMessage.
 type WorkspaceSetupProgressMessage struct {
@@ -32760,6 +36058,14 @@ func (a *AgentSnapshotPayload_Capabilities) UnmarshalJSON(b []byte) error {
 		return err
 	}
 
+	if raw, found := object["supportsActiveTurnSteering"]; found {
+		err = json.Unmarshal(raw, &a.SupportsActiveTurnSteering)
+		if err != nil {
+			return fmt.Errorf("error reading 'supportsActiveTurnSteering': %w", err)
+		}
+		delete(object, "supportsActiveTurnSteering")
+	}
+
 	if raw, found := object["supportsDynamicModes"]; found {
 		err = json.Unmarshal(raw, &a.SupportsDynamicModes)
 		if err != nil {
@@ -32858,6 +36164,13 @@ func (a *AgentSnapshotPayload_Capabilities) UnmarshalJSON(b []byte) error {
 func (a AgentSnapshotPayload_Capabilities) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
+
+	if a.SupportsActiveTurnSteering != nil {
+		object["supportsActiveTurnSteering"], err = json.Marshal(a.SupportsActiveTurnSteering)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'supportsActiveTurnSteering': %w", err)
+		}
+	}
 
 	object["supportsDynamicModes"], err = json.Marshal(a.SupportsDynamicModes)
 	if err != nil {
@@ -33385,6 +36698,22 @@ func (a *DaemonGetStatusResponse_Payload) UnmarshalJSON(b []byte) error {
 		delete(object, "nodePath")
 	}
 
+	if raw, found := object["passwordConfigured"]; found {
+		err = json.Unmarshal(raw, &a.PasswordConfigured)
+		if err != nil {
+			return fmt.Errorf("error reading 'passwordConfigured': %w", err)
+		}
+		delete(object, "passwordConfigured")
+	}
+
+	if raw, found := object["passwordManagedByEnv"]; found {
+		err = json.Unmarshal(raw, &a.PasswordManagedByEnv)
+		if err != nil {
+			return fmt.Errorf("error reading 'passwordManagedByEnv': %w", err)
+		}
+		delete(object, "passwordManagedByEnv")
+	}
+
 	if raw, found := object["pid"]; found {
 		err = json.Unmarshal(raw, &a.Pid)
 		if err != nil {
@@ -33499,6 +36828,20 @@ func (a DaemonGetStatusResponse_Payload) MarshalJSON() ([]byte, error) {
 	object["nodePath"], err = json.Marshal(a.NodePath)
 	if err != nil {
 		return nil, fmt.Errorf("error marshaling 'nodePath': %w", err)
+	}
+
+	if a.PasswordConfigured != nil {
+		object["passwordConfigured"], err = json.Marshal(a.PasswordConfigured)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'passwordConfigured': %w", err)
+		}
+	}
+
+	if a.PasswordManagedByEnv != nil {
+		object["passwordManagedByEnv"], err = json.Marshal(a.PasswordManagedByEnv)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'passwordManagedByEnv': %w", err)
+		}
 	}
 
 	object["pid"], err = json.Marshal(a.Pid)
@@ -34158,6 +37501,14 @@ func (a *MutableDaemonConfig) UnmarshalJSON(b []byte) error {
 		delete(object, "terminalProfiles")
 	}
 
+	if raw, found := object["tools"]; found {
+		err = json.Unmarshal(raw, &a.Tools)
+		if err != nil {
+			return fmt.Errorf("error reading 'tools': %w", err)
+		}
+		delete(object, "tools")
+	}
+
 	if raw, found := object["trustedProxies"]; found {
 		err = json.Unmarshal(raw, &a.TrustedProxies)
 		if err != nil {
@@ -34349,6 +37700,13 @@ func (a MutableDaemonConfig) MarshalJSON() ([]byte, error) {
 		object["terminalProfiles"], err = json.Marshal(a.TerminalProfiles)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'terminalProfiles': %w", err)
+		}
+	}
+
+	if a.Tools != nil {
+		object["tools"], err = json.Marshal(a.Tools)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'tools': %w", err)
 		}
 	}
 
@@ -34929,6 +38287,14 @@ func (a *MutableDaemonConfig_Providers_AdditionalProperties) UnmarshalJSON(b []b
 		delete(object, "paseoTools")
 	}
 
+	if raw, found := object["shownModels"]; found {
+		err = json.Unmarshal(raw, &a.ShownModels)
+		if err != nil {
+			return fmt.Errorf("error reading 'shownModels': %w", err)
+		}
+		delete(object, "shownModels")
+	}
+
 	if len(object) != 0 {
 		a.AdditionalProperties = make(map[string]interface{})
 		for fieldName, fieldBuf := range object {
@@ -34966,6 +38332,13 @@ func (a MutableDaemonConfig_Providers_AdditionalProperties) MarshalJSON() ([]byt
 		object["paseoTools"], err = json.Marshal(a.PaseoTools)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'paseoTools': %w", err)
+		}
+	}
+
+	if a.ShownModels != nil {
+		object["shownModels"], err = json.Marshal(a.ShownModels)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'shownModels': %w", err)
 		}
 	}
 
@@ -35220,6 +38593,14 @@ func (a *MutableDaemonConfigPatch) UnmarshalJSON(b []byte) error {
 		delete(object, "terminalProfiles")
 	}
 
+	if raw, found := object["tools"]; found {
+		err = json.Unmarshal(raw, &a.Tools)
+		if err != nil {
+			return fmt.Errorf("error reading 'tools': %w", err)
+		}
+		delete(object, "tools")
+	}
+
 	if raw, found := object["usage"]; found {
 		err = json.Unmarshal(raw, &a.Usage)
 		if err != nil {
@@ -35363,6 +38744,13 @@ func (a MutableDaemonConfigPatch) MarshalJSON() ([]byte, error) {
 		object["terminalProfiles"], err = json.Marshal(a.TerminalProfiles)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'terminalProfiles': %w", err)
+		}
+	}
+
+	if a.Tools != nil {
+		object["tools"], err = json.Marshal(a.Tools)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'tools': %w", err)
 		}
 	}
 
@@ -35855,6 +39243,14 @@ func (a *MutableDaemonConfigPatch_Providers_AdditionalProperties) UnmarshalJSON(
 		delete(object, "paseoTools")
 	}
 
+	if raw, found := object["shownModels"]; found {
+		err = json.Unmarshal(raw, &a.ShownModels)
+		if err != nil {
+			return fmt.Errorf("error reading 'shownModels': %w", err)
+		}
+		delete(object, "shownModels")
+	}
+
 	if len(object) != 0 {
 		a.AdditionalProperties = make(map[string]interface{})
 		for fieldName, fieldBuf := range object {
@@ -35892,6 +39288,13 @@ func (a MutableDaemonConfigPatch_Providers_AdditionalProperties) MarshalJSON() (
 		object["paseoTools"], err = json.Marshal(a.PaseoTools)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'paseoTools': %w", err)
+		}
+	}
+
+	if a.ShownModels != nil {
+		object["shownModels"], err = json.Marshal(a.ShownModels)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'shownModels': %w", err)
 		}
 	}
 
@@ -35975,6 +39378,283 @@ func (a MutableDaemonConfigPatch_Relay) MarshalJSON() ([]byte, error) {
 		object["requireProtectedSecurity"], err = json.Marshal(a.RequireProtectedSecurity)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'requireProtectedSecurity': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for MutableDaemonToolGroups. Returns the specified
+// element and whether it was found
+func (a MutableDaemonToolGroups) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for MutableDaemonToolGroups
+func (a *MutableDaemonToolGroups) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for MutableDaemonToolGroups to handle AdditionalProperties
+func (a *MutableDaemonToolGroups) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["browser"]; found {
+		err = json.Unmarshal(raw, &a.Browser)
+		if err != nil {
+			return fmt.Errorf("error reading 'browser': %w", err)
+		}
+		delete(object, "browser")
+	}
+
+	if raw, found := object["changeRequests"]; found {
+		err = json.Unmarshal(raw, &a.ChangeRequests)
+		if err != nil {
+			return fmt.Errorf("error reading 'changeRequests': %w", err)
+		}
+		delete(object, "changeRequests")
+	}
+
+	if raw, found := object["orchestration"]; found {
+		err = json.Unmarshal(raw, &a.Orchestration)
+		if err != nil {
+			return fmt.Errorf("error reading 'orchestration': %w", err)
+		}
+		delete(object, "orchestration")
+	}
+
+	if raw, found := object["schedules"]; found {
+		err = json.Unmarshal(raw, &a.Schedules)
+		if err != nil {
+			return fmt.Errorf("error reading 'schedules': %w", err)
+		}
+		delete(object, "schedules")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for MutableDaemonToolGroups to handle AdditionalProperties
+func (a MutableDaemonToolGroups) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.Browser != nil {
+		object["browser"], err = json.Marshal(a.Browser)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'browser': %w", err)
+		}
+	}
+
+	if a.ChangeRequests != nil {
+		object["changeRequests"], err = json.Marshal(a.ChangeRequests)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'changeRequests': %w", err)
+		}
+	}
+
+	if a.Orchestration != nil {
+		object["orchestration"], err = json.Marshal(a.Orchestration)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'orchestration': %w", err)
+		}
+	}
+
+	if a.Schedules != nil {
+		object["schedules"], err = json.Marshal(a.Schedules)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'schedules': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for MutableDaemonToolsConfig. Returns the specified
+// element and whether it was found
+func (a MutableDaemonToolsConfig) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for MutableDaemonToolsConfig
+func (a *MutableDaemonToolsConfig) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for MutableDaemonToolsConfig to handle AdditionalProperties
+func (a *MutableDaemonToolsConfig) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["enabled"]; found {
+		err = json.Unmarshal(raw, &a.Enabled)
+		if err != nil {
+			return fmt.Errorf("error reading 'enabled': %w", err)
+		}
+		delete(object, "enabled")
+	}
+
+	if raw, found := object["groups"]; found {
+		err = json.Unmarshal(raw, &a.Groups)
+		if err != nil {
+			return fmt.Errorf("error reading 'groups': %w", err)
+		}
+		delete(object, "groups")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for MutableDaemonToolsConfig to handle AdditionalProperties
+func (a MutableDaemonToolsConfig) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	object["enabled"], err = json.Marshal(a.Enabled)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'enabled': %w", err)
+	}
+
+	if a.Groups != nil {
+		object["groups"], err = json.Marshal(a.Groups)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'groups': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for MutableDaemonToolsConfigPatch. Returns the specified
+// element and whether it was found
+func (a MutableDaemonToolsConfigPatch) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for MutableDaemonToolsConfigPatch
+func (a *MutableDaemonToolsConfigPatch) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for MutableDaemonToolsConfigPatch to handle AdditionalProperties
+func (a *MutableDaemonToolsConfigPatch) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["enabled"]; found {
+		err = json.Unmarshal(raw, &a.Enabled)
+		if err != nil {
+			return fmt.Errorf("error reading 'enabled': %w", err)
+		}
+		delete(object, "enabled")
+	}
+
+	if raw, found := object["groups"]; found {
+		err = json.Unmarshal(raw, &a.Groups)
+		if err != nil {
+			return fmt.Errorf("error reading 'groups': %w", err)
+		}
+		delete(object, "groups")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for MutableDaemonToolsConfigPatch to handle AdditionalProperties
+func (a MutableDaemonToolsConfigPatch) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.Enabled != nil {
+		object["enabled"], err = json.Marshal(a.Enabled)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'enabled': %w", err)
+		}
+	}
+
+	if a.Groups != nil {
+		object["groups"], err = json.Marshal(a.Groups)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'groups': %w", err)
 		}
 	}
 
@@ -36539,12 +40219,36 @@ func (a *ServerInfoStatusPayload) UnmarshalJSON(b []byte) error {
 		delete(object, "hostname")
 	}
 
+	if raw, found := object["localCredentialAuth"]; found {
+		err = json.Unmarshal(raw, &a.LocalCredentialAuth)
+		if err != nil {
+			return fmt.Errorf("error reading 'localCredentialAuth': %w", err)
+		}
+		delete(object, "localCredentialAuth")
+	}
+
 	if raw, found := object["machineKind"]; found {
 		err = json.Unmarshal(raw, &a.MachineKind)
 		if err != nil {
 			return fmt.Errorf("error reading 'machineKind': %w", err)
 		}
 		delete(object, "machineKind")
+	}
+
+	if raw, found := object["passwordConfigured"]; found {
+		err = json.Unmarshal(raw, &a.PasswordConfigured)
+		if err != nil {
+			return fmt.Errorf("error reading 'passwordConfigured': %w", err)
+		}
+		delete(object, "passwordConfigured")
+	}
+
+	if raw, found := object["passwordManagedByEnv"]; found {
+		err = json.Unmarshal(raw, &a.PasswordManagedByEnv)
+		if err != nil {
+			return fmt.Errorf("error reading 'passwordManagedByEnv': %w", err)
+		}
+		delete(object, "passwordManagedByEnv")
 	}
 
 	if raw, found := object["permissions"]; found {
@@ -36638,10 +40342,31 @@ func (a ServerInfoStatusPayload) MarshalJSON() ([]byte, error) {
 		return nil, fmt.Errorf("error marshaling 'hostname': %w", err)
 	}
 
+	if a.LocalCredentialAuth != nil {
+		object["localCredentialAuth"], err = json.Marshal(a.LocalCredentialAuth)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'localCredentialAuth': %w", err)
+		}
+	}
+
 	if a.MachineKind != nil {
 		object["machineKind"], err = json.Marshal(a.MachineKind)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'machineKind': %w", err)
+		}
+	}
+
+	if a.PasswordConfigured != nil {
+		object["passwordConfigured"], err = json.Marshal(a.PasswordConfigured)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'passwordConfigured': %w", err)
+		}
+	}
+
+	if a.PasswordManagedByEnv != nil {
+		object["passwordManagedByEnv"], err = json.Marshal(a.PasswordManagedByEnv)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'passwordManagedByEnv': %w", err)
 		}
 	}
 
@@ -39877,6 +43602,14 @@ func (a *WSHelloMessage_Capabilities) UnmarshalJSON(b []byte) error {
 		delete(object, "custom_mode_icons")
 	}
 
+	if raw, found := object["evolvable_hello_rejection"]; found {
+		err = json.Unmarshal(raw, &a.EvolvableHelloRejection)
+		if err != nil {
+			return fmt.Errorf("error reading 'evolvable_hello_rejection': %w", err)
+		}
+		delete(object, "evolvable_hello_rejection")
+	}
+
 	if raw, found := object["explicit_event_subscriptions"]; found {
 		err = json.Unmarshal(raw, &a.ExplicitEventSubscriptions)
 		if err != nil {
@@ -39885,12 +43618,28 @@ func (a *WSHelloMessage_Capabilities) UnmarshalJSON(b []byte) error {
 		delete(object, "explicit_event_subscriptions")
 	}
 
+	if raw, found := object["frame_codecs"]; found {
+		err = json.Unmarshal(raw, &a.FrameCodecs)
+		if err != nil {
+			return fmt.Errorf("error reading 'frame_codecs': %w", err)
+		}
+		delete(object, "frame_codecs")
+	}
+
 	if raw, found := object["hello_rejection"]; found {
 		err = json.Unmarshal(raw, &a.HelloRejection)
 		if err != nil {
 			return fmt.Errorf("error reading 'hello_rejection': %w", err)
 		}
 		delete(object, "hello_rejection")
+	}
+
+	if raw, found := object["plugin_timeline_items"]; found {
+		err = json.Unmarshal(raw, &a.PluginTimelineItems)
+		if err != nil {
+			return fmt.Errorf("error reading 'plugin_timeline_items': %w", err)
+		}
+		delete(object, "plugin_timeline_items")
 	}
 
 	if raw, found := object["project_updates"]; found {
@@ -39957,12 +43706,28 @@ func (a *WSHelloMessage_Capabilities) UnmarshalJSON(b []byte) error {
 		delete(object, "timeline_notifications")
 	}
 
+	if raw, found := object["timeline_provider_switches"]; found {
+		err = json.Unmarshal(raw, &a.TimelineProviderSwitches)
+		if err != nil {
+			return fmt.Errorf("error reading 'timeline_provider_switches': %w", err)
+		}
+		delete(object, "timeline_provider_switches")
+	}
+
 	if raw, found := object["timeline_replacement_invalidation"]; found {
 		err = json.Unmarshal(raw, &a.TimelineReplacementInvalidation)
 		if err != nil {
 			return fmt.Errorf("error reading 'timeline_replacement_invalidation': %w", err)
 		}
 		delete(object, "timeline_replacement_invalidation")
+	}
+
+	if raw, found := object["timeline_rewind_operations"]; found {
+		err = json.Unmarshal(raw, &a.TimelineRewindOperations)
+		if err != nil {
+			return fmt.Errorf("error reading 'timeline_rewind_operations': %w", err)
+		}
+		delete(object, "timeline_rewind_operations")
 	}
 
 	if raw, found := object["voice"]; found {
@@ -40027,6 +43792,13 @@ func (a WSHelloMessage_Capabilities) MarshalJSON() ([]byte, error) {
 		}
 	}
 
+	if a.EvolvableHelloRejection != nil {
+		object["evolvable_hello_rejection"], err = json.Marshal(a.EvolvableHelloRejection)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'evolvable_hello_rejection': %w", err)
+		}
+	}
+
 	if a.ExplicitEventSubscriptions != nil {
 		object["explicit_event_subscriptions"], err = json.Marshal(a.ExplicitEventSubscriptions)
 		if err != nil {
@@ -40034,10 +43806,24 @@ func (a WSHelloMessage_Capabilities) MarshalJSON() ([]byte, error) {
 		}
 	}
 
+	if a.FrameCodecs != nil {
+		object["frame_codecs"], err = json.Marshal(a.FrameCodecs)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'frame_codecs': %w", err)
+		}
+	}
+
 	if a.HelloRejection != nil {
 		object["hello_rejection"], err = json.Marshal(a.HelloRejection)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'hello_rejection': %w", err)
+		}
+	}
+
+	if a.PluginTimelineItems != nil {
+		object["plugin_timeline_items"], err = json.Marshal(a.PluginTimelineItems)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'plugin_timeline_items': %w", err)
 		}
 	}
 
@@ -40097,10 +43883,24 @@ func (a WSHelloMessage_Capabilities) MarshalJSON() ([]byte, error) {
 		}
 	}
 
+	if a.TimelineProviderSwitches != nil {
+		object["timeline_provider_switches"], err = json.Marshal(a.TimelineProviderSwitches)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'timeline_provider_switches': %w", err)
+		}
+	}
+
 	if a.TimelineReplacementInvalidation != nil {
 		object["timeline_replacement_invalidation"], err = json.Marshal(a.TimelineReplacementInvalidation)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'timeline_replacement_invalidation': %w", err)
+		}
+	}
+
+	if a.TimelineRewindOperations != nil {
+		object["timeline_rewind_operations"], err = json.Marshal(a.TimelineRewindOperations)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'timeline_rewind_operations': %w", err)
 		}
 	}
 
@@ -40484,6 +44284,68 @@ func (t AgentCreateRequest_Config_McpServers_AdditionalProperties) MarshalJSON()
 }
 
 func (t *AgentCreateRequest_Config_McpServers_AdditionalProperties) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsAgentCreateRequestConfigToolPolicyPreapproved0 returns the union data inside the AgentCreateRequest_Config_ToolPolicy_Preapproved_Item as a AgentCreateRequestConfigToolPolicyPreapproved0
+func (t AgentCreateRequest_Config_ToolPolicy_Preapproved_Item) AsAgentCreateRequestConfigToolPolicyPreapproved0() (AgentCreateRequestConfigToolPolicyPreapproved0, error) {
+	var body AgentCreateRequestConfigToolPolicyPreapproved0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAgentCreateRequestConfigToolPolicyPreapproved0 overwrites any union data inside the AgentCreateRequest_Config_ToolPolicy_Preapproved_Item as the provided AgentCreateRequestConfigToolPolicyPreapproved0
+func (t *AgentCreateRequest_Config_ToolPolicy_Preapproved_Item) FromAgentCreateRequestConfigToolPolicyPreapproved0(v AgentCreateRequestConfigToolPolicyPreapproved0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAgentCreateRequestConfigToolPolicyPreapproved0 performs a merge with any union data inside the AgentCreateRequest_Config_ToolPolicy_Preapproved_Item, using the provided AgentCreateRequestConfigToolPolicyPreapproved0
+func (t *AgentCreateRequest_Config_ToolPolicy_Preapproved_Item) MergeAgentCreateRequestConfigToolPolicyPreapproved0(v AgentCreateRequestConfigToolPolicyPreapproved0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAgentCreateRequestConfigToolPolicyPreapproved1 returns the union data inside the AgentCreateRequest_Config_ToolPolicy_Preapproved_Item as a AgentCreateRequestConfigToolPolicyPreapproved1
+func (t AgentCreateRequest_Config_ToolPolicy_Preapproved_Item) AsAgentCreateRequestConfigToolPolicyPreapproved1() (AgentCreateRequestConfigToolPolicyPreapproved1, error) {
+	var body AgentCreateRequestConfigToolPolicyPreapproved1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAgentCreateRequestConfigToolPolicyPreapproved1 overwrites any union data inside the AgentCreateRequest_Config_ToolPolicy_Preapproved_Item as the provided AgentCreateRequestConfigToolPolicyPreapproved1
+func (t *AgentCreateRequest_Config_ToolPolicy_Preapproved_Item) FromAgentCreateRequestConfigToolPolicyPreapproved1(v AgentCreateRequestConfigToolPolicyPreapproved1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAgentCreateRequestConfigToolPolicyPreapproved1 performs a merge with any union data inside the AgentCreateRequest_Config_ToolPolicy_Preapproved_Item, using the provided AgentCreateRequestConfigToolPolicyPreapproved1
+func (t *AgentCreateRequest_Config_ToolPolicy_Preapproved_Item) MergeAgentCreateRequestConfigToolPolicyPreapproved1(v AgentCreateRequestConfigToolPolicyPreapproved1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AgentCreateRequest_Config_ToolPolicy_Preapproved_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AgentCreateRequest_Config_ToolPolicy_Preapproved_Item) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -42008,6 +45870,32 @@ func (t *AgentTimelineItemPayload) FromAgentTimelineItemPayload8(v AgentTimeline
 
 // MergeAgentTimelineItemPayload8 performs a merge with any union data inside the AgentTimelineItemPayload, using the provided AgentTimelineItemPayload8
 func (t *AgentTimelineItemPayload) MergeAgentTimelineItemPayload8(v AgentTimelineItemPayload8) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAgentTimelineItemPayload9 returns the union data inside the AgentTimelineItemPayload as a AgentTimelineItemPayload9
+func (t AgentTimelineItemPayload) AsAgentTimelineItemPayload9() (AgentTimelineItemPayload9, error) {
+	var body AgentTimelineItemPayload9
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAgentTimelineItemPayload9 overwrites any union data inside the AgentTimelineItemPayload as the provided AgentTimelineItemPayload9
+func (t *AgentTimelineItemPayload) FromAgentTimelineItemPayload9(v AgentTimelineItemPayload9) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAgentTimelineItemPayload9 performs a merge with any union data inside the AgentTimelineItemPayload, using the provided AgentTimelineItemPayload9
+func (t *AgentTimelineItemPayload) MergeAgentTimelineItemPayload9(v AgentTimelineItemPayload9) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -46170,6 +50058,94 @@ func (t *CheckoutStatusResponse_Payload) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsCheckoutStatusUpdatePayload0 returns the union data inside the CheckoutStatusUpdate_Payload as a CheckoutStatusUpdatePayload0
+func (t CheckoutStatusUpdate_Payload) AsCheckoutStatusUpdatePayload0() (CheckoutStatusUpdatePayload0, error) {
+	var body CheckoutStatusUpdatePayload0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCheckoutStatusUpdatePayload0 overwrites any union data inside the CheckoutStatusUpdate_Payload as the provided CheckoutStatusUpdatePayload0
+func (t *CheckoutStatusUpdate_Payload) FromCheckoutStatusUpdatePayload0(v CheckoutStatusUpdatePayload0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCheckoutStatusUpdatePayload0 performs a merge with any union data inside the CheckoutStatusUpdate_Payload, using the provided CheckoutStatusUpdatePayload0
+func (t *CheckoutStatusUpdate_Payload) MergeCheckoutStatusUpdatePayload0(v CheckoutStatusUpdatePayload0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCheckoutStatusUpdatePayload1 returns the union data inside the CheckoutStatusUpdate_Payload as a CheckoutStatusUpdatePayload1
+func (t CheckoutStatusUpdate_Payload) AsCheckoutStatusUpdatePayload1() (CheckoutStatusUpdatePayload1, error) {
+	var body CheckoutStatusUpdatePayload1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCheckoutStatusUpdatePayload1 overwrites any union data inside the CheckoutStatusUpdate_Payload as the provided CheckoutStatusUpdatePayload1
+func (t *CheckoutStatusUpdate_Payload) FromCheckoutStatusUpdatePayload1(v CheckoutStatusUpdatePayload1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCheckoutStatusUpdatePayload1 performs a merge with any union data inside the CheckoutStatusUpdate_Payload, using the provided CheckoutStatusUpdatePayload1
+func (t *CheckoutStatusUpdate_Payload) MergeCheckoutStatusUpdatePayload1(v CheckoutStatusUpdatePayload1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCheckoutStatusUpdatePayload2 returns the union data inside the CheckoutStatusUpdate_Payload as a CheckoutStatusUpdatePayload2
+func (t CheckoutStatusUpdate_Payload) AsCheckoutStatusUpdatePayload2() (CheckoutStatusUpdatePayload2, error) {
+	var body CheckoutStatusUpdatePayload2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCheckoutStatusUpdatePayload2 overwrites any union data inside the CheckoutStatusUpdate_Payload as the provided CheckoutStatusUpdatePayload2
+func (t *CheckoutStatusUpdate_Payload) FromCheckoutStatusUpdatePayload2(v CheckoutStatusUpdatePayload2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCheckoutStatusUpdatePayload2 performs a merge with any union data inside the CheckoutStatusUpdate_Payload, using the provided CheckoutStatusUpdatePayload2
+func (t *CheckoutStatusUpdate_Payload) MergeCheckoutStatusUpdatePayload2(v CheckoutStatusUpdatePayload2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CheckoutStatusUpdate_Payload) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *CheckoutStatusUpdate_Payload) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsClearAgentAttentionMessageAgentId0 returns the union data inside the ClearAgentAttentionMessage_AgentId as a ClearAgentAttentionMessageAgentId0
 func (t ClearAgentAttentionMessage_AgentId) AsClearAgentAttentionMessageAgentId0() (ClearAgentAttentionMessageAgentId0, error) {
 	var body ClearAgentAttentionMessageAgentId0
@@ -46378,6 +50354,68 @@ func (t CreateAgentRequestMessage_Config_McpServers_AdditionalProperties) Marsha
 }
 
 func (t *CreateAgentRequestMessage_Config_McpServers_AdditionalProperties) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsCreateAgentRequestMessageConfigToolPolicyPreapproved0 returns the union data inside the CreateAgentRequestMessage_Config_ToolPolicy_Preapproved_Item as a CreateAgentRequestMessageConfigToolPolicyPreapproved0
+func (t CreateAgentRequestMessage_Config_ToolPolicy_Preapproved_Item) AsCreateAgentRequestMessageConfigToolPolicyPreapproved0() (CreateAgentRequestMessageConfigToolPolicyPreapproved0, error) {
+	var body CreateAgentRequestMessageConfigToolPolicyPreapproved0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateAgentRequestMessageConfigToolPolicyPreapproved0 overwrites any union data inside the CreateAgentRequestMessage_Config_ToolPolicy_Preapproved_Item as the provided CreateAgentRequestMessageConfigToolPolicyPreapproved0
+func (t *CreateAgentRequestMessage_Config_ToolPolicy_Preapproved_Item) FromCreateAgentRequestMessageConfigToolPolicyPreapproved0(v CreateAgentRequestMessageConfigToolPolicyPreapproved0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateAgentRequestMessageConfigToolPolicyPreapproved0 performs a merge with any union data inside the CreateAgentRequestMessage_Config_ToolPolicy_Preapproved_Item, using the provided CreateAgentRequestMessageConfigToolPolicyPreapproved0
+func (t *CreateAgentRequestMessage_Config_ToolPolicy_Preapproved_Item) MergeCreateAgentRequestMessageConfigToolPolicyPreapproved0(v CreateAgentRequestMessageConfigToolPolicyPreapproved0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateAgentRequestMessageConfigToolPolicyPreapproved1 returns the union data inside the CreateAgentRequestMessage_Config_ToolPolicy_Preapproved_Item as a CreateAgentRequestMessageConfigToolPolicyPreapproved1
+func (t CreateAgentRequestMessage_Config_ToolPolicy_Preapproved_Item) AsCreateAgentRequestMessageConfigToolPolicyPreapproved1() (CreateAgentRequestMessageConfigToolPolicyPreapproved1, error) {
+	var body CreateAgentRequestMessageConfigToolPolicyPreapproved1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateAgentRequestMessageConfigToolPolicyPreapproved1 overwrites any union data inside the CreateAgentRequestMessage_Config_ToolPolicy_Preapproved_Item as the provided CreateAgentRequestMessageConfigToolPolicyPreapproved1
+func (t *CreateAgentRequestMessage_Config_ToolPolicy_Preapproved_Item) FromCreateAgentRequestMessageConfigToolPolicyPreapproved1(v CreateAgentRequestMessageConfigToolPolicyPreapproved1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateAgentRequestMessageConfigToolPolicyPreapproved1 performs a merge with any union data inside the CreateAgentRequestMessage_Config_ToolPolicy_Preapproved_Item, using the provided CreateAgentRequestMessageConfigToolPolicyPreapproved1
+func (t *CreateAgentRequestMessage_Config_ToolPolicy_Preapproved_Item) MergeCreateAgentRequestMessageConfigToolPolicyPreapproved1(v CreateAgentRequestMessageConfigToolPolicyPreapproved1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CreateAgentRequestMessage_Config_ToolPolicy_Preapproved_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *CreateAgentRequestMessage_Config_ToolPolicy_Preapproved_Item) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -46844,6 +50882,68 @@ func (t HubExecutionAgentCreateRequest_McpServers_AdditionalProperties) MarshalJ
 }
 
 func (t *HubExecutionAgentCreateRequest_McpServers_AdditionalProperties) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsHubExecutionAgentCreateRequestToolPolicyPreapproved0 returns the union data inside the HubExecutionAgentCreateRequest_ToolPolicy_Preapproved_Item as a HubExecutionAgentCreateRequestToolPolicyPreapproved0
+func (t HubExecutionAgentCreateRequest_ToolPolicy_Preapproved_Item) AsHubExecutionAgentCreateRequestToolPolicyPreapproved0() (HubExecutionAgentCreateRequestToolPolicyPreapproved0, error) {
+	var body HubExecutionAgentCreateRequestToolPolicyPreapproved0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromHubExecutionAgentCreateRequestToolPolicyPreapproved0 overwrites any union data inside the HubExecutionAgentCreateRequest_ToolPolicy_Preapproved_Item as the provided HubExecutionAgentCreateRequestToolPolicyPreapproved0
+func (t *HubExecutionAgentCreateRequest_ToolPolicy_Preapproved_Item) FromHubExecutionAgentCreateRequestToolPolicyPreapproved0(v HubExecutionAgentCreateRequestToolPolicyPreapproved0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeHubExecutionAgentCreateRequestToolPolicyPreapproved0 performs a merge with any union data inside the HubExecutionAgentCreateRequest_ToolPolicy_Preapproved_Item, using the provided HubExecutionAgentCreateRequestToolPolicyPreapproved0
+func (t *HubExecutionAgentCreateRequest_ToolPolicy_Preapproved_Item) MergeHubExecutionAgentCreateRequestToolPolicyPreapproved0(v HubExecutionAgentCreateRequestToolPolicyPreapproved0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsHubExecutionAgentCreateRequestToolPolicyPreapproved1 returns the union data inside the HubExecutionAgentCreateRequest_ToolPolicy_Preapproved_Item as a HubExecutionAgentCreateRequestToolPolicyPreapproved1
+func (t HubExecutionAgentCreateRequest_ToolPolicy_Preapproved_Item) AsHubExecutionAgentCreateRequestToolPolicyPreapproved1() (HubExecutionAgentCreateRequestToolPolicyPreapproved1, error) {
+	var body HubExecutionAgentCreateRequestToolPolicyPreapproved1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromHubExecutionAgentCreateRequestToolPolicyPreapproved1 overwrites any union data inside the HubExecutionAgentCreateRequest_ToolPolicy_Preapproved_Item as the provided HubExecutionAgentCreateRequestToolPolicyPreapproved1
+func (t *HubExecutionAgentCreateRequest_ToolPolicy_Preapproved_Item) FromHubExecutionAgentCreateRequestToolPolicyPreapproved1(v HubExecutionAgentCreateRequestToolPolicyPreapproved1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeHubExecutionAgentCreateRequestToolPolicyPreapproved1 performs a merge with any union data inside the HubExecutionAgentCreateRequest_ToolPolicy_Preapproved_Item, using the provided HubExecutionAgentCreateRequestToolPolicyPreapproved1
+func (t *HubExecutionAgentCreateRequest_ToolPolicy_Preapproved_Item) MergeHubExecutionAgentCreateRequestToolPolicyPreapproved1(v HubExecutionAgentCreateRequestToolPolicyPreapproved1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t HubExecutionAgentCreateRequest_ToolPolicy_Preapproved_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *HubExecutionAgentCreateRequest_ToolPolicy_Preapproved_Item) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -47542,22 +51642,32 @@ func (t *PluginNotificationOpenTarget) MergePluginNotificationOpenTarget1(v Plug
 	return err
 }
 
-// AsPluginNotificationOpenTarget2 returns the union data inside the PluginNotificationOpenTarget as a PluginNotificationOpenTarget2
-func (t PluginNotificationOpenTarget) AsPluginNotificationOpenTarget2() (PluginNotificationOpenTarget2, error) {
-	var body PluginNotificationOpenTarget2
+func (t PluginNotificationOpenTarget) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PluginNotificationOpenTarget) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPluginNotificationOpenTarget00 returns the union data inside the PluginNotificationOpenTarget0 as a PluginNotificationOpenTarget00
+func (t PluginNotificationOpenTarget0) AsPluginNotificationOpenTarget00() (PluginNotificationOpenTarget00, error) {
+	var body PluginNotificationOpenTarget00
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromPluginNotificationOpenTarget2 overwrites any union data inside the PluginNotificationOpenTarget as the provided PluginNotificationOpenTarget2
-func (t *PluginNotificationOpenTarget) FromPluginNotificationOpenTarget2(v PluginNotificationOpenTarget2) error {
+// FromPluginNotificationOpenTarget00 overwrites any union data inside the PluginNotificationOpenTarget0 as the provided PluginNotificationOpenTarget00
+func (t *PluginNotificationOpenTarget0) FromPluginNotificationOpenTarget00(v PluginNotificationOpenTarget00) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergePluginNotificationOpenTarget2 performs a merge with any union data inside the PluginNotificationOpenTarget, using the provided PluginNotificationOpenTarget2
-func (t *PluginNotificationOpenTarget) MergePluginNotificationOpenTarget2(v PluginNotificationOpenTarget2) error {
+// MergePluginNotificationOpenTarget00 performs a merge with any union data inside the PluginNotificationOpenTarget0, using the provided PluginNotificationOpenTarget00
+func (t *PluginNotificationOpenTarget0) MergePluginNotificationOpenTarget00(v PluginNotificationOpenTarget00) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -47568,12 +51678,64 @@ func (t *PluginNotificationOpenTarget) MergePluginNotificationOpenTarget2(v Plug
 	return err
 }
 
-func (t PluginNotificationOpenTarget) MarshalJSON() ([]byte, error) {
+// AsPluginNotificationOpenTarget01 returns the union data inside the PluginNotificationOpenTarget0 as a PluginNotificationOpenTarget01
+func (t PluginNotificationOpenTarget0) AsPluginNotificationOpenTarget01() (PluginNotificationOpenTarget01, error) {
+	var body PluginNotificationOpenTarget01
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPluginNotificationOpenTarget01 overwrites any union data inside the PluginNotificationOpenTarget0 as the provided PluginNotificationOpenTarget01
+func (t *PluginNotificationOpenTarget0) FromPluginNotificationOpenTarget01(v PluginNotificationOpenTarget01) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePluginNotificationOpenTarget01 performs a merge with any union data inside the PluginNotificationOpenTarget0, using the provided PluginNotificationOpenTarget01
+func (t *PluginNotificationOpenTarget0) MergePluginNotificationOpenTarget01(v PluginNotificationOpenTarget01) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPluginNotificationOpenTarget02 returns the union data inside the PluginNotificationOpenTarget0 as a PluginNotificationOpenTarget02
+func (t PluginNotificationOpenTarget0) AsPluginNotificationOpenTarget02() (PluginNotificationOpenTarget02, error) {
+	var body PluginNotificationOpenTarget02
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPluginNotificationOpenTarget02 overwrites any union data inside the PluginNotificationOpenTarget0 as the provided PluginNotificationOpenTarget02
+func (t *PluginNotificationOpenTarget0) FromPluginNotificationOpenTarget02(v PluginNotificationOpenTarget02) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePluginNotificationOpenTarget02 performs a merge with any union data inside the PluginNotificationOpenTarget0, using the provided PluginNotificationOpenTarget02
+func (t *PluginNotificationOpenTarget0) MergePluginNotificationOpenTarget02(v PluginNotificationOpenTarget02) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PluginNotificationOpenTarget0) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *PluginNotificationOpenTarget) UnmarshalJSON(b []byte) error {
+func (t *PluginNotificationOpenTarget0) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -48680,6 +52842,120 @@ func (t *PullRequestTimelineResponse_Payload_Error) UnmarshalJSON(b []byte) erro
 	return err
 }
 
+// AsQueuedMessageSender0 returns the union data inside the QueuedMessageSender as a QueuedMessageSender0
+func (t QueuedMessageSender) AsQueuedMessageSender0() (QueuedMessageSender0, error) {
+	var body QueuedMessageSender0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromQueuedMessageSender0 overwrites any union data inside the QueuedMessageSender as the provided QueuedMessageSender0
+func (t *QueuedMessageSender) FromQueuedMessageSender0(v QueuedMessageSender0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeQueuedMessageSender0 performs a merge with any union data inside the QueuedMessageSender, using the provided QueuedMessageSender0
+func (t *QueuedMessageSender) MergeQueuedMessageSender0(v QueuedMessageSender0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsQueuedMessageSender1 returns the union data inside the QueuedMessageSender as a QueuedMessageSender1
+func (t QueuedMessageSender) AsQueuedMessageSender1() (QueuedMessageSender1, error) {
+	var body QueuedMessageSender1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromQueuedMessageSender1 overwrites any union data inside the QueuedMessageSender as the provided QueuedMessageSender1
+func (t *QueuedMessageSender) FromQueuedMessageSender1(v QueuedMessageSender1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeQueuedMessageSender1 performs a merge with any union data inside the QueuedMessageSender, using the provided QueuedMessageSender1
+func (t *QueuedMessageSender) MergeQueuedMessageSender1(v QueuedMessageSender1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsQueuedMessageSender2 returns the union data inside the QueuedMessageSender as a QueuedMessageSender2
+func (t QueuedMessageSender) AsQueuedMessageSender2() (QueuedMessageSender2, error) {
+	var body QueuedMessageSender2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromQueuedMessageSender2 overwrites any union data inside the QueuedMessageSender as the provided QueuedMessageSender2
+func (t *QueuedMessageSender) FromQueuedMessageSender2(v QueuedMessageSender2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeQueuedMessageSender2 performs a merge with any union data inside the QueuedMessageSender, using the provided QueuedMessageSender2
+func (t *QueuedMessageSender) MergeQueuedMessageSender2(v QueuedMessageSender2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsQueuedMessageSender3 returns the union data inside the QueuedMessageSender as a QueuedMessageSender3
+func (t QueuedMessageSender) AsQueuedMessageSender3() (QueuedMessageSender3, error) {
+	var body QueuedMessageSender3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromQueuedMessageSender3 overwrites any union data inside the QueuedMessageSender as the provided QueuedMessageSender3
+func (t *QueuedMessageSender) FromQueuedMessageSender3(v QueuedMessageSender3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeQueuedMessageSender3 performs a merge with any union data inside the QueuedMessageSender, using the provided QueuedMessageSender3
+func (t *QueuedMessageSender) MergeQueuedMessageSender3(v QueuedMessageSender3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t QueuedMessageSender) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *QueuedMessageSender) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsReadProjectConfigResponseMessagePayload0 returns the union data inside the ReadProjectConfigResponseMessage_Payload as a ReadProjectConfigResponseMessagePayload0
 func (t ReadProjectConfigResponseMessage_Payload) AsReadProjectConfigResponseMessagePayload0() (ReadProjectConfigResponseMessagePayload0, error) {
 	var body ReadProjectConfigResponseMessagePayload0
@@ -48826,6 +53102,68 @@ func (t ResumeAgentRequestMessage_Overrides_McpServers_AdditionalProperties) Mar
 }
 
 func (t *ResumeAgentRequestMessage_Overrides_McpServers_AdditionalProperties) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsResumeAgentRequestMessageOverridesToolPolicyPreapproved0 returns the union data inside the ResumeAgentRequestMessage_Overrides_ToolPolicy_Preapproved_Item as a ResumeAgentRequestMessageOverridesToolPolicyPreapproved0
+func (t ResumeAgentRequestMessage_Overrides_ToolPolicy_Preapproved_Item) AsResumeAgentRequestMessageOverridesToolPolicyPreapproved0() (ResumeAgentRequestMessageOverridesToolPolicyPreapproved0, error) {
+	var body ResumeAgentRequestMessageOverridesToolPolicyPreapproved0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResumeAgentRequestMessageOverridesToolPolicyPreapproved0 overwrites any union data inside the ResumeAgentRequestMessage_Overrides_ToolPolicy_Preapproved_Item as the provided ResumeAgentRequestMessageOverridesToolPolicyPreapproved0
+func (t *ResumeAgentRequestMessage_Overrides_ToolPolicy_Preapproved_Item) FromResumeAgentRequestMessageOverridesToolPolicyPreapproved0(v ResumeAgentRequestMessageOverridesToolPolicyPreapproved0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResumeAgentRequestMessageOverridesToolPolicyPreapproved0 performs a merge with any union data inside the ResumeAgentRequestMessage_Overrides_ToolPolicy_Preapproved_Item, using the provided ResumeAgentRequestMessageOverridesToolPolicyPreapproved0
+func (t *ResumeAgentRequestMessage_Overrides_ToolPolicy_Preapproved_Item) MergeResumeAgentRequestMessageOverridesToolPolicyPreapproved0(v ResumeAgentRequestMessageOverridesToolPolicyPreapproved0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResumeAgentRequestMessageOverridesToolPolicyPreapproved1 returns the union data inside the ResumeAgentRequestMessage_Overrides_ToolPolicy_Preapproved_Item as a ResumeAgentRequestMessageOverridesToolPolicyPreapproved1
+func (t ResumeAgentRequestMessage_Overrides_ToolPolicy_Preapproved_Item) AsResumeAgentRequestMessageOverridesToolPolicyPreapproved1() (ResumeAgentRequestMessageOverridesToolPolicyPreapproved1, error) {
+	var body ResumeAgentRequestMessageOverridesToolPolicyPreapproved1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResumeAgentRequestMessageOverridesToolPolicyPreapproved1 overwrites any union data inside the ResumeAgentRequestMessage_Overrides_ToolPolicy_Preapproved_Item as the provided ResumeAgentRequestMessageOverridesToolPolicyPreapproved1
+func (t *ResumeAgentRequestMessage_Overrides_ToolPolicy_Preapproved_Item) FromResumeAgentRequestMessageOverridesToolPolicyPreapproved1(v ResumeAgentRequestMessageOverridesToolPolicyPreapproved1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResumeAgentRequestMessageOverridesToolPolicyPreapproved1 performs a merge with any union data inside the ResumeAgentRequestMessage_Overrides_ToolPolicy_Preapproved_Item, using the provided ResumeAgentRequestMessageOverridesToolPolicyPreapproved1
+func (t *ResumeAgentRequestMessage_Overrides_ToolPolicy_Preapproved_Item) MergeResumeAgentRequestMessageOverridesToolPolicyPreapproved1(v ResumeAgentRequestMessageOverridesToolPolicyPreapproved1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResumeAgentRequestMessage_Overrides_ToolPolicy_Preapproved_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResumeAgentRequestMessage_Overrides_ToolPolicy_Preapproved_Item) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -50052,12 +54390,100 @@ func (t *TerminalInput_Message) MergeTerminalInputMessage2(v TerminalInputMessag
 	return err
 }
 
+// AsTerminalInputMessage3 returns the union data inside the TerminalInput_Message as a TerminalInputMessage3
+func (t TerminalInput_Message) AsTerminalInputMessage3() (TerminalInputMessage3, error) {
+	var body TerminalInputMessage3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTerminalInputMessage3 overwrites any union data inside the TerminalInput_Message as the provided TerminalInputMessage3
+func (t *TerminalInput_Message) FromTerminalInputMessage3(v TerminalInputMessage3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeTerminalInputMessage3 performs a merge with any union data inside the TerminalInput_Message, using the provided TerminalInputMessage3
+func (t *TerminalInput_Message) MergeTerminalInputMessage3(v TerminalInputMessage3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t TerminalInput_Message) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
 func (t *TerminalInput_Message) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsTunnelProviderAvailability0 returns the union data inside the TunnelProviderAvailability as a TunnelProviderAvailability0
+func (t TunnelProviderAvailability) AsTunnelProviderAvailability0() (TunnelProviderAvailability0, error) {
+	var body TunnelProviderAvailability0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTunnelProviderAvailability0 overwrites any union data inside the TunnelProviderAvailability as the provided TunnelProviderAvailability0
+func (t *TunnelProviderAvailability) FromTunnelProviderAvailability0(v TunnelProviderAvailability0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeTunnelProviderAvailability0 performs a merge with any union data inside the TunnelProviderAvailability, using the provided TunnelProviderAvailability0
+func (t *TunnelProviderAvailability) MergeTunnelProviderAvailability0(v TunnelProviderAvailability0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTunnelProviderAvailability1 returns the union data inside the TunnelProviderAvailability as a TunnelProviderAvailability1
+func (t TunnelProviderAvailability) AsTunnelProviderAvailability1() (TunnelProviderAvailability1, error) {
+	var body TunnelProviderAvailability1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTunnelProviderAvailability1 overwrites any union data inside the TunnelProviderAvailability as the provided TunnelProviderAvailability1
+func (t *TunnelProviderAvailability) FromTunnelProviderAvailability1(v TunnelProviderAvailability1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeTunnelProviderAvailability1 performs a merge with any union data inside the TunnelProviderAvailability, using the provided TunnelProviderAvailability1
+func (t *TunnelProviderAvailability) MergeTunnelProviderAvailability1(v TunnelProviderAvailability1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t TunnelProviderAvailability) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *TunnelProviderAvailability) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -50238,94 +54664,6 @@ func (t *UsageProblem) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsUsageReport0 returns the union data inside the UsageReport as a UsageReport0
-func (t UsageReport) AsUsageReport0() (UsageReport0, error) {
-	var body UsageReport0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUsageReport0 overwrites any union data inside the UsageReport as the provided UsageReport0
-func (t *UsageReport) FromUsageReport0(v UsageReport0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUsageReport0 performs a merge with any union data inside the UsageReport, using the provided UsageReport0
-func (t *UsageReport) MergeUsageReport0(v UsageReport0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUsageReport1 returns the union data inside the UsageReport as a UsageReport1
-func (t UsageReport) AsUsageReport1() (UsageReport1, error) {
-	var body UsageReport1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUsageReport1 overwrites any union data inside the UsageReport as the provided UsageReport1
-func (t *UsageReport) FromUsageReport1(v UsageReport1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUsageReport1 performs a merge with any union data inside the UsageReport, using the provided UsageReport1
-func (t *UsageReport) MergeUsageReport1(v UsageReport1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUsageReport2 returns the union data inside the UsageReport as a UsageReport2
-func (t UsageReport) AsUsageReport2() (UsageReport2, error) {
-	var body UsageReport2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUsageReport2 overwrites any union data inside the UsageReport as the provided UsageReport2
-func (t *UsageReport) FromUsageReport2(v UsageReport2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUsageReport2 performs a merge with any union data inside the UsageReport, using the provided UsageReport2
-func (t *UsageReport) MergeUsageReport2(v UsageReport2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t UsageReport) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *UsageReport) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
 // AsUsageReportEntryLoginErrorsReport0 returns the union data inside the UsageReportEntry_LoginErrors_Report as a UsageReportEntryLoginErrorsReport0
 func (t UsageReportEntry_LoginErrors_Report) AsUsageReportEntryLoginErrorsReport0() (UsageReportEntryLoginErrorsReport0, error) {
 	var body UsageReportEntryLoginErrorsReport0
@@ -50384,6 +54722,120 @@ func (t UsageReportEntry_LoginErrors_Report) MarshalJSON() ([]byte, error) {
 }
 
 func (t *UsageReportEntry_LoginErrors_Report) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUsageReportEntryReport0 returns the union data inside the UsageReportEntry_Report as a UsageReportEntryReport0
+func (t UsageReportEntry_Report) AsUsageReportEntryReport0() (UsageReportEntryReport0, error) {
+	var body UsageReportEntryReport0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUsageReportEntryReport0 overwrites any union data inside the UsageReportEntry_Report as the provided UsageReportEntryReport0
+func (t *UsageReportEntry_Report) FromUsageReportEntryReport0(v UsageReportEntryReport0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUsageReportEntryReport0 performs a merge with any union data inside the UsageReportEntry_Report, using the provided UsageReportEntryReport0
+func (t *UsageReportEntry_Report) MergeUsageReportEntryReport0(v UsageReportEntryReport0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUsageReportEntryReport1 returns the union data inside the UsageReportEntry_Report as a UsageReportEntryReport1
+func (t UsageReportEntry_Report) AsUsageReportEntryReport1() (UsageReportEntryReport1, error) {
+	var body UsageReportEntryReport1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUsageReportEntryReport1 overwrites any union data inside the UsageReportEntry_Report as the provided UsageReportEntryReport1
+func (t *UsageReportEntry_Report) FromUsageReportEntryReport1(v UsageReportEntryReport1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUsageReportEntryReport1 performs a merge with any union data inside the UsageReportEntry_Report, using the provided UsageReportEntryReport1
+func (t *UsageReportEntry_Report) MergeUsageReportEntryReport1(v UsageReportEntryReport1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUsageReportEntryReport2 returns the union data inside the UsageReportEntry_Report as a UsageReportEntryReport2
+func (t UsageReportEntry_Report) AsUsageReportEntryReport2() (UsageReportEntryReport2, error) {
+	var body UsageReportEntryReport2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUsageReportEntryReport2 overwrites any union data inside the UsageReportEntry_Report as the provided UsageReportEntryReport2
+func (t *UsageReportEntry_Report) FromUsageReportEntryReport2(v UsageReportEntryReport2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUsageReportEntryReport2 performs a merge with any union data inside the UsageReportEntry_Report, using the provided UsageReportEntryReport2
+func (t *UsageReportEntry_Report) MergeUsageReportEntryReport2(v UsageReportEntryReport2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUsageReportEntryReport3 returns the union data inside the UsageReportEntry_Report as a UsageReportEntryReport3
+func (t UsageReportEntry_Report) AsUsageReportEntryReport3() (UsageReportEntryReport3, error) {
+	var body UsageReportEntryReport3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUsageReportEntryReport3 overwrites any union data inside the UsageReportEntry_Report as the provided UsageReportEntryReport3
+func (t *UsageReportEntry_Report) FromUsageReportEntryReport3(v UsageReportEntryReport3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUsageReportEntryReport3 performs a merge with any union data inside the UsageReportEntry_Report, using the provided UsageReportEntryReport3
+func (t *UsageReportEntry_Report) MergeUsageReportEntryReport3(v UsageReportEntryReport3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UsageReportEntry_Report) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UsageReportEntry_Report) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -50834,6 +55286,68 @@ func (t WorkspaceInitialAgent_Config_McpServers_AdditionalProperties) MarshalJSO
 }
 
 func (t *WorkspaceInitialAgent_Config_McpServers_AdditionalProperties) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsWorkspaceInitialAgentConfigToolPolicyPreapproved0 returns the union data inside the WorkspaceInitialAgent_Config_ToolPolicy_Preapproved_Item as a WorkspaceInitialAgentConfigToolPolicyPreapproved0
+func (t WorkspaceInitialAgent_Config_ToolPolicy_Preapproved_Item) AsWorkspaceInitialAgentConfigToolPolicyPreapproved0() (WorkspaceInitialAgentConfigToolPolicyPreapproved0, error) {
+	var body WorkspaceInitialAgentConfigToolPolicyPreapproved0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromWorkspaceInitialAgentConfigToolPolicyPreapproved0 overwrites any union data inside the WorkspaceInitialAgent_Config_ToolPolicy_Preapproved_Item as the provided WorkspaceInitialAgentConfigToolPolicyPreapproved0
+func (t *WorkspaceInitialAgent_Config_ToolPolicy_Preapproved_Item) FromWorkspaceInitialAgentConfigToolPolicyPreapproved0(v WorkspaceInitialAgentConfigToolPolicyPreapproved0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeWorkspaceInitialAgentConfigToolPolicyPreapproved0 performs a merge with any union data inside the WorkspaceInitialAgent_Config_ToolPolicy_Preapproved_Item, using the provided WorkspaceInitialAgentConfigToolPolicyPreapproved0
+func (t *WorkspaceInitialAgent_Config_ToolPolicy_Preapproved_Item) MergeWorkspaceInitialAgentConfigToolPolicyPreapproved0(v WorkspaceInitialAgentConfigToolPolicyPreapproved0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsWorkspaceInitialAgentConfigToolPolicyPreapproved1 returns the union data inside the WorkspaceInitialAgent_Config_ToolPolicy_Preapproved_Item as a WorkspaceInitialAgentConfigToolPolicyPreapproved1
+func (t WorkspaceInitialAgent_Config_ToolPolicy_Preapproved_Item) AsWorkspaceInitialAgentConfigToolPolicyPreapproved1() (WorkspaceInitialAgentConfigToolPolicyPreapproved1, error) {
+	var body WorkspaceInitialAgentConfigToolPolicyPreapproved1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromWorkspaceInitialAgentConfigToolPolicyPreapproved1 overwrites any union data inside the WorkspaceInitialAgent_Config_ToolPolicy_Preapproved_Item as the provided WorkspaceInitialAgentConfigToolPolicyPreapproved1
+func (t *WorkspaceInitialAgent_Config_ToolPolicy_Preapproved_Item) FromWorkspaceInitialAgentConfigToolPolicyPreapproved1(v WorkspaceInitialAgentConfigToolPolicyPreapproved1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeWorkspaceInitialAgentConfigToolPolicyPreapproved1 performs a merge with any union data inside the WorkspaceInitialAgent_Config_ToolPolicy_Preapproved_Item, using the provided WorkspaceInitialAgentConfigToolPolicyPreapproved1
+func (t *WorkspaceInitialAgent_Config_ToolPolicy_Preapproved_Item) MergeWorkspaceInitialAgentConfigToolPolicyPreapproved1(v WorkspaceInitialAgentConfigToolPolicyPreapproved1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t WorkspaceInitialAgent_Config_ToolPolicy_Preapproved_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *WorkspaceInitialAgent_Config_ToolPolicy_Preapproved_Item) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }

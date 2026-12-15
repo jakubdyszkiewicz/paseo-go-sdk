@@ -7,7 +7,7 @@
     "export": "node export.mjs ../protocol.json"
   },
   "dependencies": {
-    "@getpaseo/protocol": "0.18.1",
-    "zod": "4.4.3"
+    "@getpaseo/protocol": "0.21.5",
+    "zod": "4.6.7"
   }
 }
